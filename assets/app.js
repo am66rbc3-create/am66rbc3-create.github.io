@@ -98,14 +98,13 @@ function card(it) {
   const ini = '<span class="ini">' + esc(((it.ar || it.en || '?').trim().charAt(0)) || '?') + '</span>';
   const fb = esc(imgUrl(imgs[0], 320));
   const loc = esc(it.loc || imgUrl(imgs[0], 320));
-  const mos = ini + (n ? '<img class="fill' + (isSens(it) ? ' blurred' : '') + '" width="320" height="320" src="' + loc + '" data-fb="' + (it.loc ? '' : fb) + '" alt="' + esc(it.ar || it.en || '') +
+  const mos = ini + (n ? '<img class="fill' + (isSens(it) ? ' blurred' : '') + '" width="500" height="250" src="' + loc + '" data-fb="' + (it.loc ? '' : fb) + '" alt="' + esc(it.ar || it.en || '') +
       '" loading="lazy" decoding="async" onerror="if(!this.dataset.e){this.dataset.e=1;this.src=this.dataset.fb}else{this.style.display=\'none\'}">' : '');
   const cnt = n > 1 ? '<em class="cnt">' + arNum(n) + '</em>' : '';
-  const num = it.num ? '<b class="cnum">' + esc(it.num.v) + '</b><span class="ck">' + esc(it.num.k) + '</span>' : '';
+  const num = it.num ? '<b class="cnum">' + esc(it.num.v) + '<i class="ck">' + esc(it.num.k) + '</i></b>' : '';
   const line = it.line ? '<span class="cline">' + esc(it.line) + '</span>' : '';
   return '<a class="fsq' + (it.sec === 'weapons' ? ' wpn' : '') + '" href="#/i/' + esc(it.id) + '"><span class="th">' + mos + cnt +
-    '<span class="ovl">' + num +
-    '<b class="cttl">' + esc(it.ar || it.en || '') + '</b>' + line + '</span></span></a>';
+    '<span class="ovl"><span class="ctxt"><b class="cttl">' + esc(it.ar || it.en || '') + '</b>' + line + '</span>' + num + '</span></span></a>';
 }
 function grid(list) {
   const key = location.hash || '#/';
@@ -168,8 +167,9 @@ function familyView(fid) {
     '<div class="hstats"><div><b>' + arNum(ws.length) + '</b><span>عالم</span></div>' +
     '<div><b>' + arNum(cnt) + '</b><span>عنصر</span></div></div></div>' +
     '<div class="wgrid">' + ws.map(w =>
-      '<a class="wcard" href="/w/' + esc(w.id) + '/"><div class="wt"><b>' + esc(w.ar) + '</b>' +
-      '<span>' + esc(w.tagline || '') + '</span><i>' + arNum(w.count || 0) + ' عنصر</i></div></a>').join('') + '</div>';
+      '<a class="wcard" href="/w/' + esc(w.id) + '/">' +
+      '<div class="ph" style="background-image:url(\'' + esc(w.cover || '') + '\')"></div><div class="sh"></div>' +
+      '<div class="cap"><b>' + esc(w.ar) + '</b><span>' + arNum(w.count || 0) + ' عنصر</span></div></a>').join('') + '</div>';
 }
 function worldHome() {
   const _f = famOf(WORLD);
@@ -184,19 +184,19 @@ function worldHome() {
     grid(ALL.slice(0, 12)) +
     D.sections.map(s => '<div class="sec-h"><h2>' + esc(s.ar) + '</h2>' +
       '<span>' + arNum(s.cats.reduce((a, c) => a + c.items.length, 0)) + ' عنصر</span></div>' +
-      '<div class="catrows">' + s.cats.map(c =>
-        '<a class="catrow" href="#/c/' + esc(s.id) + '/' + esc(c.id) + '">' +
-        '<div class="ct"><b>' + esc(c.ar) + '</b></div>' +
-        '<div class="cn">' + arNum(c.items.length) + '</div></a>').join('') + '</div>').join('');
+      '<div class="wgrid">' + s.cats.map(c =>
+        '<a class="wcard" href="#/c/' + esc(s.id) + '/' + esc(c.id) + '">' +
+        (c.cover ? '<div class="ph" style="background-image:url(\'' + esc(c.cover) + '\')"></div>' : '') +
+        '<div class="sh"></div><div class="cap"><b>' + esc(c.ar) + '</b><span>' + arNum(c.items.length) + ' عنصر</span></div></a>').join('') + '</div>').join('');
 }
 function sectionView(sid) {
   const s = SEC[sid]; if (!s) return '<p class="narr">القسم غير موجود.</p>';
   return searchBox() + crumbs([{ t: 'الرئيسية', u: '#/' }, { t: D.ar, u: '#/' }, { h: s.ar }]) +
     '<div class="sec-h"><h2>' + esc(s.ar) + '</h2><span>' + arNum(s.cats.reduce((a, c) => a + c.items.length, 0)) + ' عنصر</span></div>' +
-    '<div class="catrows">' + s.cats.map(c =>
-      '<a class="catrow" href="#/c/' + esc(s.id) + '/' + esc(c.id) + '">' +
-      '<div class="ct"><b>' + esc(c.ar) + '</b></div>' +
-      '<div class="cn">' + arNum(c.items.length) + '</div></a>').join('') + '</div>';
+    '<div class="wgrid">' + s.cats.map(c =>
+      '<a class="wcard" href="#/c/' + esc(s.id) + '/' + esc(c.id) + '">' +
+      (c.cover ? '<div class="ph" style="background-image:url(\'' + esc(c.cover) + '\')"></div>' : '') +
+      '<div class="sh"></div><div class="cap"><b>' + esc(c.ar) + '</b><span>' + arNum(c.items.length) + ' عنصر</span></div></a>').join('') + '</div>';
 }
 let ARONLY = false;
 const FILT = {};
@@ -255,8 +255,9 @@ function recentBlock() {
   if (!a.length) return '';
   return '<div class="sec-h"><h2>آخر ما تصفحته</h2><span>' + arNum(a.length) + '</span></div>' +
     '<div class="wgrid">' + a.map(x =>
-      '<a class="wcard" href="/w/' + esc(x.w) + '/#/i/' + esc(x.id) + '"><div class="wt"><b>' + esc(x.ar || x.id) + '</b>' +
-      '<span>' + esc(x.w) + '</span></div></a>').join('') + '</div>';
+      '<a class="wcard" href="/w/' + esc(x.w) + '/#/i/' + esc(x.id) + '">' +
+      (x.img ? '<div class="ph" style="background-image:url(\'' + esc(imgUrl(x.img, 500)) + '\')"></div>' : '') +
+      '<div class="sh"></div><div class="cap"><b>' + esc(x.ar || x.id) + '</b><span>' + esc(x.w) + '</span></div></a>').join('') + '</div>';
 }
 function itemView(id) {
   rememberItem(id);
@@ -313,8 +314,8 @@ function suggest(it) {
   if (!others.length) return '';
   return '<div class="sugg-h">اقتراحات: <b>حتت تانية في الموسوعة</b></div>' +
     '<div class="sugg">' + others.slice(0,3).map(x => '<a class="scard" href="#/i/' + esc(x.id) + '">' +
-      (x.img ? wrapImg('<img referrerpolicy="no-referrer" class="' + (isSens(x) ? 'blurred' : '') + '" src="' + esc(imgUrl(x.img, 320)) + '" alt="" loading="lazy" onerror="this.remove()">', x) : '') +
-      '<span class="scap"><b>' + esc(x.ar || x.en || '') + '</b><span>' + esc(c.ar) + '</span></span></a>').join('') + '</div>';
+      (x.img ? wrapImg('<img referrerpolicy="no-referrer" class="' + (isSens(x) ? 'blurred' : '') + '" src="' + esc(imgUrl(x.img, 500)) + '" alt="" loading="lazy" onerror="this.remove()">', x) : '') +
+      '<span class="scap"><b>' + esc(x.ar || x.en || '') + '</b>' + (x.num ? '<b class="scnum">' + esc(x.num.v) + '<i>' + esc(x.num.k) + '</i></b>' : '') + '</span></a>').join('') + '</div>';
 }
 function indexView() {
   const list = ALL.slice().sort((a, b) => String(a.ar || a.en || '').localeCompare(String(b.ar || b.en || ''), 'ar'));
