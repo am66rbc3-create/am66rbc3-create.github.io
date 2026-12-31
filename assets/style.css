@@ -444,6 +444,9 @@ body.home .stats b,body.home .stats span{color:#F6F1E4 !important}
 .hero2 .ibox2 .bigu{display:block;font-size:11px;color:#E9E1CB;margin-top:2px}
 .hero2 .ibox2 .oneline{color:#F1EAD8;font-size:12px;margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero2 .ibox2 .think{color:#D9D0B8;font-size:11px;margin:4px 0 0;opacity:.9}
+.fsq.wpn .th{background:linear-gradient(135deg,#241a12,#4a3320)}
+.fsq.wpn .th img.fill{transform:scale(1.14);object-position:center}
+.fsq .th img.fill{transform:scale(1.04)}
 .mos.blurred{filter:blur(16px) saturate(.85)}
 .sn{position:absolute;left:10px;top:10px;z-index:6;background:rgba(18,58,46,.88);color:#F6F1E4;
   font-family:'Cairo',sans-serif;font-size:11px;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;

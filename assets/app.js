@@ -12,7 +12,9 @@ let D = null, ALL = [], IDX = {}, SEC = {}, CAT = {}, GIDX = null;
 function imgUrl(u, w) {
   if (!u) return '';
   if (u.startsWith('/img')) return u;
-  if (u.includes('Special:FilePath/')) return u + (u.includes('?') ? '&' : '?') + 'width=' + (w || 800);
+  w = w || 800;
+  if (u.includes('Special:FilePath/')) return u + (u.includes('?') ? '&' : '?') + 'width=' + w;
+  /* thumb.wikimedia.org only serves pre-generated sizes (120/500/…) — do not rewrite */
   return u;
 }
 
@@ -101,7 +103,7 @@ function card(it) {
   const cnt = n > 1 ? '<em class="cnt">' + arNum(n) + '</em>' : '';
   const num = it.num ? '<b class="cnum">' + esc(it.num.v) + '</b><span class="ck">' + esc(it.num.k) + '</span>' : '';
   const line = it.line ? '<span class="cline">' + esc(it.line) + '</span>' : '';
-  return '<a class="fsq" href="#/i/' + esc(it.id) + '"><span class="th">' + mos + cnt +
+  return '<a class="fsq' + (it.sec === 'weapons' ? ' wpn' : '') + '" href="#/i/' + esc(it.id) + '"><span class="th">' + mos + cnt +
     '<span class="ovl">' + num +
     '<b class="cttl">' + esc(it.ar || it.en || '') + '</b>' + line + '</span></span></a>';
 }
