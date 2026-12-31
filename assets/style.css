@@ -426,7 +426,27 @@ body.home .stats b,body.home .stats span{color:#F6F1E4 !important}
   background:rgba(18,58,46,.92);color:#F6F1E4;border:1px solid rgba(246,241,228,.5);border-radius:999px;
   padding:9px 18px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;cursor:pointer;min-height:38px}
 .reveal:active{background:#123A2E}
+.fsq .ovl{position:absolute;inset-inline:0;bottom:0;z-index:4;padding:34px 10px 11px;
+  background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,transparent 100%);
+  display:block;text-align:start}
+.fsq .ovl .cnum{display:block;font-family:var(--serif);font-size:23px;line-height:1.1;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.fsq .ovl .ck{display:block;font-size:10px;color:#E8DFC9;opacity:.95;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsq .ovl .cttl{display:block;color:#fff;font-size:12.5px;line-height:1.35;margin-top:5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsq .ovl .cline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:#DCD4C0;line-height:1.4;margin-top:2px}
+.hero2 .ibox2{position:absolute;inset-inline:0;bottom:0;z-index:4;padding:40px 14px 12px;text-align:start;
+  background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.55) 50%,transparent 100%)}
+.hero2 .ibox2 .big{display:block;font-family:var(--serif);font-size:30px;line-height:1.05;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.hero2 .ibox2 .bigu{display:block;font-size:11px;color:#E9E1CB;margin-top:2px}
+.hero2 .ibox2 .oneline{color:#F1EAD8;font-size:12px;margin:6px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero2 .ibox2 .think{color:#D9D0B8;font-size:11px;margin:4px 0 0;opacity:.9}
 .mos.blurred{filter:blur(16px) saturate(.85)}
+.sn{position:absolute;left:10px;top:10px;z-index:6;background:rgba(18,58,46,.88);color:#F6F1E4;
+  font-family:'Cairo',sans-serif;font-size:11px;font-weight:600;line-height:1;padding:6px 10px;border-radius:999px;
+  border:1px solid rgba(246,241,228,.35);pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blurwrap.shown .sn{opacity:.45}
+
 .hero2 .blurwrap{position:absolute;inset:0}
 
 .morebtn{display:block;width:100%;margin:14px 0 4px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--paper2);color:var(--green);font-family:var(--serif);font-size:15px;cursor:pointer}
@@ -434,7 +454,7 @@ body.home .stats b,body.home .stats span{color:#F6F1E4 !important}
 
 /* ---------- cards v2: image + hero number ---------- */
 .fsq{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);content-visibility:auto;contain-intrinsic-size:auto 340px}
-.fsq .th{position:relative;display:block;aspect-ratio:1/1;background:linear-gradient(135deg,#123a2b,#1d5741);overflow:hidden}
+.fsq .th{position:relative;display:block;aspect-ratio:3/4;background:linear-gradient(135deg,#123a2b,#1d5741);overflow:hidden}
 .fsq .th img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .fsq .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#F3EFDF;font-size:32px;font-weight:800;z-index:0}
 .fsq .cbody{display:block;padding:8px 9px 10px;min-height:118px}

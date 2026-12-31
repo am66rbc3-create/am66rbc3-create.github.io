@@ -17,9 +17,10 @@ function imgUrl(u, w) {
 }
 
 const SHOWN = {};
-function isSens(it) { return !!(it && it.sensitive); }
-function revealBtn() { return '<button class="reveal" type="button" onclick="var w=this.parentNode;w.classList.toggle(\'shown\');this.textContent=w.classList.contains(\'shown\')?\'إخفاء الصورة\':\'إظهار الصورة\'">إظهار الصورة</button>'; }
-function wrapImg(html, it) { return isSens(it) ? '<span class="blurwrap">' + html + revealBtn() + '</span>' : html; }
+function isSens(it) { return !!(it && (it.sensitive || it.spec)); }
+function sensLabel(it){ if(it&&it.spec&&!it.sensitive) return it.spec_note||'عيّنة محفوظة'; return (it && it.sens) || 'صورة حساسة'; }
+function revealBtn(it) { return '<span class="sn">' + esc(sensLabel(it)) + '</span>' + '<button class="reveal" type="button" onclick="var w=this.parentNode;w.classList.toggle(\'shown\');this.textContent=w.classList.contains(\'shown\')?\'إخفاء الصورة\':\'إظهار الصورة\'">إظهار الصورة</button>'; }
+function wrapImg(html, it) { return isSens(it) ? '<span class="blurwrap">' + html + revealBtn(it) + '</span>' : html; }
 
 function norm(s) {
   return String(s || '')
@@ -81,7 +82,7 @@ function showSlide() {
   stg.innerHTML = '';
   if (isSens(it)) {
     const w = document.createElement('span'); w.className = 'blurwrap';
-    w.innerHTML = revealBtn(); w.insertBefore(im, w.firstChild); stg.appendChild(w);
+    w.innerHTML = revealBtn(it); w.insertBefore(im, w.firstChild); stg.appendChild(w);
   } else stg.appendChild(im);
   $('.cap b', ov).textContent = it.ar || it.en || '';
   $('.cap span', ov).textContent = it.en || '';
@@ -101,10 +102,8 @@ function card(it) {
   const num = it.num ? '<b class="cnum">' + esc(it.num.v) + '</b><span class="ck">' + esc(it.num.k) + '</span>' : '';
   const line = it.line ? '<span class="cline">' + esc(it.line) + '</span>' : '';
   return '<a class="fsq" href="#/i/' + esc(it.id) + '"><span class="th">' + mos + cnt +
-    '<span class="cap2"><b>' + esc(it.ar || it.en || '') + '</b>' +
-    (it.en && it.ar ? '<span class="en ltr">' + esc(it.en) + '</span>' : '') + '</span></span>' +
-    '<span class="cbody">' + (num || '<b class="cname">' + esc(it.ar || it.en || '') + '</b>') + line +
-    '<span class="csrc">ويكيميديا · ويكي بيانات</span></span></a>';
+    '<span class="ovl">' + num +
+    '<b class="cttl">' + esc(it.ar || it.en || '') + '</b>' + line + '</span></span></a>';
 }
 function grid(list) {
   const key = location.hash || '#/';
@@ -264,8 +263,10 @@ function itemView(id) {
   const title = (it.ar && /[\u0600-\u06FF]/.test(it.ar)) ? it.ar : (it.en || '');
   const lat = it.en && it.en !== title ? it.en : (it.sci || '');
   const imgs = (it.imgs && it.imgs.length ? it.imgs : (it.img ? [it.img] : []));
-  const deck = imgs.slice(0, 4).map((u, i) =>
-    '<img referrerpolicy="no-referrer" class="dcard d' + i + (isSens(it) ? ' blurred' : '') + '" src="' + esc(imgUrl(u, 320)) + '" alt="" loading="lazy" onerror="this.remove()">').join('');
+  const deck = imgs.slice(0, 4).map((u, i) => {
+    const im = '<img referrerpolicy="no-referrer" class="dcard d' + i + (isSens(it) ? ' blurred' : '') + '" src="' + esc(imgUrl(u, 320)) + '" alt="" loading="lazy" onerror="this.remove()">';
+    return isSens(it) ? wrapImg(im, it) : im;
+  }).join('');
   const arType = (it.types || []).find(t => /[\u0600-\u06FF]/.test(t));
   const fam = arType || (c ? c.ar : '') || ((it.types && it.types[0]) || '');
   return '<div class="sp-top"><button class="chip-btn" onclick="history.back()">↩ رجوع</button>' +
@@ -277,16 +278,13 @@ function itemView(id) {
         '<div class="names"><h1>' + esc(title) + '</h1>' + (lat ? '<div class="lat ltr">' + esc(lat) + '</div>' : '') + '</div>' +
       '</div>' +
       '<div class="deckwrap">' + (imgs.length > 1 && deck ? '<div class="deck">' + deck + '</div>' : '') +
-        '<div class="famline"><i></i>' + esc(fam) + ':</div></div>' +
+        '<div class="famline"><i></i>' + esc(fam) + ':</div>' +
+        (it.num ? '<div class="ibox2"><b class="big">' + esc(it.num.v) + '</b><span class="bigu">' + esc(it.num.k) + '</span>' +
+          (it.line ? '<p class="oneline">' + esc(it.line) + '</p>' : '') +
+          '<p class="think">هل تعرف إن ' + esc(it.num.k) + ' ' + esc(it.num.v) + '؟</p></div>' : '') +
+        '</div>' +
     '</div>' +
-    (it.num ? '<div class="ibox"><b class="big">' + esc(it.num.v) + '</b><span class="bigu">' + esc(it.num.k) + '</span>' +
-      (it.line ? '<p class="oneline">' + esc(it.line) + '</p>' : '') +
-      '<p class="think">هل تعرف إن ' + esc(it.num.k) + ' ' + esc(it.num.v) + '؟ ابحث عنه في المصدر تحت.</p>' +
-      '<a class="isrc" href="' + esc(it.ref || ('https://www.wikidata.org/wiki/' + it.id)) + '" target="_blank" rel="noopener">المصدر: ' +
-      (/^OL-/.test(it.id) ? 'Open Library' : /^AIC-/.test(it.id) ? 'متحف شيكاغو للفنون' : 'ويكيبيديا وويكي بيانات') + ' — اضغط للتفاصيل</a></div>' : '') +
-    '<div class="srcs">' + (String(it.id).startsWith('AIC-')
-      ? 'الصور والبيانات من متحف شيكاغو للفنون (المشاع العام) · الخريطة: OpenStreetMap'
-      : 'الصور من ويكيميديا كومنز · الخريطة: OpenStreetMap · السجلات من ويكي بيانات') + '</div>' +
+
     (((it.facts && it.facts.length) || it.sci) ? '<div class="talkcard"><div class="hd"><span>—</span> المواصفات</div><div class="specgrid">' +
       (it.sci ? '<div class="prow"><span>الاسم العلمي</span><b class="ltr">' + esc(it.sci) + '</b></div>' : '') +
       (it.facts || []).slice(0, 12).map(f => '<div class="prow"><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>').join('') + '</div></div>' : '') +
@@ -298,7 +296,7 @@ function itemView(id) {
       '<div><b>' + esc(it.cartridge.ar || '') + '</b><span class="ltr">' + esc(it.cartridge.qid || '') + '</span></div></div></div>' : '') +
     (it.audio ? '<div class="talkcard"><div class="hd"><span>—</span> الصوت</div>' +
       '<audio controls preload="none" style="width:100%" src="' + esc(it.audio) + '"></audio>' +
-      (it.audio_note ? '<div class="anote">' + esc(it.audio_note) + '</div>' : '') + '</div>' : '') +
+      (it.audio ? '<div class="anote">صوت تعبيري، مش تسجيل للعنصر نفسه</div>' : '') + '</div>' : '') +
     (it.video ? '<div class="talkcard"><div class="hd"><span>—</span> فيديو</div>' +
       '<video controls preload="none" playsinline style="width:100%;border-radius:12px" src="' + esc(it.video) + '"></video></div>' : '') +
     (imgs.length > 1 ? '<div class="talkcard"><div class="hd"><span>—</span> صور</div><div class="gal">' +
