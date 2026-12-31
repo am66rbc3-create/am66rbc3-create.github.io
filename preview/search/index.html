@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بحث — موسوعة العوالم</title>
+<meta name="theme-color" content="#123A2E">
+<style>
+:root{--green:#123A2E;--green2:#1c5544;--gold:#C9A227;--ink:#12211c;--mut:#6b7c75;--line:#e2e8e4;--bg:#f7f9f8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6}
+.top{background:var(--green);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.brand{color:#fff;text-decoration:none;font-weight:700;font-size:17px}
+.brand small{display:block;font-size:9px;letter-spacing:2px;color:#9fc0b4;font-weight:400}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.box{position:relative;margin:6px 0 4px}
+input[type=search]{width:100%;padding:15px 46px 15px 16px;border:2px solid var(--line);border-radius:14px;font-size:17px;font-family:inherit;background:#fff;outline:none;color:var(--ink)}
+input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28,85,68,.08)}
+.ic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.clr{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:#eef3f0;color:var(--mut);width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;display:none}
+.meta{font-size:13px;color:var(--mut);min-height:20px;margin:6px 2px 10px;display:flex;justify-content:space-between;gap:8px}
+.meta b{color:var(--green2)}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--green2);transform:translateY(-1px)}
+.card .t{font-weight:700;font-size:16.5px;color:var(--ink)}
+.card .t mark{background:#fff2b8;color:inherit;padding:0 1px;border-radius:3px}
+.card .e{font-size:12.5px;color:var(--mut);direction:ltr;text-align:right;margin-top:2px}
+.card .b{font-size:12px;color:var(--green2);margin-top:6px;display:flex;gap:6px;align-items:center}
+.card .b i{font-style:normal;color:#b9c7c1}
+.empty{text-align:center;color:var(--mut);padding:34px 10px;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:13.5px;color:var(--green2);cursor:pointer}
+.foot{text-align:center;font-size:12px;color:var(--mut);padding:18px 10px 30px}
+.load{display:inline-block;width:14px;height:14px;border:2px solid #cfe0d9;border-top-color:var(--green2);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.tier2{font-size:12px;color:var(--green2);background:#eaf4ef;border-radius:8px;padding:6px 10px;margin-bottom:10px;display:none}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/">موسوعة العوالم <small>WORLD ATLAS</small></a><span style="flex:1"></span><a href="/" title="كل العوالم" style="color:#9fc0b4;text-decoration:none;font-size:13px">الرئيسية</a></header>
+<main class="wrap">
+  <div class="box">
+    <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
+    <input id="q" type="search" placeholder="اكتب أي حاجة بالعربي أو الإنجليزي…" autocomplete="off" enterkeyhint="search" autofocus>
+    <button class="clr" id="clr" aria-label="مسح">×</button>
+  </div>
+  <div class="meta"><span id="cnt"></span><span id="ms"></span></div>
+  <div id="tier2" class="tier2">بندوّر كمان في وصف العناصر…</div>
+  <div id="res"></div>
+  <div id="empty" class="empty" style="display:none">
+    مفيش نتائج مطابقة.<div class="chips" id="chips"></div>
+  </div>
+  <div class="foot">البحث شغّال على المتصفح نفسه — مفيش سيرفر ومفيش إرسال لأي حاجة بتكتبها.</div>
+</main>
+<script>/* محرك بحث عربي — ArSearch engine (no dependencies)
+   يعمل في المتصفح (window.ArSearch) وفي Node (module.exports). */
+(function (root) {
+  'use strict';
+
+  /* ============ 1. التطبيع ============ */
+  // خريطة تطبيع سريعة: كود الحرف -> بديله (تمريرة واحدة على النص)
+  var NMAP = Object.create(null);
+  (function () {
+    var i;
+    // علامات التشكيل والتطويل
+    var marks = [[0x0610, 0x061A], [0x064B, 0x065F], [0x0670, 0x0670], [0x06D6, 0x06ED], [0x0640, 0x0640], [0x200C, 0x200D], [0xFEFF, 0xFEFF]];
+    marks.forEach(function (r) { for (i = r[0]; i <= r[1]; i++) NMAP[i] = ''; });
+    // الهمزات والألف
+    [0x0622, 0x0623, 0x0625, 0x0671].forEach(function (c) { NMAP[c] = '\u0627'; });
+    NMAP[0x0649] = '\u064A';  // ى -> ي
+    NMAP[0x0629] = '\u0647';  // ة -> ه
+    NMAP[0x0624] = '\u0648';  // ؤ -> و
+    NMAP[0x0626] = '\u064A';  // ئ -> ي
+    NMAP[0x0621] = '';        // ء
+    for (i = 0x0660; i <= 0x0669; i++) NMAP[i] = String.fromCharCode(i - 0x0660 + 48);
+    for (i = 0x06F0; i <= 0x06F9; i++) NMAP[i] = String.fromCharCode(i - 0x06F0 + 48);
+    // لاتيني بأحرف مشكولة
+    var lat = '\u00C0\u00C1\u00C2\u00C3\u00C4\u00C5\u00E0\u00E1\u00E2\u00E3\u00E4\u00E5\u00C7\u00E7\u00C8\u00C9\u00CA\u00CB\u00E8\u00E9\u00EA\u00EB\u00CC\u00CD\u00CE\u00CF\u00EC\u00ED\u00EE\u00EF\u00D1\u00F1\u00D2\u00D3\u00D4\u00D5\u00D6\u00D8\u00F2\u00F3\u00F4\u00F5\u00F6\u00F8\u00D9\u00DA\u00DB\u00DC\u00F9\u00FA\u00FB\u00FC\u00DD\u00FD\u00FF\u015E\u015F\u011E\u011F\u0130\u0131\u0152\u0153\u0160\u0161\u017D\u017E\u00DF\u00E6\u0158\u0159';
+    var base = 'AAAAAAaaaaaaCcEEEEeeeeIIIIiiiiNnOOOOOOooooooUUUUuuuuYyySsGgIiOEoeSsZzssaRr';
+    for (i = 0; i < lat.length; i++) NMAP[lat.charCodeAt(i)] = base.charAt(i);
+  })();
+
+  function norm(s) {
+    if (s == null) return '';
+    s = String(s);
+    var out = '', i, c, code, m, prevSpace = true;
+    for (i = 0; i < s.length; i++) {
+      code = s.charCodeAt(i);
+      if (code < 128) {
+        if (code >= 65 && code <= 90) out += String.fromCharCode(code + 32);
+        else if ((code >= 97 && code <= 122) || (code >= 48 && code <= 57)) out += s.charAt(i);
+        else if (!prevSpace) { out += ' '; prevSpace = true; continue; }
+        else continue;
+        prevSpace = false;
+        continue;
+      }
+      m = NMAP[code];
+      if (m === undefined) {
+        // حروف عربية أخرى أو لاتينية ممتدة: تُبقى كما هي
+        if (code >= 0x00C0 && code <= 0x024F) {
+          var b = s.charAt(i).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+          NMAP[code] = b;
+          out += b; prevSpace = false;
+        } else if ((code >= 0x0621 && code <= 0x064A) || (code >= 0x066E && code <= 0x06D3) || (code >= 0x0750 && code <= 0x077F)) {
+          out += s.charAt(i);
+          prevSpace = false;
+        } else if (!prevSpace) { out += ' '; prevSpace = true; }
+        continue;
+      }
+      if (m === '') continue;
+      if (m === ' ') { if (!prevSpace) { out += ' '; prevSpace = true; } continue; }
+      out += m; prevSpace = false;
+    }
+    return out.replace(/ $/, '');
+  }
+
+  /* ============ 2. جذع خفيف (light stemmer) ============ */
+  var PREF = ['وال', 'بال', 'كال', 'فال', 'ال'];
+  var SUFF = ['هما', 'هم', 'هن', 'كم', 'كن', 'نا', 'ات', 'ون', 'ين', 'ان', 'ها', 'ه', 'ي', 'ك'];
+  function stem(t) {
+    if (!t || t.length < 4) return t;
+    var s = t, i;
+    for (i = 0; i < PREF.length; i++) {
+      var p = PREF[i];
+      if (s.indexOf(p) === 0 && s.length - p.length >= 3) { s = s.slice(p.length); break; }
+    }
+    for (i = 0; i < SUFF.length; i++) {
+      var x = SUFF[i];
+      if (s.length - x.length >= 4 && s.slice(-x.length) === x) { s = s.slice(0, -x.length); break; }
+    }
+    return s;
+  }
+
+  function stem0(t) {
+    if (!t || t.length < 4) return t;
+    for (var i = 0; i < PREF.length; i++) {
+      var p = PREF[i];
+      if (t.indexOf(p) === 0 && t.length - p.length >= 3) return t.slice(p.length);
+    }
+    return t;
+  }
+
+  /* ============ 3. هيكل صوتي للتقريب بين العربي واللاتيني ============ */
+  var AR2SK = {
+    '\u0627': '', '\u0628': 'b', '\u062A': 't', '\u062B': 't', '\u062C': 'j', '\u062D': 'h',
+    '\u062E': 'k', '\u062F': 'd', '\u0630': 'z', '\u0631': 'r', '\u0632': 'z', '\u0633': 's',
+    '\u0634': 'x', '\u0635': 's', '\u0636': 'd', '\u0637': 't', '\u0638': 'z', '\u0639': '',
+    '\u063A': 'g', '\u0641': 'f', '\u0642': 'k', '\u0643': 'k', '\u0644': 'l', '\u0645': 'm',
+    '\u0646': 'n', '\u0647': 'h', '\u0648': '', '\u064A': '', '\u0621': '', '\u0649': ''
+  };
+  function skeleton(t) {
+    if (!t) return '';
+    t = String(t).toLowerCase();
+    var out = '', i, c;
+    for (i = 0; i < t.length; i++) {
+      c = t.charAt(i);
+      if (AR2SK.hasOwnProperty(c)) { out += AR2SK[c]; continue; }
+      if (/[0-9]/.test(c)) { out += c; continue; }
+      out += c; // لاتيني
+    }
+    // لاتيني -> هيكل
+    out = out.replace(/sh|ch/g, 'x').replace(/ph/g, 'f').replace(/th/g, 't')
+             .replace(/kh/g, 'k').replace(/gh/g, 'g').replace(/ck|q|c/g, 'k')
+             .replace(/x/g, 'x').replace(/[aeiouy]/g, '')
+             .replace(/(.)\1+/g, '$1');
+    return out;
+  }
+
+  /* ============ 4. مسافة ليفنشتاين محدودة ============ */
+  function lev(a, b, max) {
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > max) return max + 1;
+    var prev = new Array(lb + 1), cur = new Array(lb + 1), i, j;
+    for (j = 0; j <= lb; j++) prev[j] = j;
+    for (i = 1; i <= la; i++) {
+      cur[0] = i;
+      var best = cur[0];
+      for (j = 1; j <= lb; j++) {
+        var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > max) return max + 1;
+      var t = prev; prev = cur; cur = t;
+    }
+    return prev[lb];
+  }
+
+  /* ============ 5. كلمات وقف ============ */
+  var STOP = ('من في على عن الى إلى مع او أو ثم قد كان كانت يكون تكون هذا هذه هذة ذلك تلك التي الذي الذين اللاتي هو هي هم هن انا أنا انت أنت انتم نحن ما لا لم لن كل بعض غير بين عند حتى إذا اذا كما لكن بل ولا وما وهو وهي وقد فقد إن أن اي أي كيف متى اين أين هل نعم هناك هنا ايضا أيضا جدا فقط حول ضمن خلال بعد قبل فوق تحت امام أمام خلف ضد نحو دون سوى منذ لدى عليه عليها فيه فيها منه منها له لها به بها الي إليه اليه').split(/\s+/);
+  var STOPMAP = {}; STOP.forEach(function (w) { STOPMAP[norm(w)] = 1; });
+  function isStop(t) { return !!STOPMAP[t]; }
+
+  /* ============ 6. مرادفات ومفاهيم عربي <-> إنجليزي ============ */
+  // مجموعات مرادفات عربية (تُوسَّع في الاستعلام فقط)
+  var SYN_GROUPS = [
+    ['سفينه', 'سفينة', 'مركب', 'باخره', 'باخرة', 'قارب', 'زورق', 'سفن'],
+    ['سياره', 'سيارة', 'عربيه', 'عربية', 'مركبه', 'مركبة', 'اوتوموبيل', 'أوتوموبيل'],
+    ['طايره', 'طائرة', 'طيارة', 'طيران'],
+    ['قطار', 'قاطرة', 'سكة حديد', 'سكه حديد', 'مترو'],
+    ['دراجه', 'دراجة', 'بسكليت', 'عجلة', 'دراجات'],
+    ['سفينة فضاء', 'مركبة فضائية', 'صاروخ', 'مكوك'],
+    ['قمر', 'اقمار', 'أقمار', 'قمر صناعي'],
+    ['نجم', 'نجوم', 'نجمي'],
+    ['كوكب', 'كواكب'],
+    ['مجره', 'مجرة', 'مجرات', 'مجريه'],
+    ['جبل', 'جبال', 'قمة', 'قمم'],
+    ['نهر', 'انهار', 'أنهار', 'انهار'],
+    ['وادي', 'وديان', 'وادى'],
+    ['ترعه', 'ترعة', 'قناه', 'قناة'],
+    ['بحر', 'بحار', 'بحور'],
+    ['محيط', 'محيطات'],
+    ['خليج', 'خلجان'],
+    [' بحيره', 'بحيرة', 'بحيره', 'بحيرات'],
+    ['مطر', 'امطار', 'أمطار', 'مطيره'],
+    ['عاصفه', 'عاصفة', 'عواصف', 'اعصار', 'إعصار'],
+    ['زلزال', 'زلازل', 'هزة ارضية', 'هزة أرضية', 'هزات ارضيه'],
+    ['بركان', 'براكين', 'ثوران بركاني', 'حمم'],
+    ['شجره', 'شجرة', 'اشجار', 'أشجار', 'نبات', 'نباتات'],
+    ['زهره', 'زهرة', 'زهور', 'ورده', 'وردة', 'ورود'],
+    ['فاكهه', 'فاكهة', 'فواكه', 'ثمره', 'ثمرة'],
+    ['سمكه', 'سمكة', 'اسماك', 'أسماك'],
+    ['طير', 'طيور', 'عصفور', 'عصافير'],
+    ['كلب', 'كلاب', 'جراء'],
+    ['قطه', 'قطة', 'قطط', 'هره', 'هرة'],
+    ['حصان', 'احصنه', 'أحصنة', 'خيل', 'جياد'],
+    ['انسان', 'إنسان', 'بني ادم', 'بني آدم', 'بشر'],
+    ['قلب', 'قلوب', 'عضلة القلب'],
+    ['مخ', 'دماغ', 'عقل', 'امخاخ', 'أمخاخ'],
+    ['عضم', 'عظم', 'عظام', 'هيكل عظمي'],
+    ['دواء', 'ادويه', 'أدوية', 'علاج', 'عقار', 'أدوية'],
+    ['مرض', 'امراض', 'أمراض', 'وباء', 'عدوى'],
+    ['مستشفي', 'مستشفى', 'عياده', 'عيادة', 'طبيب', 'دكتور'],
+    ['طاقه', 'طاقة', 'كهرباء', 'قوه', 'قوة'],
+    ['نفط', 'بترول', 'زيت', 'وقود'],
+    ['غاز', 'غازات', 'بوتاجاز'],
+    ['شمعه', 'شمعة', 'مصباح', 'لمبه', 'لمبة', 'اضاءه', 'إضاءة'],
+    ['حاسوب', 'كمبيوتر', 'حاسب', 'لاب توب', 'لابتوب'],
+    ['موبايل', 'هاتف', 'تليفون', 'جوال', 'محمول'],
+    ['برنامج', 'برامج', 'تطبيق', 'تطبيقات', 'ابليكيشن'],
+    ['انترنت', 'إنترنت', 'شبكه', 'شبكة', 'ويب'],
+    ['روبوت', 'رجل الي', 'رجل آلي', 'انسان الي'],
+    ['سلاح', 'اسلحه', 'أسلحة', 'بندقيه', 'بندقية'],
+    ['مدفع', 'مدافع', 'هاون'],
+    ['دبابه', 'دبابة', 'دبابات', 'مدرعه', 'مدرعة'],
+    ['حرب', 'حروب', 'معركه', 'معركة', 'معارك', 'قتال'],
+    ['قلعه', 'قلعة', 'حصن', 'حصون', 'برج'],
+    ['معبد', 'معابد', 'هيكل', 'كنيسه', 'كنيسة', 'جامع', 'مسجد'],
+    ['هرم', 'اهرام', 'أهرامات', 'اهرامات', 'مقبره', 'مقبرة'],
+    ['لوحه', 'لوحة', 'لوحات', 'رسم', 'رسومات', 'فن تشكيلي'],
+    ['موسيقى', 'مزيكا', 'طرب', 'الحان', 'ألحان', 'اغنيه', 'أغنية'],
+    ['اله', 'آلة', 'اداه', 'أداة', 'أدوات', 'الات', 'آلات'],
+    ['كتاب', 'كتب', 'مؤلفات'],
+    ['مؤلف', 'مولف', 'كاتب'],
+    ['روايه', 'رواية', 'روايات'],
+    ['شاعر', 'شعر', 'شعراء', 'قصيده', 'قصيدة'],
+    ['فيلسوف', 'فلسفه', 'فلسفة', 'فلاسفه', 'فلاسفة'],
+    ['دين', 'اديان', 'أديان', 'عقيده', 'عقيدة'],
+    ['صلاة', 'صلاه', 'مسجد', 'مساجد', 'منبر'],
+    ['مال', 'فلوس', 'نقود'],
+    ['عمله', 'عملة', 'عملات'],
+    ['اقتصاد', 'اقتصادي'],
+    ['بنك', 'بنوك', 'مصرف', 'مصارف'],
+    ['سوق', 'اسواق', 'أسواق', 'تجاره', 'تجارة'],
+    ['شركه', 'شركة', 'شركات', 'مؤسسه', 'مؤسسة'],
+    ['مطبخ', 'طبخ', 'اكل', 'أكل', 'طعام', 'وجبه', 'وجبة'],
+    ['خبز', 'عيش', 'رغيف'],
+    ['لبن', 'حليب', 'جبن', 'جبنه', 'جبنة'],
+    ['لحم', 'لحوم', 'ستيك'],
+    ['قهوه', 'قهوة', 'بن'],
+    ['شاي', 'شاى'],
+    ['سكر', 'حلويات', 'حلو', 'حلوى'],
+    ['رياضه', 'رياضة', 'تمارين', 'تدريب'],
+    ['كوره', 'كرة', 'كورة القدم', 'ملعب'],
+    ['اولمبياد', 'أولمبياد', 'اولمبي', 'أولمبي'],
+    ['ملابس', 'هدوم', 'لبس', 'ازياء', 'أزياء', 'موضه', 'موضة'],
+    ['بيت', 'منزل', 'مسكن', 'شقه', 'شقة', 'منازل'],
+    ['اثاث', 'أثاث', 'كنبه', 'كنبة', 'سرير', 'ترابيزه', 'طاولة'],
+    ['نجاره', 'نجارة', 'خشب', 'اخشاب', 'أخشاب'],
+    ['حديد', 'معادن', 'معدن', 'صلب'],
+    ['ذهب', 'فضه', 'فضة', 'مجوهرات'],
+    ['حجر', 'احجار', 'أحجار', 'صخور', 'صخره', 'صخرة'],
+    ['تربه', 'تربة', 'طين', 'رمال', 'رمل'],
+    ['متحف', 'متاحف', 'اثار', 'آثار', 'تحف'],
+    ['تمثال', 'تماثيل', 'نصب', 'نحت'],
+    ['مدينه', 'مدينة', 'مدن'],
+    ['حي', 'احياء', 'أحياء'],
+    ['شارع', 'شوارع'],
+    ['قريه', 'قرية', 'قرى', 'ريف'],
+    ['جامعه', 'جامعة', 'جامعات', 'كليه', 'كلية', 'مدرسه', 'مدرسة'],
+    ['مصر', 'مصري', 'المصريه', 'المصرية'],
+    ['فرعون', 'فراعنه', 'فراعنة', 'فرعوني'],
+    ['طب', 'طبابة', 'صحه', 'صحة', 'علاج'],
+    ['كيمياء', 'كيماويات', 'عنصر كيميائي', 'عناصر'],
+    ['فيزياء', 'فيزيائي', 'طبيعيه', 'طبيعية'],
+    ['رياضيات', 'حساب', 'جبر', 'هندسه', 'هندسة'],
+    ['موسيقار', 'ملحن', 'عازف', 'فرقه موسيقيه'],
+    ['فلام', 'فيلم', 'افلام', 'أفلام', 'سينما'],
+    ['ممثل', 'ممثلين', 'فنان', 'فنانه', 'فنانة'],
+    ['صوره', 'صورة', 'صور', 'تصوير', 'كاميرا'],
+    ['حيوان', 'حيوانات', 'كائن', 'كائنات'],
+    ['حشره', 'حشرة', 'حشرات', 'بعوض', 'نحله', 'نحلة'],
+    ['طاقه شمسيه', 'طاقة شمسية', 'شمس', 'الطاقه الشمسيه'],
+    ['رياح', 'ريح', 'اعصار', 'إعصار', 'عواصف'],
+    ['مياه', 'ماء', 'ميه', 'مية'],
+    ['ثلج', 'جليد', 'ثلوج', 'صقيع'],
+    ['حراره', 'حرارة', 'سخونه', 'سخونة', 'برد'],
+    ['ضوء', 'نور', 'اضاءه', 'إضاءة', 'لمعان'],
+    ['صوت', 'اصوات', 'أصوات', 'ضجيج', 'موجات صوتيه'],
+    ['صوره جويه', 'صورة جوية', 'خريطه', 'خريطة', 'خرائط'],
+    ['حاسبات', 'حوسبه', 'حوسبة', 'برمجه', 'برمجة', 'كود'],
+    ['ذكاء اصطناعي', 'ذكاء', 'تعلم آلي', 'تعلم الي'],
+    ['بيانات', 'داتا', 'معلومات', 'معرفه', 'معرفة'],
+    ['امن', 'أمن', 'حمايه', 'حماية', 'سريه', 'سرية'],
+    ['اوراق ماليه', 'أسهم', 'اسهم', 'بورصه', 'بورصة'],
+    ['ضرائب', 'ضريبه', 'ضريبة', 'رسوم'],
+    ['قرض', 'قروض', 'تمويل', 'بنك'],
+    ['تامين', 'تأمين', 'بوالص'],
+    ['طفل', 'اطفال', 'أطفال', 'صغير'],
+    ['امرأه', 'امرأة', 'ست', 'نساء', 'مرأه'],
+    ['رجل', 'رجال', 'شخص', 'اشخاص', 'أشخاص'],
+    ['ملك', 'ملوك', 'ملكه', 'ملكة', 'سلطان', 'امبراطور'],
+    ['رئيس', 'رؤساء', 'زعيم', 'قائد'],
+    ['عالم', 'علماء', 'باحث', 'كاتب علمي'],
+    ['مخترع', 'اختراع', 'إختراع', 'اختراعات', 'ابتكار'],
+    ['جائزه', 'جائزة', 'جايزه', 'نوبل'],
+    ['عسكري', 'جيش', 'جيوش', 'قوات'],
+    ['شرطه', 'شرطة', 'بوليس', 'امن'],
+    ['مطار', 'مطارات', 'طيران'],
+    ['ميناء', 'مواني', 'ميناء بحري', 'مرسي', 'مرسى'],
+    ['كوبري', 'جسر', 'كباري', 'جسور', 'معبر'],
+    ['نفق', 'انفاق', 'أنفاق'],
+    ['سلم', 'سلالم', 'درج'],
+    ['باب', 'ابواب', 'أبواب', 'بوابه', 'بوابة'],
+    ['نافذه', 'نافذة', 'شباك', 'نوافذ'],
+    ['ساعه', 'ساعة', 'ساعات', 'وقت', 'زمن'],
+    ['تقويم', 'تاريخ', 'سنوات', 'قرن'],
+    ['لغه', 'لغة', 'لغات', 'لسان'],
+    ['حرف', 'حروف', 'ابجديه', 'أبجدية'],
+    ['رقم', 'ارقام', 'أرقام', 'عدد', 'اعداد'],
+    ['شكل', 'اشكال', 'أشكال', 'هندسي'],
+    ['مثلث', 'مثلثات', 'زاويه', 'زاوية'],
+    ['دائره', 'دائرة', 'دايره', 'محيد'],
+    ['خط', 'خطوط', 'مستقيم'],
+    ['معادله', 'معادلة', 'معادلات', 'داله', 'دالة'],
+    ['احتمال', 'احتمالات', 'إحصاء', 'احصاء'],
+    ['طاقه نوويه', 'طاقة نووية', 'نووي', 'ذري'],
+    ['كهرباء', 'كهربي', 'إلكترون', 'الكترون', 'الكترونيات'],
+    ['مغناطيس', 'مغناطيسي', 'مغنطيس'],
+    ['ضوئيات', 'ليزر', 'شعاع'],
+    ['بصريات', 'عدسه', 'عدسة', 'منظار'],
+    ['كيمياء عضويه', 'عضوي', 'مركب كيميائي'],
+    ['خلية', 'خلايا', 'خلويه', 'خلوية'],
+    ['جينات', 'جين', 'وراثه', 'وراثة', 'dna'],
+    ['فيروس', 'فيروسات', 'بكتيريا', 'ميكروب'],
+    ['مناعه', 'مناعة', 'لقاح', 'تطعيم'],
+    ['سرطان', 'اورام', 'أورام', 'ورم'],
+    ['دم', 'دماء', 'دوره دمويه'],
+    ['تنفس', 'رئه', 'رئة', 'رئتين'],
+    ['عده', 'معدة', 'معدي', 'هضم'],
+    ['كبد', 'كبدي', 'كليه', 'كلية'],
+    ['عصب', 'اعصاب', 'أعصاب', 'عصبي'],
+    ['عين', 'عيون', 'بصر', 'نظر'],
+    ['اذن', 'أذن', 'سمع', 'اذن'],
+    ['جلد', 'بشره', 'بشرة', 'جلدي'],
+    ['شعر', 'شعره', 'شعرية', 'فروة'],
+    ['عضله', 'عضلة', 'عضلات', 'ليف'],
+    ['مفصل', 'مفاصل', 'رباط', 'اربطة'],
+    ['سن', 'اسنان', 'أسنان', 'ضرس'],
+    ['لسان', 'فم', 'حلق', 'بلعوم']
+  ];
+  var SYN = {};
+  SYN_GROUPS.forEach(function (g) {
+    var ns = g.map(norm);
+    ns.forEach(function (t) {
+      var list = SYN[t] || (SYN[t] = []);
+      ns.forEach(function (u) { if (u !== t && list.indexOf(u) < 0) list.push(u); });
+    });
+  });
+
+  // معجم مفاهيم عربي -> إنجليزي (يُستخدم للبحث عبر اللغتين)
+  var CONCEPT = {
+    'سفينه': ['ship', 'boat', 'vessel'], 'مركب': ['ship', 'boat'], 'قارب': ['boat'],
+    'سياره': ['car', 'automobile', 'vehicle'], 'مركبه': ['vehicle', 'car'],
+    'طائره': ['aircraft', 'airplane', 'plane', 'flight'], 'قطار': ['train', 'railway', 'locomotive'],
+    'دراجه': ['bicycle', 'bike', 'cycling'], 'صاروخ': ['rocket', 'missile'],
+    'قمر': ['moon', 'satellite', 'lunar'], 'نجم': ['star', 'stellar'], 'كوكب': ['planet'],
+    'مجره': ['galaxy'], 'مجره حلزونيه': ['spiral galaxy'], 'مجره': ['galaxy'],
+    'سديم': ['nebula'], 'شمس': ['sun', 'solar'], 'مريخ': ['mars'], 'زحل': ['saturn'],
+    'مشتري': ['jupiter'], 'زهره': ['venus', 'flower'], 'عطارد': ['mercury'],
+    'جبل': ['mountain', 'mount', 'peak'], 'نهر': ['river'], 'بحر': ['sea', 'ocean'],
+    'محيط': ['ocean'], 'بحيره': ['lake'], 'جزيره': ['island'], 'صحرا': ['desert'],
+    'كهف': ['cave'], 'شلال': ['waterfall'], 'بركان': ['volcano'], 'زلزال': ['earthquake'],
+    'تربه': ['soil'], 'صخر': ['rock'], 'حجر': ['stone', 'rock'], 'معدن': ['mineral', 'metal'],
+    'ذهب': ['gold'], 'فضه': ['silver'], 'حديد': ['iron'], 'نحاس': ['copper'],
+    'الماس': ['diamond'], 'ياقوت': ['ruby'], 'زمرد': ['emerald'], 'رخام': ['marble'],
+    'نبات': ['plant', 'flora'], 'شجره': ['tree'], 'زهره': ['flower'], 'فاكهه': ['fruit'],
+    'خضار': ['vegetable'], 'حبوب': ['grain', 'cereal'], 'بذره': ['seed'],
+    'سمكه': ['fish'], 'طير': ['bird'], 'كلب': ['dog'], 'قطه': ['cat'], 'حصان': ['horse'],
+    'اسد': ['lion'], 'فيل': ['elephant'], 'نمر': ['tiger'], 'دب': ['bear'], 'ذئب': ['wolf'],
+    'ثعبان': ['snake'], 'تمساح': ['crocodile'], 'قرش': ['shark'], 'حوت': ['whale'],
+    'نحله': ['bee'], 'نمله': ['ant'], 'فراشه': ['butterfly'], 'عنكبوت': ['spider'],
+    'انسان': ['human'], 'قلب': ['heart'], 'مخ': ['brain'], 'كبد': ['liver'],
+    'كليه': ['kidney'], 'رئه': ['lung'], 'معده': ['stomach'], 'عظم': ['bone'],
+    'عضله': ['muscle'], 'عصب': ['nerve'], 'عين': ['eye'], 'اذن': ['ear'], 'جلد': ['skin'],
+    'دم': ['blood'], 'خليه': ['cell'], 'جين': ['gene'], 'فيروس': ['virus'],
+    'بكتيريا': ['bacteria'], 'سرطان': ['cancer'], 'لقاح': ['vaccine'], 'دواء': ['drug', 'medicine'],
+    'مرض': ['disease'], 'طبيب': ['physician', 'doctor'], 'مستشفي': ['hospital'],
+    'طاقه': ['energy', 'power'], 'كهرباء': ['electricity', 'electric'], 'نفط': ['oil', 'petroleum'],
+    'غاز': ['gas'], 'فحم': ['coal'], 'شمعه': ['candle', 'lamp'], 'بطاريه': ['battery'],
+    'محرك': ['engine', 'motor'], 'توربين': ['turbine'], 'مولد': ['generator'],
+    'حاسوب': ['computer'], 'حاسوب محمول': ['laptop'], 'هاتف': ['phone', 'telephone'],
+    'شاشه': ['screen', 'display'], 'لوحه مفاتيح': ['keyboard'], 'طابعه': ['printer'],
+    'انترنت': ['internet'], 'شبكه': ['network'], 'برنامج': ['software', 'program'],
+    'تطبيق': ['application', 'app'], 'خادم': ['server'], 'قاعده بيانات': ['database'],
+    'خوارزميه': ['algorithm'], 'ذكاء اصطناعي': ['artificial intelligence', 'ai'],
+    'روبوت': ['robot'], 'كاميرا': ['camera'], 'رادار': ['radar'], 'ليزر': ['laser'],
+    'سلاح': ['weapon', 'gun'], 'بندقيه': ['rifle', 'gun'], 'مسدس': ['pistol', 'handgun'],
+    'مدفع': ['cannon', 'artillery'], 'دبابه': ['tank'], 'صاروخ موجه': ['guided missile'],
+    'قنبله': ['bomb'], 'سيف': ['sword'], 'رمح': ['spear'], 'درع': ['shield', 'armor'],
+    'حرب': ['war'], 'معركه': ['battle'], 'جيش': ['army'], 'اسطول': ['fleet', 'navy'],
+    'قلعه': ['castle', 'fortress'], 'حصن': ['fort', 'fortress'], 'برج': ['tower'],
+    'معبد': ['temple'], 'مسجد': ['mosque'], 'كنيسه': ['church'], 'كنيس': ['synagogue'],
+    'هرم': ['pyramid'], 'مقبره': ['tomb', 'grave'], 'تمثال': ['statue'], 'نصب': ['monument'],
+    'متحف': ['museum'], 'مسرح': ['theater'], 'ملعب': ['stadium'], 'مطار': ['airport'],
+    'محطه': ['station'], 'ميناء': ['port', 'harbor'], 'جسر': ['bridge'], 'كوبري': ['bridge'],
+    'نفق': ['tunnel'], 'سد': ['dam'], 'بئر': ['well'], 'قناه': ['canal', 'channel'],
+    'مدرسه': ['school'], 'جامعه': ['university'], 'مكتبه': ['library'], 'كتاب': ['book'],
+    'روايه': ['novel'], 'شاعر': ['poet', 'poetry'], 'قصيده': ['poem'], 'مسرحيه': ['play'],
+    'لوحه': ['painting'], 'رسم': ['drawing', 'painting'], 'نحت': ['sculpture'],
+    'فن': ['art'], 'موسيقى': ['music'], 'اله موسيقيه': ['instrument', 'musical instrument'],
+    'بيانو': ['piano'], 'جيتار': ['guitar'], 'كمان': ['violin'], 'عود': ['oud', 'lute'],
+    'طبل': ['drum'], 'ناي': ['flute'], 'اغنيه': ['song'], 'اوبرا': ['opera'],
+    'فلسفه': ['philosophy'], 'فيلسوف': ['philosopher'], 'دين': ['religion'],
+    'اله': ['god', 'deity'], 'نبي': ['prophet'], 'كتاب مقدس': ['holy book', 'scripture'],
+    'صلاه': ['prayer'], 'صيام': ['fasting'], 'حج': ['pilgrimage', 'hajj'],
+    'زكاه': ['almsgiving', 'zakat'], 'قران': ['quran'], 'انجيل': ['gospel', 'bible'],
+    'توراه': ['torah'], 'مال': ['money'], 'بنك': ['bank'], 'سوق': ['market'],
+    'تجاره': ['trade', 'commerce'], 'شركه': ['company'], 'ضرائب': ['tax'], 'قرض': ['loan'],
+    'تامين': ['insurance'], 'بورصه': ['stock exchange'], 'عمله': ['currency', 'coin'],
+    'ذهب نقدي': ['cash'], 'ميزانيه': ['budget'], 'تضخم': ['inflation'],
+    'مطبخ': ['kitchen', 'cuisine'], 'طعام': ['food'], 'خبز': ['bread'], 'لحم': ['meat'],
+    'سمك': ['fish'], 'دجاج': ['chicken'], 'بيض': ['egg'], 'لبن': ['milk', 'dairy'],
+    'جبن': ['cheese'], 'قهوه': ['coffee'], 'شاي': ['tea'], 'سكر': ['sugar'],
+    'ملح': ['salt'], 'عسل': ['honey'], 'زيت': ['oil'], 'ارز': ['rice'], 'مكرونه': ['pasta'],
+    'شوكولاته': ['chocolate'], 'حلوى': ['dessert', 'sweet'], 'عصير': ['juice'],
+    'نبيذ': ['wine'], 'بيرة': ['beer'],
+    'رياضه': ['sport'], 'كره القدم': ['football', 'soccer'], 'كره السله': ['basketball'],
+    'تنس': ['tennis'], 'سباحه': ['swimming'], 'جمباز': ['gymnastics'], 'ملاكمه': ['boxing'],
+    'مصارعه': ['wrestling'], 'العاب قوى': ['athletics'], 'ماراثون': ['marathon'],
+    'اولمبياد': ['olympic'], 'بطوله': ['championship'], 'لاعب': ['player'],
+    'ملابس': ['clothing', 'clothes'], 'فستان': ['dress'], 'قميص': ['shirt'],
+    'بنطلون': ['trousers', 'pants'], 'حذاء': ['shoe'], 'قبعه': ['hat'], 'حقيبه': ['bag'],
+    'ساعه يد': ['watch'], 'نظاره': ['glasses'], 'خاتم': ['ring'], 'قلاده': ['necklace'],
+    'بيت': ['house', 'home'], 'شقه': ['apartment'], 'قصر': ['palace'], 'اثاث': ['furniture'],
+    'سرير': ['bed'], 'كرسي': ['chair'], 'ترابيزه': ['table'], 'باب': ['door'],
+    'نافذه': ['window'], 'سلم': ['stairs', 'ladder'], 'مفتاح': ['key'], 'قفل': ['lock'],
+    'مدينه': ['city'], 'قريه': ['village'], 'شارع': ['street'], 'ميدان': ['square'],
+    'حي': ['district'], 'منطقه': ['region', 'area'], 'ولايه': ['state', 'province'],
+    'دوله': ['country', 'state'], 'عاصمه': ['capital'], 'حدود': ['border'],
+    'نهر النيل': ['nile'], 'مصر': ['egypt'], 'اسكندريه': ['alexandria'],
+    'القاهره': ['cairo'], 'الاقصر': ['luxor'], 'اسوان': ['aswan'], 'الجيزه': ['giza'],
+    'فرعون': ['pharaoh'], 'ملك': ['king'], 'ملكه': ['queen'], 'امبراطور': ['emperor'],
+    'خليفه': ['caliph'], 'سلطان': ['sultan'], 'رئيس': ['president'], 'وزير': ['minister'],
+    'قائد': ['commander', 'leader'], 'جنرال': ['general'], 'عالم': ['scientist', 'scholar'],
+    'مخترع': ['inventor'], 'مهندس': ['engineer'], 'كاتب': ['writer', 'author'],
+    'رسام': ['painter'], 'ممثل': ['actor'], 'مغني': ['singer'], 'ملحن': ['composer'],
+    'رياضيات': ['mathematics', 'math'], 'جبر': ['algebra'], 'هندسه': ['geometry', 'engineering'],
+    'تفاضل': ['calculus'], 'احصاء': ['statistics'], 'احتمال': ['probability'],
+    'عدد': ['number'], 'رقم': ['number', 'digit'], 'معادله': ['equation'],
+    'دائره': ['circle'], 'مثلث': ['triangle'], 'مربع': ['square'], 'زاويه': ['angle'],
+    'خط': ['line'], 'نقطه': ['point'], 'سطح': ['surface', 'area'], 'حجم': ['volume'],
+    'كيمياء': ['chemistry'], 'عنصر': ['element'], 'مركب كيميائي': ['compound'],
+    'ذره': ['atom'], 'جزيء': ['molecule'], 'تفاعل': ['reaction'], 'حمض': ['acid'],
+    'قلوي': ['base', 'alkali'], 'ملح كيميائي': ['salt'], 'غاز نبيل': ['noble gas'],
+    'فيزياء': ['physics'], 'طاقه حركيه': ['kinetic energy'], 'جاذبيه': ['gravity'],
+    'ضوء': ['light'], 'صوت': ['sound'], 'موجه': ['wave'], 'حراره': ['heat', 'temperature'],
+    'كهرباء ساكنه': ['static electricity'], 'مغناطيسيه': ['magnetism'],
+    'مناخ': ['climate'], 'طقس': ['weather'], 'مطر': ['rain'], 'ثلج': ['snow'],
+    'رياح': ['wind'], 'اعصار': ['hurricane', 'cyclone'], 'جفاف': ['drought'],
+    'فيضان': ['flood'], 'حراره مرتفعه': ['high temperature'], 'احتباس حراري': ['global warming'],
+    'تاريخ': ['history'], 'حضاره': ['civilization'], 'امبراطوريه': ['empire'],
+    'ثوره': ['revolution'], 'استقلال': ['independence'], 'معاهده': ['treaty'],
+    'عصر': ['era', 'age'], 'قرن': ['century'], 'سنه': ['year'], 'شهر': ['month'],
+    'يوم': ['day'], 'ساعه': ['hour', 'clock'], 'دقيقه': ['minute'], 'ثانيه': ['second'],
+    'موسم': ['season'], 'تقويم': ['calendar'], 'لغه': ['language'], 'حرف': ['letter'],
+    'كلمه': ['word'], 'جمله': ['sentence'], 'نحو': ['grammar'], 'شعر ادبي': ['poetry'],
+    'قصه': ['story'], 'اسطوره': ['myth'], 'خرافه': ['legend', 'myth'], 'حكمه': ['wisdom'],
+    'مثل': ['proverb', 'example'], 'خطابه': ['speech'], 'مسرحيه ادبيه': ['drama']
+  };
+  // تطبيع مفاتيح المعجم
+  var CONCEPT_N = {};
+  Object.keys(CONCEPT).forEach(function (k) { CONCEPT_N[norm(k)] = CONCEPT[k]; });
+
+  /* ============ 7. بناء الفهرس ============ */
+  // ترتيب الحقول: كل حقل له وزن، والتخزين كقناع بتات لكل وثيقة
+  var F = { NAME_AR: 1, NAME_EN: 2, ALIAS: 4, CAT: 8, WORLD: 16, DESC: 32, LONG: 64, PHON: 128 };
+  var FW = { 1: 12, 2: 8, 4: 6, 8: 4, 16: 3, 32: 2, 64: 1, 128: 7 };
+
+  function tokensOf(text) {
+    var n = norm(text);
+    if (!n) return [];
+    return n.split(' ');
+  }
+
+  function addTokens(map, text, bit, docId, opts) {
+    var ts = tokensOf(text), i, t, st;
+    for (i = 0; i < ts.length; i++) {
+      t = ts[i];
+      if (!t || t.length < 1) continue;
+      if (isStop(t) && !(opts && opts.keepStop)) continue;
+      pushToken(map, t, docId, bit);
+      st = stem(t);
+      if (st && st !== t && st.length >= 2) pushToken(map, st, docId, bit);
+      if (opts && opts.phon) {
+        var sk = skeleton(t);
+        if (sk && sk.length >= 2) pushToken(map, '\u00a7' + sk, docId, F.PHON);
+      }
+    }
+  }
+  function pushToken(map, t, docId, bit) {
+    var arr = map[t];
+    if (!arr) arr = map[t] = [];
+    var last = arr[arr.length - 1];
+    if (last && last[0] === docId) last[1] |= bit;
+    else arr.push([docId, bit]);
+  }
+
+  function build(docs, opts) {
+    opts = opts || {};
+    var map = Object.create(null);
+    var i, d;
+    for (i = 0; i < docs.length; i++) {
+      d = docs[i];
+      if (d.ar) addTokens(map, d.ar, F.NAME_AR, i, { phon: opts.phon });
+      if (d.en) addTokens(map, d.en, F.NAME_EN, i, { phon: opts.phon });
+      if (d.sci) addTokens(map, d.sci, F.ALIAS, i, { phon: opts.phon });
+      if (d.alias) addTokens(map, d.alias, F.ALIAS, i, { phon: opts.phon });
+      if (d.cat) addTokens(map, d.cat, F.CAT, i, {});
+      if (d.world) addTokens(map, d.world, F.WORLD, i, {});
+      if (d.desc) addTokens(map, d.desc, F.DESC, i, {});
+      if (d.long) addTokens(map, d.long, F.LONG, i, {});
+    }
+    // df + ترتيب أبجدي لمفاتيح البادئة
+    var vocab = Object.keys(map);
+    var df = Object.create(null);
+    for (i = 0; i < vocab.length; i++) df[vocab[i]] = map[vocab[i]].length;
+    var sorted = vocab.slice().sort();
+    var total = docs.length;
+    var idf = Object.create(null);
+    for (i = 0; i < vocab.length; i++) {
+      var t = vocab[i];
+      idf[t] = Math.log(1 + (total - df[t] + 0.5) / (df[t] + 0.5));
+    }
+    return { docs: docs, map: map, df: df, idf: idf, sorted: sorted, n: total };
+  }
+
+  /* ============ 8. البحث ============ */
+  function expand(t) {
+    var out = [t];
+    var st = stem(t);
+    if (st && st !== t) out.push(st);
+    var sy = SYN[t];
+    if (sy) sy.forEach(function (x) { if (out.indexOf(x) < 0) out.push(x); });
+    var c = CONCEPT_N[t];
+    if (c) c.forEach(function (x) { var nx = norm(x); if (nx && out.indexOf(nx) < 0) out.push(nx); });
+    return out;
+  }
+
+  function fuzzyCandidates(idx, t, maxDist) {
+    var res = [], vocab = idx.sorted, lo = 0, hi = vocab.length, i;
+    // نطاقات الطول القريبة فقط
+    for (i = 0; i < vocab.length; i++) {
+      var v = vocab[i];
+      if (v.charCodeAt(0) === 0xA7) continue; // § صوتي
+      var dl = Math.abs(v.length - t.length);
+      if (dl > maxDist) continue;
+      if (lev(t, v, maxDist) <= maxDist) res.push(v);
+      if (res.length >= 12) break;
+    }
+    return res;
+  }
+
+  function prefixTerms(idx, t, limit) {
+    var vocab = idx.sorted, lo = 0, hi = vocab.length, mid, res = [];
+    while (lo < hi) { mid = (lo + hi) >> 1; if (vocab[mid] < t) lo = mid + 1; else hi = mid; }
+    for (var i = lo; i < vocab.length && res.length < limit; i++) {
+      if (vocab[i].indexOf(t) !== 0) break;
+      res.push(vocab[i]);
+    }
+    return res;
+  }
+
+  function search(idx, q, opt) {
+    opt = opt || {};
+    var limit = opt.limit || 30;
+    var qn = norm(q);
+    if (!qn) return { q: qn, terms: [], results: [], ms: 0 };
+    var t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    var qt = qn.split(' ');
+    var qterms = [], i, j;
+    for (i = 0; i < qt.length; i++) {
+      if (!qt[i]) continue;
+      if (isStop(qt[i]) && qt.length > 1) continue;
+      qterms.push(qt[i]);
+    }
+    if (!qterms.length) qterms = qt;
+
+    var scores = Object.create(null), matched = Object.create(null), fieldHit = Object.create(null);
+    var usedTerms = [];
+
+    for (i = 0; i < qterms.length; i++) {
+      var t = qterms[i];
+      var variants = expand(t);
+      var found = false;
+      for (j = 0; j < variants.length; j++) {
+        var v = variants[j];
+        var post = idx.map[v];
+        if (!post) continue;
+        found = true;
+        usedTerms.push(v);
+        var w = idx.idf[v] * (j === 0 ? 1 : 0.75);
+        for (var k = 0; k < post.length; k++) {
+          var docId = post[k][0], mask = post[k][1], fw = 0;
+          for (var bit in FW) { if (mask & (bit | 0)) { var x = FW[bit]; if (x > fw) fw = x; } }
+          scores[docId] = (scores[docId] || 0) + w * fw;
+          matched[docId] = (matched[docId] || 0) + 1;
+          fieldHit[docId] = (fieldHit[docId] || 0) | mask;
+        }
+      }
+      // بادئة (للكتابة أثناء البحث)
+      if (!found || opt.prefix) {
+        var ps = prefixTerms(idx, t, 40);
+        for (j = 0; j < ps.length; j++) {
+          if (ps[j].charCodeAt(0) === 0xA7) continue;
+          var p2 = idx.map[ps[j]];
+          var w2 = idx.idf[ps[j]] * 0.6;
+          for (var k2 = 0; k2 < p2.length; k2++) {
+            scores[p2[k2][0]] = (scores[p2[k2][0]] || 0) + w2 * 4;
+            matched[p2[k2][0]] = (matched[p2[k2][0]] || 0) + 0.5;
+            fieldHit[p2[k2][0]] = (fieldHit[p2[k2][0]] || 0) | p2[k2][1];
+          }
+        }
+      }
+      // تقريب إملائي
+      if (!found && t.length >= 3) {
+        var md = t.length >= 6 ? 2 : 1;
+        var cands = fuzzyCandidates(idx, t, md);
+        for (j = 0; j < cands.length; j++) {
+          var c = cands[j], p3 = idx.map[c];
+          var d = lev(t, c, md);
+          var w3 = idx.idf[c] * (1 - 0.25 * d) * 0.9;
+          for (var k3 = 0; k3 < p3.length; k3++) {
+            scores[p3[k3][0]] = (scores[p3[k3][0]] || 0) + w3 * 6;
+            matched[p3[k3][0]] = (matched[p3[k3][0]] || 0) + 0.6;
+            fieldHit[p3[k3][0]] = (fieldHit[p3[k3][0]] || 0) | p3[k3][1];
+          }
+        }
+      }
+      // هيكل صوتي (عربي <-> إنجليزي)
+      var sk = skeleton(t);
+      if (sk && sk.length >= 2) {
+        var pp = idx.map['\u00a7' + sk];
+        var keys = pp ? ['\u00a7' + sk] : [];
+        if (!keys.length) {
+          var ph = prefixTerms(idx, '\u00a7' + sk, 5);
+          ph.forEach(function (x) { if (x.length - 1 - sk.length <= 2) keys.push(x); });
+        }
+        keys.forEach(function (key) {
+          var pl = idx.map[key];
+          var w4 = (idx.idf[key] || 1) * 0.8;
+          for (var k4 = 0; k4 < pl.length; k4++) {
+            scores[pl[k4][0]] = (scores[pl[k4][0]] || 0) + w4 * 7;
+            matched[pl[k4][0]] = (matched[pl[k4][0]] || 0) + 0.4;
+          }
+        });
+      }
+    }
+
+    // مكافآت الترتيب: اسم مطابق، بداية الاسم، تغطية كل الكلمات
+    var ids = Object.keys(scores);
+    var out = [];
+    var nq = qterms.length;
+    for (i = 0; i < ids.length; i++) {
+      var id = +ids[i], doc = idx.docs[id], s = scores[id];
+      var nameAr = doc.nar || '', nameEn = doc.nen || '';
+      var cov = Math.min(1, matched[id] / nq);
+      s *= (0.35 + 0.65 * cov);
+      if (nameAr === qn || nameEn === qn) s += 500;
+      else if (nameAr.indexOf(qn) === 0 || nameEn.indexOf(qn) === 0) s += 120;
+      else if (nameAr.indexOf(qn) > 0 || nameEn.indexOf(qn) > 0) s += 40;
+      if (fieldHit[id] & F.NAME_AR) s += 30;
+      if (fieldHit[id] & F.NAME_EN) s += 20;
+      if (doc.sl) s += Math.min(30, Math.log(1 + doc.sl) * 4);
+      out.push({ i: id, s: s });
+    }
+    out.sort(function (a, b) { return b.s - a.s; });
+    var t1 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    return { q: qn, terms: usedTerms, results: out.slice(0, limit), total: out.length, ms: t1 - t0 };
+  }
+
+  /* ============ 9. تسلسل مضغوط للمتصفح ============ */
+  function b36(n) { return n.toString(36); }
+  function serialize(idx) {
+    var tokens = {}, keys = Object.keys(idx.map), i;
+    for (i = 0; i < keys.length; i++) {
+      var arr = idx.map[keys[i]], parts = [];
+      for (var j = 0; j < arr.length; j++) parts.push(b36(arr[j][0]) + '.' + b36(arr[j][1]));
+      tokens[keys[i]] = parts.join(',');
+    }
+    return {
+      v: 1, n: idx.n,
+      docs: idx.docs.map(function (d) { return [d.id, d.ar || '', d.en || '', d.wAr || '', d.cat || '', d.w || '', d.sl || 0]; }),
+      t: tokens
+    };
+  }
+  function deserialize(data) {
+    var map = Object.create(null), k, parts, i, arr;
+    for (k in data.t) {
+      parts = data.t[k].split(',');
+      arr = new Array(parts.length);
+      for (i = 0; i < parts.length; i++) {
+        var p = parts[i].split('.');
+        arr[i] = [parseInt(p[0], 36), parseInt(p[1], 36)];
+      }
+      map[k] = arr;
+    }
+    var docs = data.docs.map(function (r) {
+      return { id: r[0], ar: r[1], en: r[2], world: r[3], cat: r[4], w: r[5], sl: r[6], nar: norm(r[1]), nen: norm(r[2]) };
+    });
+    var vocab = Object.keys(map), df = Object.create(null), idf = Object.create(null);
+    for (i = 0; i < vocab.length; i++) {
+      df[vocab[i]] = map[vocab[i]].length;
+      idf[vocab[i]] = Math.log(1 + (data.n - df[vocab[i]] + 0.5) / (df[vocab[i]] + 0.5));
+    }
+    return { docs: docs, map: map, df: df, idf: idf, sorted: vocab.slice().sort(), n: data.n };
+  }
+
+  var API = {
+    norm: norm, stem: stem, stem0: stem0, skeleton: skeleton, lev: lev, isStop: isStop,
+    build: build, search: search, serialize: serialize, deserialize: deserialize,
+    SYN: SYN, CONCEPT: CONCEPT_N, F: F
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  root.ArSearch = API;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ============ 10. فهرس في الذاكرة يُبنى على الجهاز (بدون ملف فهرس) ============ */
+(function (root) {
+  var A = root.ArSearch;
+
+  function push(map, key, id) {
+    var a = map[key];
+    if (!a) { map[key] = [id]; return; }
+    if (a[a.length - 1] !== id) a.push(id);
+  }
+
+  function prep(docs) {
+    var post = Object.create(null);   // كلمة -> [أرقام الوثائق]
+    var skmap = Object.create(null);  // هيكل صوتي -> [أرقام الوثائق]
+    var catpost = Object.create(null), worldpost = Object.create(null);
+    var out = new Array(docs.length);
+    var i, j;
+    for (i = 0; i < docs.length; i++) {
+      var d = docs[i];
+      var nar = A.norm(d.ar || ''), nen = A.norm(d.en || '');
+      var ta = nar ? nar.split(' ') : [], te = nen ? nen.split(' ') : [];
+      var toks = ta.concat(te);
+      var st = new Array(toks.length), sk = new Array(toks.length);
+      for (j = 0; j < toks.length; j++) {
+        st[j] = A.stem(toks[j]);
+        sk[j] = A.skeleton(toks[j]);
+        push(post, toks[j], i);
+        if (st[j] && st[j] !== toks[j]) push(post, st[j], i);
+        if (sk[j] && sk[j].length >= 3) push(skmap, sk[j], i);
+      }
+      var catn = A.norm(d.cat || ''), wn = A.norm(d.world || '');
+      var ct = catn ? catn.split(' ') : [], wt = wn ? wn.split(' ') : [];
+      for (j = 0; j < ct.length; j++) { push(catpost, ct[j], i); push(catpost, A.stem0(ct[j]), i); }
+      for (j = 0; j < wt.length; j++) { push(worldpost, wt[j], i); push(worldpost, A.stem0(wt[j]), i); }
+      out[i] = {
+        d: d, nar: nar, nen: nen,
+        narSp: ' ' + nar + ' ', nenSp: ' ' + nen + ' ',
+        ntoks: ta.length ? ta.length : te.length,
+        pop: d.sl ? Math.min(90, Math.log(1 + d.sl) * 9) : 0
+      };
+    }
+    return { docs: out, post: post, skmap: skmap, catpost: catpost, worldpost: worldpost, vocab: Object.keys(post).sort() };
+  }
+
+  function expandQuery(qn) {
+    var qt = qn.split(' '), out = [], i, j;
+    for (i = 0; i < qt.length; i++) {
+      var t = qt[i];
+      if (!t) continue;
+      if (A.isStop(t) && qt.length > 1) continue;
+      var vars = [{ v: t, k: 0 }];
+      var st = A.stem(t);
+      if (st && st !== t) vars.push({ v: st, k: 1 });
+      var sy = A.SYN[t];
+      if (sy) for (j = 0; j < sy.length; j++) if (!vars.some(function (o) { return o.v === sy[j]; })) vars.push({ v: sy[j], k: 2 });
+      var cc = A.CONCEPT[t] || A.CONCEPT[st];
+      if (cc) for (j = 0; j < cc.length; j++) {
+        var nc = A.norm(cc[j]);
+        if (nc && !vars.some(function (o) { return o.v === nc; })) vars.push({ v: nc, k: 3 });
+      }
+      out.push({ t: t, st: st, sk: A.skeleton(t), vars: vars });
+    }
+    return out;
+  }
+
+  var KINDW = { 0: 10, 1: 9.5, 2: 7, 3: 7.5 };
+
+  var QW = { exact: 1, stem: 0.95, syn: 0.6, concept: 0.6, prefix: 0.5, skel: 0.4, fuzzy: 0.3 };
+  function addTerm(local, ids, w, q) {
+    if (!ids) return;
+    for (var i = 0; i < ids.length; i++) {
+      var id = ids[i], prev = local.get(id);
+      if (prev === undefined || w > prev[0]) local.set(id, [w, q, ids.length]);
+    }
+  }
+
+  function prefixTokens(vocab, p, limit) {
+    var lo = 0, hi = vocab.length, mid;
+    while (lo < hi) { mid = (lo + hi) >> 1; if (vocab[mid] < p) lo = mid + 1; else hi = mid; }
+    var res = [];
+    for (var i = lo; i < vocab.length && res.length < limit; i++) {
+      if (vocab[i].lastIndexOf(p, 0) !== 0) break;
+      res.push(vocab[i]);
+    }
+    return res;
+  }
+
+  function search(idx, q, opt) {
+    opt = opt || {};
+    var limit = opt.limit || 30;
+    var qn = A.norm(q);
+    if (!qn) return { q: qn, results: [], total: 0, ms: 0 };
+    var t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    var qs = expandQuery(qn);
+    if (!qs.length) return { q: qn, results: [], total: 0, ms: 0 };
+    var nq = qs.length, i, j, k, nDocs = idx.docs.length;
+
+    var total = new Map();   // docId -> مجموع
+    var cov = new Map();     // docId -> عدد الكلمات المطابقة
+    var qual = new Map();    // docId -> مجموع جودة المطابقة (0..1 لكل كلمة)
+
+    function merge(local, term) {
+      local.forEach(function (val, id) {
+        var w = val[0], q = val[1] === undefined ? 0.5 : val[1], df = val[2] || 1;
+        var idf = Math.log(1 + (nDocs - df + 0.5) / (df + 0.5));
+        total.set(id, (total.get(id) || 0) + w * (1 + 0.12 * Math.min(8, term.length)) * (0.6 + 0.4 * idf / 6));
+        cov.set(id, (cov.get(id) || 0) + 1);
+        qual.set(id, (qual.get(id) || 0) + q);
+      });
+    }
+
+    var noExact = 0, catExact = false, worldExact = false;
+    for (j = 0; j < nq; j++) {
+      var Q = qs[j], local = new Map();
+      if (!idx.post[Q.t]) noExact++;
+      for (k = 0; k < Q.vars.length; k++) {
+        addTerm(local, idx.post[Q.vars[k].v], KINDW[Q.vars[k].k], Q.vars[k].k === 0 ? QW.exact : Q.vars[k].k === 1 ? QW.stem : Q.vars[k].k === 2 ? QW.syn : QW.concept);
+      }
+      // التصنيف والعالم مرشحون أيضًا
+      var cid0 = idx.catpost[Q.t] || idx.catpost[A.stem0(Q.t)];
+      var wid0 = idx.worldpost[Q.t] || idx.worldpost[A.stem0(Q.t)];
+      if (cid0) catExact = true;
+      if (wid0) worldExact = true;
+      if (cid0) for (k = 0; k < cid0.length; k++) if (!total.has(cid0[k])) total.set(cid0[k], 0);
+      if (wid0) for (k = 0; k < wid0.length; k++) if (!total.has(wid0[k])) total.set(wid0[k], 0);
+      // بادئة (كما يكتب المستخدم)
+      var pt = prefixTokens(idx.vocab, Q.t, 60);
+      for (k = 0; k < pt.length; k++) {
+        var tk = pt[k];
+        if (tk === Q.t) continue;
+        addTerm(local, idx.post[tk], 3 + 3 * (Q.t.length / tk.length), QW.prefix * (Q.t.length / tk.length));
+      }
+      // هيكل صوتي (عربي <-> إنجليزي)
+      if (Q.sk && Q.sk.length >= 4) addTerm(local, idx.skmap[Q.sk], 4, QW.skel);
+      merge(local, Q.t);
+    }
+
+    // تقريب إملائي لو النتائج ضعيفة
+    var usedFuzzy = false;
+    if (total.size < 6 || (noExact && !catExact && !worldExact)) {
+      usedFuzzy = true;
+      for (j = 0; j < nq; j++) {
+        var Q2 = qs[j];
+        if (Q2.t.length < 3) continue;
+        var maxD = Q2.t.length >= 6 ? 2 : 1;
+        var local2 = new Map(), vocab = idx.vocab, found = 0;
+        for (i = 0; i < vocab.length && found < 40; i++) {
+          var v = vocab[i];
+          if (Math.abs(v.length - Q2.t.length) > maxD) continue;
+          if (v.charCodeAt(0) !== Q2.t.charCodeAt(0) && v.charCodeAt(1) !== Q2.t.charCodeAt(1)) continue;
+          var d = A.lev(Q2.t, v, maxD);
+          if (d <= maxD) { addTerm(local2, idx.post[v], d === 1 ? 5 : 3.5, d === 1 ? QW.fuzzy : QW.fuzzy * 0.7); found++; }
+        }
+        merge(local2, Q2.t);
+      }
+    }
+
+    var ids = Array.from(total.keys());
+    var out = [];
+    for (i = 0; i < ids.length; i++) {
+      var id = ids[i], D = idx.docs[id], score = total.get(id);
+      var c = cov.get(id) || 1;
+      score *= (0.35 + 0.65 * Math.min(1, c / nq));
+      // مكافآت الاسم
+      var ql = qual.get(id) || 0;
+      if (D.nar === qn || D.nen === qn) score += 1000;
+      else {
+        score += 300 * Math.min(1, ql / Math.max(1, D.ntoks));
+        if (D.nar.indexOf(qn) === 0 || D.nen.indexOf(qn) === 0) score += 15;
+      }
+      // تصنيف وعالم
+      var catHit = false, worldHit = false;
+      for (j = 0; j < nq; j++) {
+        var cids = idx.catpost[qs[j].t] || idx.catpost[A.stem0(qs[j].t)];
+        if (cids && cids.indexOf(id) >= 0) catHit = true;
+        var wids = idx.worldpost[qs[j].t] || idx.worldpost[A.stem0(qs[j].t)];
+        if (wids && wids.indexOf(id) >= 0) worldHit = true;
+      }
+      if (catHit) score += 40;
+      if (worldHit) score += 190;
+      score += D.pop;
+      if (opt.world && D.d.w === opt.world) score += 25;
+      out.push({ i: id, s: score });
+    }
+    // مطابقة الوصف (لو الوصف محمَّل) بوزن أقل من الاسم والتصنيف
+    if (idx.descpost) {
+      var have = Object.create(null);
+      out.forEach(function (r) { have[r.i] = 1; });
+      var dloc = new Map();
+      for (j = 0; j < nq; j++) {
+        var dd = idx.descpost[qs[j].t] || idx.descpost[qs[j].st];
+        if (dd) addTerm(dloc, dd, 3, QW.concept);
+      }
+      var dadd = [];
+      dloc.forEach(function (val, id) { if (!have[id]) dadd.push({ i: id, s: val[0] * 2.2 + (idx.docs[id].pop || 0) }); });
+      dadd.sort(function (a, b) { return b.s - a.s; });
+      for (i = 0; i < dadd.length && i < 200; i++) out.push(dadd[i]);
+    }
+    out.sort(function (a, b) { return b.s - a.s; });
+    var t1 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    return { q: qn, results: out.slice(0, limit), total: out.length, ms: t1 - t0, fuzzy: usedFuzzy };
+  }
+
+  // إرفاق الوصف بفهرس جاهز (يُحمَّل عند الطلب فقط)
+  function attachDesc(idx, list) {
+    var byId = Object.create(null), i;
+    for (i = 0; i < idx.docs.length; i++) byId[idx.docs[i].d.id] = i;
+    var post = Object.create(null);
+    for (i = 0; i < list.length; i++) {
+      var id = byId[list[i][0]];
+      if (id === undefined) continue;
+      var ts = A.norm(list[i][1]).split(' ');
+      for (var j = 0; j < ts.length; j++) {
+        if (!ts[j] || ts[j].length < 3) continue;
+        push(post, ts[j], id);
+        var st = A.stem(ts[j]);
+        if (st && st !== ts[j] && st.length >= 3) push(post, st, id);
+      }
+    }
+    idx.descpost = post;
+    return idx;
+  }
+  A.attachDesc = attachDesc;
+  A.prep = prep; A.searchScan = search; A.searchMem = search; A.expandQuery = expandQuery;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function(){
+  var A = window.ArSearch;
+  var $ = function(id){ return document.getElementById(id); };
+  var DATA = null, DOCS = null, IDX = null, DESC = null, loading = false, ready = false;
+  var SUGG = ['الهرم الأكبر','نيوتن','سفينة','مسجد','ذهب','بركان','حرب','شاي'];
+
+  function loadData(){
+    if (DATA) return Promise.resolve(DATA);
+    return fetch('data.json').then(function(r){ return r.json(); }).then(function(d){
+      DATA = d;
+      DOCS = d.d.map(function(r){
+        return { id:r[0], ar:r[1]||'', en:r[2]||'', world:d.w[r[3]]||'', cat:d.c[r[4]]||'', w:d.wid[r[3]]||'', sl:r[5]||0 };
+      });
+      return d;
+    });
+  }
+  function buildIndex(){
+    if (IDX) return IDX;
+    var t0 = performance.now();
+    IDX = A.prep(DOCS);
+    window.__prepMs = performance.now() - t0;
+    document.documentElement.setAttribute('data-prep-ms', Math.round(window.__prepMs));
+    return IDX;
+  }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  // تظليل واعي بالهمزات والتشكيل: كل حرف عربي يسمح بعده بعلامات، والألف/الياء/الهاء تقبل صورها
+  function qRegex(t){
+    var AL = {'ا':'[اأإآٱ]','ي':'[يى]','ه':'[هة]','و':'[وؤ]'};
+    var out = '';
+    for (var i = 0; i < t.length; i++){
+      var c = t.charAt(i);
+      out += (AL[c] || c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')) + '[\u064B-\u0652\u0670\u0640]*';
+    }
+    return new RegExp('(' + out + ')','g');
+  }
+  function hl(text, qn){
+    var parts = qn.split(' ').filter(function(t){ return t.length > 1; });
+    var out = esc(text);
+    parts.forEach(function(t){
+      try { out = out.replace(qRegex(t), '<mark>$1</mark>'); } catch(e){}
+    });
+    return out;
+  }
+  function render(res, qn, total, ms){
+    var box = $('res');
+    if (!res.length){
+      box.innerHTML = '';
+      $('empty').style.display = 'block';
+      $('cnt').textContent = 'مفيش نتائج';
+      $('ms').textContent = '';
+      return;
+    }
+    $('empty').style.display = 'none';
+    $('cnt').innerHTML = '<b>' + total + '</b> نتيجة' + (res.length < total ? ' — أول ' + res.length : '');
+    $('ms').textContent = ms.toFixed(1) + ' مللي ثانية';
+    document.documentElement.setAttribute('data-search-ms', ms.toFixed(2));
+    var html = '';
+    for (var i = 0; i < res.length; i++){
+      var d = DOCS[res[i].i];
+      var title = d.ar || d.en || d.id;
+      var sub = d.ar && d.en ? d.en : '';
+      html += '<a class="card" href="/w/' + encodeURIComponent(d.w) + '/#/i/' + encodeURIComponent(d.id) + '">' +
+        '<div class="t">' + hl(title, qn) + '</div>' +
+        (sub ? '<div class="e">' + esc(sub) + '</div>' : '') +
+        '<div class="b">' + esc(d.world) + (d.cat ? ' <i>›</i> ' + esc(d.cat) : '') + '</div></a>';
+    }
+    box.innerHTML = html;
+  }
+  function run(q){
+    q = (q || '').trim();
+    $('clr').style.display = q ? 'block' : 'none';
+    if (!q){ $('res').innerHTML=''; $('cnt').textContent=''; $('ms').textContent=''; $('empty').style.display='none'; $('tier2').style.display='none'; return; }
+    var qn = A.norm(q);
+    if (!qn) return;
+    if (!IDX){
+      if (!ready){ $('cnt').innerHTML = '<span class="load"></span>بنجهّز البحث…'; return; }
+      buildIndex();
+    }
+    var r = A.searchScan(IDX, q, { limit: 40 });
+    render(r.results, qn, r.total, r.ms);
+    if (r.total < 5 && !DESC){ loadDesc(q); }
+  }
+  function loadDesc(q){
+    $('tier2').style.display = 'block';
+    fetch('desc.json').then(function(r){ return r.json(); }).then(function(list){
+      A.attachDesc(IDX, list); DESC = list;
+      $('tier2').style.display = 'none';
+      run(q);
+    }).catch(function(){ $('tier2').style.display = 'none'; });
+  }
+  var tmr = null;
+  $('q').addEventListener('input', function(e){
+    var v = e.target.value;
+    clearTimeout(tmr);
+    tmr = setTimeout(function(){ run(v); history.replaceState(null,'', v ? '?q=' + encodeURIComponent(v) : location.pathname); }, 120);
+  });
+  $('clr').addEventListener('click', function(){ $('q').value=''; run(''); $('q').focus(); history.replaceState(null,'',location.pathname); });
+  $('q').addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ var a = document.querySelector('#res .card'); if (a) a.click(); }
+  });
+  // اقتراحات
+  $('chips').innerHTML = SUGG.map(function(s){ return '<span class="chip" data-q="' + s + '">' + s + '</span>'; }).join('');
+  $('chips').addEventListener('click', function(e){
+    var t = e.target.getAttribute('data-q'); if (!t) return;
+    $('q').value = t; run(t);
+  });
+
+  // تحميل البيانات وبناء الفهرس
+  var start = function(){
+    var q = new URLSearchParams(location.search).get('q') || '';
+    if (q){ $('q').value = q; $('cnt').innerHTML = '<span class="load"></span>بنجهّز البحث…'; }
+    loadData().then(function(){
+      ready = true;
+      buildIndex();               // ~300ms مرة واحدة عند أول تحميل
+      if (q) run(q);
+    });
+  };
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
+</body>
+</html>
