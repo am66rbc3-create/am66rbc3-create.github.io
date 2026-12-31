@@ -16,6 +16,7 @@ function imgUrl(u, w) {
   return u;
 }
 
+const SHOWN = {};
 function isSens(it) { return !!(it && it.sensitive); }
 function revealBtn() { return '<button class="reveal" type="button" onclick="var w=this.parentNode;w.classList.toggle(\'shown\');this.textContent=w.classList.contains(\'shown\')?\'إخفاء الصورة\':\'إظهار الصورة\'">إظهار الصورة</button>'; }
 function wrapImg(html, it) { return isSens(it) ? '<span class="blurwrap">' + html + revealBtn() + '</span>' : html; }
@@ -94,14 +95,17 @@ function card(it) {
   const ini = '<span class="ini">' + esc(((it.ar || it.en || '?').trim().charAt(0)) || '?') + '</span>';
   const fb = esc(imgUrl(imgs[0], 320));
   const loc = esc(it.loc || imgUrl(imgs[0], 320));
-  const mos = ini + (n ? '<img class="fill' + (isSens(it) ? ' blurred' : '') + '" width="480" height="640" src="' + loc + '" data-fb="' + fb + '" alt="' + esc(it.ar || it.en || '') +
+  const mos = ini + (n ? '<img class="fill' + (isSens(it) ? ' blurred' : '') + '" width="320" height="320" src="' + loc + '" data-fb="' + (it.loc ? '' : fb) + '" alt="' + esc(it.ar || it.en || '') +
       '" loading="lazy" decoding="async" onerror="if(!this.dataset.e){this.dataset.e=1;this.src=this.dataset.fb}else{this.style.display=\'none\'}">' : '');
   const cnt = n > 1 ? '<em class="cnt">' + arNum(n) + '</em>' : '';
-  return '<a class="fsq" href="#/i/' + esc(it.id) + '">' + mos + cnt +
-    '<div class="cap2"><b>' + esc(it.ar || it.en || '') + '</b>' +
-    (it.en && it.ar ? '<span class="en ltr">' + esc(it.en) + '</span>' : '') + '</div></a>';
+  const num = it.num ? '<b class="cnum">' + esc(it.num.v) + '</b><span class="ck">' + esc(it.num.k) + '</span>' : '';
+  const line = it.line ? '<span class="cline">' + esc(it.line) + '</span>' : '';
+  return '<a class="fsq" href="#/i/' + esc(it.id) + '"><span class="th">' + mos + cnt +
+    '<span class="cap2"><b>' + esc(it.ar || it.en || '') + '</b>' +
+    (it.en && it.ar ? '<span class="en ltr">' + esc(it.en) + '</span>' : '') + '</span></span>' +
+    '<span class="cbody">' + (num || '<b class="cname">' + esc(it.ar || it.en || '') + '</b>') + line +
+    '<span class="csrc">ويكيميديا · ويكي بيانات</span></span></a>';
 }
-const SHOWN = {};
 function grid(list) {
   const key = location.hash || '#/';
   const n = SHOWN[key] || 60;
@@ -112,25 +116,71 @@ function grid(list) {
 }
 
 /* ---------- pages ---------- */
+function famOf(wid) {
+  const fams = window.__FAMILIES || [];
+  for (const f of fams) if ((f.worlds || []).includes(wid)) return f;
+  return null;
+}
+function searchBox() {
+  return '<div class="topq"><input id="tq" type="search" placeholder="ابحث في كل العوالم — عربي أو إنجليزي" autocomplete="off"></div>';
+}
+function wireSearch() {
+  const q = $('#tq');
+  if (!q) return;
+  q.addEventListener('input', e => {
+    clearTimeout(q._t);
+    q._t = setTimeout(() => {
+      const v = e.target.value.trim();
+      if (v) location.hash = '#/search/' + encodeURIComponent(v);
+    }, 220);
+  });
+}
 function home() {
   const ws = (window.__WORLDS || []);
   const live = ws.filter(w => w.status === 'live');
-  return '<div class="hero"><h1>موسوعة العوالم</h1><p>كل شيء في العالم له مكان: عوالم، أقسام، تصنيفات، وبطاقة لكل عنصر.</p>' +
+  const fams = (window.__FAMILIES || []).filter(f => (f.worlds || []).some(id => live.some(w => w.id === id)));
+  const total = live.reduce((a, w) => a + (w.count || 0), 0);
+  return '<div class="hero"><h1>موسوعة العوالم</h1><p>كل شيء في العالم له مكان: ست عائلات، وجوّاها العوالم والأقسام والتصنيفات، وبطاقة لكل عنصر.</p>' +
     '<div class="hstats"><div><b>' + arNum(live.length) + '</b><span>عالم</span></div>' +
-    '<div><b>' + arNum(live.reduce((a, w) => a + (w.count || 0), 0)) + '</b><span>عنصر</span></div></div></div>' +
-    '<div class="sec-h"><h2>العوالم</h2><span>' + arNum(live.length) + ' عالم</span></div>' +
-    '<div class="wgrid">' + live.map(w =>
-      '<a class="wcard" href="/w/' + esc(w.id) + '/"><div class="wi">' + esc(w.icon || '') + '</div>' +
-      '<div class="wt"><b>' + esc(w.ar) + '</b><span>' + esc(w.tagline || '') + '</span>' +
-      '<i>' + arNum(w.count || 0) + ' عنصر</i></div></a>').join('') + '</div>';
+    '<div><b>' + arNum(total) + '</b><span>عنصر</span></div>' +
+    '<div><b>' + arNum(fams.length) + '</b><span>عائلة</span></div></div></div>' +
+    searchBox() +
+    recentBlock() +
+    '<div class="sec-h"><h2>العائلات</h2><span>' + arNum(fams.length) + ' عائلة</span></div>' +
+    '<div class="famgrid">' + fams.map(f => {
+      const ids = (f.worlds || []).filter(id => live.some(w => w.id === id));
+      const cnt = ids.reduce((a, id) => a + ((live.find(w => w.id === id) || {}).count || 0), 0);
+      return '<a class="famcard" href="#/f/' + esc(f.id) + '"><div><div class="fn">' + esc(f.ar) + '</div>' +
+        '<div class="fd">' + esc(f.desc || '') + '</div></div>' +
+        '<div class="fc">' + arNum(ids.length) + '<small>عالم</small></div>' +
+        '<div class="fc">' + arNum(cnt) + '<small>عنصر</small></div></a>';
+    }).join('') + '</div>';
+}
+function familyView(fid) {
+  const fams = window.__FAMILIES || [];
+  const f = fams.find(x => x.id === fid);
+  if (!f) return '<p class="narr">العائلة غير موجودة.</p>';
+  const ws = (window.__WORLDS || []).filter(w => w.status === 'live' && (f.worlds || []).includes(w.id));
+  const cnt = ws.reduce((a, w) => a + (w.count || 0), 0);
+  return crumbs([{ t: 'الرئيسية', u: '#/' }, { t: f.ar }]) + searchBox() +
+    '<div class="hero"><h1>' + esc(f.ar) + '</h1><p>' + esc(f.desc || '') + '</p>' +
+    '<div class="hstats"><div><b>' + arNum(ws.length) + '</b><span>عالم</span></div>' +
+    '<div><b>' + arNum(cnt) + '</b><span>عنصر</span></div></div></div>' +
+    '<div class="wgrid">' + ws.map(w =>
+      '<a class="wcard" href="/w/' + esc(w.id) + '/"><div class="wt"><b>' + esc(w.ar) + '</b>' +
+      '<span>' + esc(w.tagline || '') + '</span><i>' + arNum(w.count || 0) + ' عنصر</i></div></a>').join('') + '</div>';
 }
 function worldHome() {
-  return '<div class="hero"><h1>' + esc(D.ar) + '</h1><p>' + esc(D.desc || D.tagline || '') + '</p>' +
+  const _f = famOf(WORLD);
+  return crumbs([{ t: 'الرئيسية', u: '#/' }].concat(_f ? [{ t: _f.ar, u: '#/f/' + _f.id }] : []).concat([{ t: D.ar }])) +
+    searchBox() + '<div class="hero"><h1>' + esc(D.ar) + '</h1><p>' + esc(D.desc || D.tagline || '') + '</p>' +
     '<div class="hstats"><div><b>' + arNum(D.count || ALL.length) + '</b><span>عنصر</span></div>' +
     '<div><b>' + arNum(D.sections.length) + '</b><span>قسم</span></div>' +
     '<div><b>' + arNum(D.sections.reduce((a, s) => a + s.cats.length, 0)) + '</b><span>تصنيف</span></div></div>' +
     '<div class="btnrow"><a class="btn" href="#/index">الفهرس</a><a class="btn ghost" href="#/search">بحث</a>' +
     '<a class="btn ghost" href="#/play/all/all">▶ عرض الشرائح</a></div></div>' +
+    '<div class="sec-h"><h2>أبرز العناصر</h2><span>' + arNum(12) + ' من ' + arNum(ALL.length) + '</span></div>' +
+    grid(ALL.slice(0, 12)) +
     D.sections.map(s => '<div class="sec-h"><h2>' + esc(s.ar) + '</h2>' +
       '<span>' + arNum(s.cats.reduce((a, c) => a + c.items.length, 0)) + ' عنصر</span></div>' +
       '<div class="catrows">' + s.cats.map(c =>
@@ -140,7 +190,7 @@ function worldHome() {
 }
 function sectionView(sid) {
   const s = SEC[sid]; if (!s) return '<p class="narr">القسم غير موجود.</p>';
-  return crumbs([{ t: 'العالم', u: '#/' }, { t: D.ar, u: '#/' }, { h: s.ar }]) +
+  return searchBox() + crumbs([{ t: 'الرئيسية', u: '#/' }, { t: D.ar, u: '#/' }, { h: s.ar }]) +
     '<div class="sec-h"><h2>' + esc(s.ar) + '</h2><span>' + arNum(s.cats.reduce((a, c) => a + c.items.length, 0)) + ' عنصر</span></div>' +
     '<div class="catrows">' + s.cats.map(c =>
       '<a class="catrow" href="#/c/' + esc(s.id) + '/' + esc(c.id) + '">' +
@@ -148,6 +198,26 @@ function sectionView(sid) {
       '<div class="cn">' + arNum(c.items.length) + '</div></a>').join('') + '</div>';
 }
 let ARONLY = false;
+const FILT = {};
+function filterBar(sid, cid, items) {
+  const key = sid + '/' + cid;
+  const counts = {};
+  for (const it of items) for (const f of (it.facts || [])) {
+    const v = String(f[1]);
+    if (v.length > 22) continue;
+    counts[f[0]] = counts[f[0]] || {};
+    counts[f[0]][v] = (counts[f[0]][v] || 0) + 1;
+  }
+  const keys = Object.keys(counts).filter(k => Object.keys(counts[k]).length >= 2 && Object.keys(counts[k]).length <= 40)
+    .sort((a, b) => Object.keys(counts[b]).length - Object.keys(counts[a]).length).slice(0, 3);
+  if (!keys.length) return '';
+  const cur = FILT[key] || {};
+  return '<div class="filters">' + keys.map(k => {
+    const vals = Object.keys(counts[k]).sort((a, b) => counts[k][b] - counts[k][a]);
+    return '<select data-fk="' + esc(k) + '"><option value="">' + esc(k) + ': الكل</option>' +
+      vals.map(v => '<option value="' + esc(v) + '"' + (cur[k] === v ? ' selected' : '') + '>' + esc(v) + ' (' + arNum(counts[k][v]) + ')</option>').join('') + '</select>';
+  }).join('') + '</div>';
+}
 function categoryView(sid, cid) {
   const s = SEC[sid], c = s && CAT[sid + '/' + cid];
   if (!c) return '<p class="narr">التصنيف غير موجود.</p>';
@@ -157,14 +227,38 @@ function categoryView(sid, cid) {
     const aa = a.ar && /[\u0600-\u06FF]/.test(a.ar) ? 0 : 1, bb = b.ar && /[\u0600-\u06FF]/.test(b.ar) ? 0 : 1;
     return aa - bb || String(a.ar || a.en || '').localeCompare(String(b.ar || b.en || ''), 'ar');
   });
-  return crumbs([{ t: 'العالم', u: '#/' }, { t: D.ar, u: '#/' }, { t: s.ar, u: '#/s/' + s.id }, { h: c.ar }]) +
+  const fbar = filterBar(sid, cid, items);
+  const fv = FILT[sid + '/' + cid] || {};
+  if (Object.keys(fv).length) {
+    items = items.filter(i => Object.keys(fv).every(k => (i.facts || []).some(f => f[0] === k && String(f[1]) === fv[k])));
+  }
+  return searchBox() + crumbs([{ t: 'الرئيسية', u: '#/' }, { t: D.ar, u: '#/' }, { t: s.ar, u: '#/s/' + s.id }, { h: c.ar }]) +
     '<div class="sec-h"><h2>' + esc(c.ar) + '</h2><span>' + arNum(items.length) + ' عنصر</span></div>' +
     '<div class="btnrow"><button class="btn ghost" id="aronly">' + (ARONLY ? '√ العربي فقط' : 'العربي فقط') + '</button>' +
     '<a class="btn" href="#/play/' + esc(s.id) + '/' + esc(c.id) + '">▶ عرض الشرائح</a>' +
     '<a class="btn ghost" href="#/index">الفهرس</a><a class="btn ghost" href="#/search">بحث</a></div>' +
-    grid(items);
+    fbar + grid(items);
+}
+function rememberItem(id) {
+  try {
+    const k = 'wa_recent';
+    let a = JSON.parse(localStorage.getItem(k) || '[]');
+    a = a.filter(x => x.id !== id);
+    a.unshift({ id: id, w: WORLD || '', ar: (IDX[id] || {}).ar || '', img: (IDX[id] || {}).loc || (IDX[id] || {}).img || '' });
+    localStorage.setItem(k, JSON.stringify(a.slice(0, 8)));
+  } catch (e) {}
+}
+function recentBlock() {
+  let a = [];
+  try { a = JSON.parse(localStorage.getItem('wa_recent') || '[]'); } catch (e) {}
+  if (!a.length) return '';
+  return '<div class="sec-h"><h2>آخر ما تصفحته</h2><span>' + arNum(a.length) + '</span></div>' +
+    '<div class="wgrid">' + a.map(x =>
+      '<a class="wcard" href="/w/' + esc(x.w) + '/#/i/' + esc(x.id) + '"><div class="wt"><b>' + esc(x.ar || x.id) + '</b>' +
+      '<span>' + esc(x.w) + '</span></div></a>').join('') + '</div>';
 }
 function itemView(id) {
+  rememberItem(id);
   const it = IDX[id]; if (!it) return '<p class="narr">العنصر غير موجود.</p>';
   const s = SEC[it.sec], c = CAT[it.sec + '/' + it.cat];
   const title = (it.ar && /[\u0600-\u06FF]/.test(it.ar)) ? it.ar : (it.en || '');
@@ -185,8 +279,11 @@ function itemView(id) {
       '<div class="deckwrap">' + (imgs.length > 1 && deck ? '<div class="deck">' + deck + '</div>' : '') +
         '<div class="famline"><i></i>' + esc(fam) + ':</div></div>' +
     '</div>' +
-    (it.long ? '<div class="talkcard"><div class="hd"><span>—</span> الكلام عنه</div>' +
-      '<p>' + esc(it.long) + '</p><div class="more"><a href="' + esc(it.ref || ('https://www.wikidata.org/wiki/' + it.id)) + '" target="_blank" rel="noopener">اضغط للتفاصيل</a></div></div>' : '') +
+    (it.num ? '<div class="ibox"><b class="big">' + esc(it.num.v) + '</b><span class="bigu">' + esc(it.num.k) + '</span>' +
+      (it.line ? '<p class="oneline">' + esc(it.line) + '</p>' : '') +
+      '<p class="think">هل تعرف إن ' + esc(it.num.k) + ' ' + esc(it.num.v) + '؟ ابحث عنه في المصدر تحت.</p>' +
+      '<a class="isrc" href="' + esc(it.ref || ('https://www.wikidata.org/wiki/' + it.id)) + '" target="_blank" rel="noopener">المصدر: ' +
+      (/^OL-/.test(it.id) ? 'Open Library' : /^AIC-/.test(it.id) ? 'متحف شيكاغو للفنون' : 'ويكيبيديا وويكي بيانات') + ' — اضغط للتفاصيل</a></div>' : '') +
     '<div class="srcs">' + (String(it.id).startsWith('AIC-')
       ? 'الصور والبيانات من متحف شيكاغو للفنون (المشاع العام) · الخريطة: OpenStreetMap'
       : 'الصور من ويكيميديا كومنز · الخريطة: OpenStreetMap · السجلات من ويكي بيانات') + '</div>' +
@@ -275,6 +372,7 @@ function render() {
   const v = $('#view');
   if (p[0] === 'i') v.innerHTML = itemView(p[1]);
   else if (p[0] === 'c') v.innerHTML = categoryView(p[1], p[2]);
+  else if (p[0] === 'f') v.innerHTML = familyView(p[1]);
   else if (p[0] === 's') v.innerHTML = sectionView(p[1]);
   else if (p[0] === 'index') v.innerHTML = indexView();
   else if (p[0] === 'search') { const q = decodeURIComponent(p.slice(1).join('/'));
@@ -282,6 +380,15 @@ function render() {
     v.innerHTML = searchView(q); }
   else if (p[0] === 'play') { v.innerHTML = D ? worldHome() : home(); playRoute(p[1], p[2]); return; }
   else v.innerHTML = D ? worldHome() : home();
+  wireSearch();
+  const fkey = (location.hash.match(/#\/c\/([^/]+)\/([^/]+)/) || []).slice(1).join('/');
+  document.querySelectorAll('.filters select').forEach(sel => {
+    sel.onchange = () => {
+      FILT[fkey] = FILT[fkey] || {};
+      if (sel.value) FILT[fkey][sel.dataset.fk] = sel.value; else delete FILT[fkey][sel.dataset.fk];
+      SHOWN[location.hash] = 60; render();
+    };
+  });
   const q = $('#q');
   if (q) q.addEventListener('input', e => { clearTimeout(q._t); q._t = setTimeout(() => { location.hash = '#/search/' + encodeURIComponent(e.target.value); }, 300); });
   const ar = $('#aronly'); if (ar) ar.onclick = () => { ARONLY = !ARONLY; render(); };
@@ -294,6 +401,7 @@ function playRoute(sid, cid) {
 }
 
 async function boot() {
+  try { window.__FAMILIES = await (await fetch('/data/families.json')).json(); } catch (e) { window.__FAMILIES = []; }
   if (!WORLD) {
     try { window.__WORLDS = await (await fetch('/data/worlds.json')).json(); } catch (e) { window.__WORLDS = []; }
   } else {

@@ -1,0 +1,84 @@
+[
+ {
+  "id": "cosmos",
+  "ar": "الكون",
+  "en": "Cosmos",
+  "desc": "الفضاء والنجوم والمجرات",
+  "worlds": [
+   "space"
+  ]
+ },
+ {
+  "id": "nature",
+  "ar": "الأرض والطبيعة",
+  "en": "Earth & Nature",
+  "desc": "الأرض والماء والبحيرات والمناخ والنبات",
+  "worlds": [
+   "earth",
+   "water",
+   "lakes",
+   "climate",
+   "plants"
+  ]
+ },
+ {
+  "id": "life",
+  "ar": "الحياة",
+  "en": "Life",
+  "desc": "جسم الإنسان والطب",
+  "worlds": [
+   "body",
+   "medicine"
+  ]
+ },
+ {
+  "id": "society",
+  "ar": "الإنسان والمجتمع",
+  "en": "People & Society",
+  "desc": "التاريخ والحضارات والأديان والمدن والحياة اليومية",
+  "worlds": [
+   "history",
+   "egypt",
+   "islamic",
+   "religion",
+   "fashion",
+   "home",
+   "food",
+   "sport",
+   "venues",
+   "buildings"
+  ]
+ },
+ {
+  "id": "knowledge",
+  "ar": "المعرفة",
+  "en": "Knowledge",
+  "desc": "الفلسفة والرياضيات والفيزياء والكيمياء والكتب والفن والموسيقى",
+  "worlds": [
+   "philosophy",
+   "math",
+   "physics",
+   "chemistry",
+   "books",
+   "museum",
+   "art",
+   "music"
+  ]
+ },
+ {
+  "id": "tech",
+  "ar": "التقنية والقوة",
+  "en": "Technology & Power",
+  "desc": "الأسلحة والنقل والطاقة والحوسبة والعملات",
+  "worlds": [
+   "weapons",
+   "military",
+   "transport",
+   "energy",
+   "software",
+   "computing",
+   "tech",
+   "money"
+  ]
+ }
+]
