@@ -3,7 +3,7 @@
 <title>بحث فوري — موسوعة العوالم</title>
 <meta name="description" content="بحث فوري في كل عناصر موسوعة العوالم: من أول حرفين، بالصور، في الأسماء والوصف.">
 <link rel="canonical" href="https://am66rbc3-create.github.io/search/instant.html">
-<link rel="manifest" href="/manifest.json"><link rel="icon" href="/assets/logo.svg">
+<link rel="manifest" href="/manifest.json"><script src="/assets/ar-search-core.js"></script><link rel="icon" href="/assets/logo.svg">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#123A2E;--bg:#F6F1E4;--line:#ddd5c2;--mut:#6b6a5e}
@@ -29,7 +29,7 @@ input:focus{border-color:var(--ink);box-shadow:0 0 0 4px #123A2E14}
 .c em{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:4px;line-height:1.4}
 .empty{padding:26px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px;margin-top:14px}
 </style></head><body>
-<div class="top"><a href="/">موسوعة العوالم</a><span class="sp"></span>
+<div class="top"><a href="/preview/build-1/">موسوعة العوالم</a><span class="sp"></span>
 <a class="ic" href="/tree/"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h6M4 12h10M4 18h6"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/></svg>الشجرة</a></div>
 <div class="wrap"><h1>بحث فوري</h1>
 <input id="q" type="search" placeholder="اكتب حرفين وابدا — عربي أو إنجليزي" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
@@ -37,67 +37,120 @@ input:focus{border-color:var(--ink);box-shadow:0 0 0 4px #123A2E14}
 <div class="g" id="g"></div><div id="em"></div></div>
 <script>
 (function(){
-  var IX='/preview/build-1/data_ix/',core=null,meta=null,parts={},deep=false,loading=false,pending='',want=null;
+  var IX='/preview/build-1/data_ix/',core=null,meta=null,parts={},deep=false,loading=false,pending='',A=null,added={};
   var q=document.getElementById('q'),st=document.getElementById('st'),g=document.getElementById('g'),em=document.getElementById('em');
-  function norm(s){return (s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim();}
+  function norm(s){return (s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/^ال/,'').trim();}
   function loadCore(){
     if(core||loading)return; loading=true; st.textContent='بيحمّل الفهرس…';
     Promise.all([fetch(IX+'core.json').then(function(r){return r.json();}),fetch(IX+'meta.json').then(function(r){return r.json();})])
-      .then(function(a){core=a[0];meta=a[1];loading=false;st.textContent='جاهز — '+core.length.toLocaleString('en')+' عنصر.';loadDeep();if(pending)run(pending);})
-      .catch(function(){st.textContent='الفهرس مش واصل — جرّب تاني.';loading=false;});
+      .then(function(a){core=a[0];meta=a[1];loading=false;st.textContent='جاهز — '+core.length.toLocaleString('en')+' عنصر.';try{loadDeep();}catch(e){}if(pending)run(pending);})
+      .catch(function(e){st.textContent='الفهرس مش واصل.';loading=false;});
   }
-  function loadDeep(){ if(deep||!meta)return; deep=true;
-    var i=0;
-    (function next(){
-      if(i>=meta.length)return;
-      var wid=meta[i++];
-      if(parts[wid]){return next();}
-      fetch(IX+'w-'+wid+'.json').then(function(r){return r.json();}).then(function(d){parts[wid]=d;if(want)run(want);}).catch(function(){}).then(function(){setTimeout(next,120);});
+  function loadDeep(){ if(deep||!meta)return; deep=true; var i=0;
+    (function next(){ if(i>=meta.length)return; var wid=meta[i++];
+      if(parts[wid])return next();
+      fetch(IX+'w-'+wid+'.json').then(function(r){return r.json();}).then(function(d){parts[wid]=d;if(want)run(want);}).catch(function(){}).then(function(){setTimeout(next,100);});
     })();
   }
-  function fixImg(im,letter){
-    function fb(){ if(im.dataset.fb)return; im.dataset.fb=1; im.style.display='none';
-      var p=im.parentNode, d=document.createElement('div'); d.className='fb'; d.textContent=(letter||'?').trim().charAt(0); p.appendChild(d); }
-    if(!im.getAttribute('src')){fb();return;}
-    im.addEventListener('error',fb);
-    im.addEventListener('load',function(){ if(!im.naturalWidth)fb(); });
-    if(im.complete){ if(!im.naturalWidth)fb(); }
+  var want=null;
+  function buildIndex(){
+    if(!window.ArSearchCore||!core)return;
+    if(!A){try{A=window.ArSearchCore.createIndex(core.map(function(h){return {id:h[1]+':'+h[2],name:h[0],en:'',desc:'',pop:0};}),{id:'id',name:'name',nameEn:'en',desc:'desc',pop:'pop'});}catch(e){A=null;return;}}
+    for(var wid in parts){ if(added[wid])continue; added[wid]=1;
+      var wi=meta.indexOf(wid),arr=parts[wid],items=[];
+      for(var i=0;i<arr.length;i++){items.push({id:wi+':'+i,name:arr[i][0],en:arr[i][3]||'',desc:arr[i][4]||'',pop:0});}
+      try{A.add(items);}catch(e){}
+    }
   }
+  function fb(im,letter){ if(im.dataset.fb)return; im.dataset.fb=1; im.style.display='none';
+    var p=im.parentNode; if(!p||p.querySelector('.fb'))return; var d=document.createElement('div'); d.className='fb';
+    d.textContent=(letter||'?').trim().charAt(0); p.appendChild(d); }
+  function watch(im,letter){
+    im.addEventListener('error',function(){fb(im,letter);});
+    im.addEventListener('load',function(){ if(!im.naturalWidth)fb(im,letter); });
+    if(im.complete&&!im.naturalWidth)fb(im,letter);
+  }
+  function sweep(){ var ims=g.querySelectorAll('img'); for(var i=0;i<ims.length;i++){ if(ims[i].complete&&!ims[i].naturalWidth)fb(ims[i],ims[i].alt); } }
   function card(h){
     var a=document.createElement('a'); a.className='c';
     var row=(parts[meta[h[1]]]||[])[h[2]];
     a.href=row?('/i/'+meta[h[1]]+'/'+row[2]+'.html'):'/';
     a.innerHTML='<div class="ph"><img alt="" loading="lazy"></div><div class="tx"><b></b><small></small><em></em></div>';
     a.querySelector('b').textContent=h[0];
-    var s=a.querySelector('small'); if(row&&row[3]&&row[3].length<=48)s.textContent=row[3]; else s.remove();
+    var sm=a.querySelector('small'); if(row&&row[3]&&row[3].length<=48)sm.textContent=row[3]; else sm.remove();
     var e=a.querySelector('em'); if(row&&row[4])e.textContent=row[4].length>110?row[4].slice(0,110)+'…':row[4]; else e.remove();
-    var im=a.querySelector('img'); im.alt=h[0]; im.src=(row&&row[1])||''; fixImg(im,h[0]);
+    var im=a.querySelector('img'); im.alt=h[0]; im.src=(row&&row[1])||''; watch(im,h[0]);
     return a;
+  }
+  function render(hits,sug){
+    g.innerHTML=''; em.innerHTML='';
+    st.textContent=hits.length?(hits.length+' نتيجة'+(sug?' · اتصلحت لـ«'+sug+'»':'')+(st.dataset.fuzzy?' · أقرب حاجات مش مطابقة دقيقة':'')+(deep?'':' · بيكمّل في الخلفية…')):'';
+    if(!hits.length){
+      em.innerHTML='<div class="empty">'+(sug?'<div style="font:700 22px/1.4 Cairo,sans-serif;color:#123A2E;margin-bottom:6px">هل تقصد: '+sug+'؟</div><div style="font-size:13px">دوس على الكلمة عشان تبحث بيها.</div>':'مفيش عنصر بالاسم ده. جرّب كلمة أقصر أو من جذر تاني.')+'</div>';
+      if(sug){var b=em.querySelector('div.empty>div');if(b){b.style.cursor='pointer';b.onclick=function(){q.value=sug;run(sug);};}}
+      return;
+    }
+    var seen={},out=[];
+    hits.forEach(function(h){var k=h[1]+':'+h[2];if(seen[k])return;seen[k]=1;out.push(h);});
+    out.slice(0,60).forEach(function(h){g.appendChild(card(h));});
+    setTimeout(sweep,2500);
+  }
+  function sc(name,en,desc,t){
+    var n=norm2(name),e=norm2(en),d=norm2(desc);
+    if(!t)return 0;
+    if(n===t)return 1000;
+    if(n.indexOf(t)===0)return 620;
+    if(n.indexOf(' '+t)>=0)return 520;
+    var toks=t.split(' ').filter(Boolean),i;
+    if(toks.length){var all=true;for(i=0;i<toks.length;i++){if(n.indexOf(toks[i])<0){all=false;break;}}if(all)return 340;}
+    if(e&&(e===t||e.indexOf(t)===0))return 300;
+    if(d&&d.indexOf(t)>=0)return 260;
+    return 0;
+  }
+  function norm2(s){return (s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim().replace(/^ال/,'').replace(/ ال/g,' ');}
+  function collect(t){
+    var out=[],seen={};
+    meta.forEach(function(w,wi){var arr=parts[w]||[];
+      for(var i=0;i<arr.length;i++){var r=arr[i],s=sc(r[0],r[3]||'',r[4]||'',t);
+        if(s>0){var id=wi+':'+i;if(!seen[id]){seen[id]=1;out.push({n:r[0],id:id,wi:wi,ii:i,s:s});}}}});
+    return out;
   }
   function run(term){
     pending=term; want=term;
     if(!core)return;
-    var t=norm(term);
-    if(t.length<2){g.innerHTML='';em.innerHTML='';st.textContent='اكتب حرفين على الأقل.';return;}
-    var hits=[],seen={},i;
-    for(i=0;i<core.length;i++){ if(norm(core[i][0]).indexOf(t)>=0){hits.push(core[i]);seen[core[i][1]+':'+core[i][2]]=1;} }
-    var nameHits=hits.length;
-    for(var wid in parts){
-      var arr=parts[wid],wi=meta.indexOf(wid);
-      for(i=0;i<arr.length;i++){ if(seen[wi+':'+i])continue;
-        var d=norm(arr[i][4]||'');
-        if(d&&d.indexOf(t)>=0){hits.push([arr[i][0],wi,i]);seen[wi+':'+i]=1;} }
+    if(term.length<2){g.innerHTML='';em.innerHTML='';st.textContent='اكتب حرفين على الأقل.';return;}
+    buildIndex();
+    var t=norm2(term);
+    var scored=collect(t);
+    if(A){ try{var r=A.search(term,{limit:30});var rr=Array.isArray(r)?r:((r&&(r.results||r.items))||[]);var kept=0,seen={};
+      scored.forEach(function(x){seen[x.id]=1;});
+      rr.forEach(function(x){var it=x.item||x;var p=String(it.id).split(':');var id=p[0]+':'+p[1];
+        if(seen[id]||kept>=10)return;seen[id]=1;kept++;var row=(parts[meta[+p[0]]]||[])[+p[1]]||[];
+        scored.push({n:row[0]||it.name,id:id,wi:+p[0],ii:+p[1],s:120});});}catch(e){} }
+    var strong=scored.filter(function(x){return x.s>=260;});
+    var sug=null,strongSug=[];
+    if(A){try{sug=A.suggest?A.suggest(term):null;}catch(e){}}
+    if(sug&&sug!==term&&Math.abs(sug.length-term.length)<=1&&term.indexOf(sug)!==0){
+      strongSug=collect(norm2(sug)).filter(function(x){return x.s>=260;});
+      if(strongSug.length<3){strongSug=[];sug=null;}
+    } else if(sug===term){sug=null;}
+    var banner=null;
+    if(strongSug.length){ // merge suggestion matches to the top
+      var ids={};strongSug.forEach(function(x){ids[x.id]=1;});
+      strong=strongSug.concat(strong.filter(function(x){return !ids[x.id];}));
+      if(strong.length<3||strongSug.length>=strong.length*0.5) banner=sug;
     }
-    hits.sort(function(a,b){return a[0].length-b[0].length;});
-    var top=hits.slice(0,60);
-    st.textContent=hits.length?(hits.length.toLocaleString('en')+' نتيجة · '+nameHits.toLocaleString('en')+' في الأسماء'+(deep?'':' · بيدوّر في الوصف كمان دلوقتي…')):'مفيش نتائج.';
-    g.innerHTML='';em.innerHTML='';
-    if(!top.length){em.innerHTML='<div class="empty">مفيش عنصر بالاسم ده. جرّب كلمة أقصر أو من جذر تاني.</div>';return;}
-    top.forEach(function(h){g.appendChild(card(h));});
+    scored.sort(function(a,b){return b.s-a.s||a.n.length-b.n.length;});
+    strong.sort(function(a,b){return b.s-a.s||a.n.length-b.n.length;});
+    var out=(strong.length?strong:scored.slice(0,10)).slice(0,60);
+    if(!strong.length){st.dataset.fuzzy='1';}
+    var hits=out.map(function(x){return [x.n,x.wi,x.ii,x.s];});
+    if(!strong.length&&!strongSug.length) banner=(sug||null);
+    render(hits,banner);
   }
-  q.addEventListener('focus',function(){loadCore();loadDeep();},{once:true});
+  q.addEventListener('focus',function(){loadCore();},{once:true});
   q.addEventListener('input',function(){loadCore();loadDeep();run(q.value);});
   var init=new URLSearchParams(location.search).get('q');
-  if(init){q.value=init;loadCore();loadDeep();run(init);}
+  if(init){q.value=init;loadCore();run(init);}
 })();
 </script></body></html>
