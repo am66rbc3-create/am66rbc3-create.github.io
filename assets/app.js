@@ -1,0 +1,315 @@
+/* WORLD ATLAS engine — rebuilt on the zoo visual base */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LNAME = {ar:'العربية',en:'الإنجليزية',fr:'الفرنسية',de:'الألمانية',ru:'الروسية',es:'الإسبانية',tr:'التركية',fa:'الفارسية',la:'اللاتينية',it:'الإيطالية',pt:'البرتغالية',nl:'الهولندية',pl:'البولندية',uk:'الأوكرانية',sv:'السويدية',id:'الإندونيسية',ms:'الماليزية',ur:'الأردية',hi:'الهندية',bn:'البنغالية',zh:'الصينية',ja:'اليابانية',ko:'الكورية',vi:'الفيتنامية',th:'التايلاندية',he:'العبرية',el:'اليونانية',ro:'الرومانية',hu:'الهنغارية',cs:'التشيكية',da:'الدنماركية',fi:'الفنلندية',no:'النرويجية',sr:'الصربية',bg:'البلغارية',hr:'الكرواتية',sk:'السلوفاكية',ca:'الكتالونية',az:'الأذربيجانية',kk:'الكازاخية',uz:'الأوزبكية',sw:'السواحيلية',am:'الأمهرية',ha:'الهوسا',af:'الأفريقانية',sq:'الألبانية',hy:'الأرمينية',ka:'الجورجية',eu:'الباسكية',gl:'الجاليسية',eo:'الإسبرانتو'};
+const LTR = new Set(['en','fr','de','ru','es','tr','fa','la','it','pt','nl','pl','uk','sv','id','ms','ur','hi','bn','zh','ja','ko','vi','th','he','el','ro','hu','cs','da','fi','no','sr','bg','hr','sk','ca','az','kk','uz','sw','am','ha','af','sq','hy','ka','eu','gl','eo']);
+const arNum = (n) => (n == null ? '' : Number(n).toLocaleString('ar-EG'));
+
+const WORLD = document.body.dataset.world || null;
+let D = null, ALL = [], IDX = {}, SEC = {}, CAT = {}, GIDX = null;
+
+function imgUrl(u, w) {
+  if (!u) return '';
+  if (u.startsWith('/img')) return u;
+  if (u.includes('Special:FilePath/')) return u + (u.includes('?') ? '&' : '?') + 'width=' + (w || 800);
+  return u;
+}
+
+function isSens(it) { return !!(it && it.sensitive); }
+function revealBtn() { return '<button class="reveal" type="button" onclick="var w=this.parentNode;w.classList.toggle(\'shown\');this.textContent=w.classList.contains(\'shown\')?\'إخفاء الصورة\':\'إظهار الصورة\'">إظهار الصورة</button>'; }
+function wrapImg(html, it) { return isSens(it) ? '<span class="blurwrap">' + html + revealBtn() + '</span>' : html; }
+
+function norm(s) {
+  return String(s || '')
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+    .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647')
+    .replace(/\u0624/g, '\u0648').replace(/\u0626/g, '\u064A')
+    .replace(/\s+/g, ' ').trim().toLowerCase();
+}
+const stem = (s) => norm(s).replace(/^\u0627\u0644/, '');
+
+function crumbs(items) {
+  return '<div class="crumb">' + items.map((x, i) =>
+    (x.u ? '<a href="' + esc(x.u) + '">' + esc(x.t) + '</a>' : '<span>' + esc(x.t) + '</span>')
+  ).join(' › ') + '</div>';
+}
+
+/* ---------- slideshow ---------- */
+let PL = { list: [], i: 0, t: null };
+function slideshow(list, start) {
+  if (!list.length) return;
+  PL.list = list; PL.i = start || 0;
+  let ov = $('#play');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'play'; ov.className = 'play';
+    ov.innerHTML = '<div class="bar"><i></i></div><button class="x" aria-label="إغلاق">×</button>' +
+      '<div class="stg"></div><div class="nav"><div data-d="-1">›</div><div data-d="1">‹</div></div>' +
+      '<div class="cap"><b></b><span></span><i class="ct"></i></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.x').onclick = () => stopPlay();
+    $$('.nav div', ov).forEach(d => d.onclick = () => step(+d.dataset.d));
+    document.addEventListener('keydown', e => {
+      if (!ov.classList.contains('on')) return;
+      if (e.key === 'Escape') stopPlay();
+      if (e.key === 'ArrowRight') step(-1);
+      if (e.key === 'ArrowLeft') step(1);
+    });
+    let sx = null;
+    ov.addEventListener('pointerdown', e => { sx = e.clientX; });
+    ov.addEventListener('pointerup', e => {
+      if (sx === null) return; const d = e.clientX - sx; sx = null;
+      if (Math.abs(d) > 40) { step(d > 0 ? -1 : 1); restart(); }
+    });
+  }
+  ov.classList.add('on');
+  showSlide(); restart();
+}
+function restart() { clearInterval(PL.t); PL.t = setInterval(() => step(1), 3000); }
+function stopPlay() { clearInterval(PL.t); const ov = $('#play'); if (ov) ov.classList.remove('on'); }
+function step(d) { PL.i = (PL.i + d + PL.list.length) % PL.list.length; showSlide(); }
+function showSlide() {
+  const ov = $('#play'); if (!ov) return;
+  const it = PL.list[PL.i], stg = $('.stg', ov);
+  const im = document.createElement('img');
+  im.className = 'm' + (PL.i % 5) + (isSens(it) ? ' blurred' : '');
+  im.referrerPolicy = 'no-referrer';
+  im.src = imgUrl(it.img, 1200); im.alt = it.ar || it.en || '';
+  stg.innerHTML = '';
+  if (isSens(it)) {
+    const w = document.createElement('span'); w.className = 'blurwrap';
+    w.innerHTML = revealBtn(); w.insertBefore(im, w.firstChild); stg.appendChild(w);
+  } else stg.appendChild(im);
+  $('.cap b', ov).textContent = it.ar || it.en || '';
+  $('.cap span', ov).textContent = it.en || '';
+  $('.cap .ct', ov).textContent = arNum(PL.i + 1) + ' / ' + arNum(PL.list.length);
+}
+
+/* ---------- cards ---------- */
+function card(it) {
+  const imgs = (it.imgs && it.imgs.length ? it.imgs : (it.img ? [it.img] : [])).slice(0, 4);
+  const n = imgs.length;
+  const ini = '<span class="ini">' + esc(((it.ar || it.en || '?').trim().charAt(0)) || '?') + '</span>';
+  const fb = esc(imgUrl(imgs[0], 320));
+  const loc = esc('/img/' + (it._w || (D && D.id) || '') + '/' + it.id + '.webp');
+  const mos = ini + (n ? '<img class="fill' + (isSens(it) ? ' blurred' : '') + '" width="480" height="640" src="' + loc + '" data-fb="' + fb + '" alt="' + esc(it.ar || it.en || '') +
+      '" loading="lazy" decoding="async" onerror="if(!this.dataset.e){this.dataset.e=1;this.src=this.dataset.fb}else{this.style.display=\'none\'}">' : '');
+  const cnt = n > 1 ? '<em class="cnt">' + arNum(n) + '</em>' : '';
+  return '<a class="fsq" href="#/i/' + esc(it.id) + '">' + mos + cnt +
+    '<div class="cap2"><b>' + esc(it.ar || it.en || '') + '</b>' +
+    (it.en && it.ar ? '<span class="en ltr">' + esc(it.en) + '</span>' : '') + '</div></a>';
+}
+const SHOWN = {};
+function grid(list) {
+  const key = location.hash || '#/';
+  const n = SHOWN[key] || 60;
+  const part = list.slice(0, n);
+  const rest = list.length - part.length;
+  const btn = rest > 0 ? '<button class="morebtn" onclick="SHOWN[\'' + key + '\']=' + (n + 60) + ';render()">شوف المزيد (' + rest + ')</button>' : '';
+  return '<div class="grid">' + part.map(card).join('') + '</div>' + btn;
+}
+
+/* ---------- pages ---------- */
+function home() {
+  const ws = (window.__WORLDS || []);
+  const live = ws.filter(w => w.status === 'live');
+  return '<div class="hero"><h1>موسوعة العوالم</h1><p>كل شيء في العالم له مكان: عوالم، أقسام، تصنيفات، وبطاقة لكل عنصر.</p>' +
+    '<div class="hstats"><div><b>' + arNum(live.length) + '</b><span>عالم</span></div>' +
+    '<div><b>' + arNum(live.reduce((a, w) => a + (w.count || 0), 0)) + '</b><span>عنصر</span></div></div></div>' +
+    '<div class="sec-h"><h2>العوالم</h2><span>' + arNum(live.length) + ' عالم</span></div>' +
+    '<div class="wgrid">' + live.map(w =>
+      '<a class="wcard" href="/w/' + esc(w.id) + '/"><div class="wi">' + esc(w.icon || '') + '</div>' +
+      '<div class="wt"><b>' + esc(w.ar) + '</b><span>' + esc(w.tagline || '') + '</span>' +
+      '<i>' + arNum(w.count || 0) + ' عنصر</i></div></a>').join('') + '</div>';
+}
+function worldHome() {
+  return '<div class="hero"><h1>' + esc(D.ar) + '</h1><p>' + esc(D.desc || D.tagline || '') + '</p>' +
+    '<div class="hstats"><div><b>' + arNum(D.count || ALL.length) + '</b><span>عنصر</span></div>' +
+    '<div><b>' + arNum(D.sections.length) + '</b><span>قسم</span></div>' +
+    '<div><b>' + arNum(D.sections.reduce((a, s) => a + s.cats.length, 0)) + '</b><span>تصنيف</span></div></div>' +
+    '<div class="btnrow"><a class="btn" href="#/index">الفهرس</a><a class="btn ghost" href="#/search">بحث</a>' +
+    '<a class="btn ghost" href="#/play/all/all">▶ عرض الشرائح</a></div></div>' +
+    D.sections.map(s => '<div class="sec-h"><h2>' + esc(s.ar) + '</h2>' +
+      '<span>' + arNum(s.cats.reduce((a, c) => a + c.items.length, 0)) + ' عنصر</span></div>' +
+      '<div class="catrows">' + s.cats.map(c =>
+        '<a class="catrow" href="#/c/' + esc(s.id) + '/' + esc(c.id) + '">' +
+        '<div class="ct"><b>' + esc(c.ar) + '</b></div>' +
+        '<div class="cn">' + arNum(c.items.length) + '</div></a>').join('') + '</div>').join('');
+}
+function sectionView(sid) {
+  const s = SEC[sid]; if (!s) return '<p class="narr">القسم غير موجود.</p>';
+  return crumbs([{ t: 'العالم', u: '#/' }, { t: D.ar, u: '#/' }, { h: s.ar }]) +
+    '<div class="sec-h"><h2>' + esc(s.ar) + '</h2><span>' + arNum(s.cats.reduce((a, c) => a + c.items.length, 0)) + ' عنصر</span></div>' +
+    '<div class="catrows">' + s.cats.map(c =>
+      '<a class="catrow" href="#/c/' + esc(s.id) + '/' + esc(c.id) + '">' +
+      '<div class="ct"><b>' + esc(c.ar) + '</b></div>' +
+      '<div class="cn">' + arNum(c.items.length) + '</div></a>').join('') + '</div>';
+}
+let ARONLY = false;
+function categoryView(sid, cid) {
+  const s = SEC[sid], c = s && CAT[sid + '/' + cid];
+  if (!c) return '<p class="narr">التصنيف غير موجود.</p>';
+  let items = c.items.slice();
+  if (ARONLY) items = items.filter(i => i.ar && /[\u0600-\u06FF]/.test(i.ar));
+  items.sort((a, b) => {
+    const aa = a.ar && /[\u0600-\u06FF]/.test(a.ar) ? 0 : 1, bb = b.ar && /[\u0600-\u06FF]/.test(b.ar) ? 0 : 1;
+    return aa - bb || String(a.ar || a.en || '').localeCompare(String(b.ar || b.en || ''), 'ar');
+  });
+  return crumbs([{ t: 'العالم', u: '#/' }, { t: D.ar, u: '#/' }, { t: s.ar, u: '#/s/' + s.id }, { h: c.ar }]) +
+    '<div class="sec-h"><h2>' + esc(c.ar) + '</h2><span>' + arNum(items.length) + ' عنصر</span></div>' +
+    '<div class="btnrow"><button class="btn ghost" id="aronly">' + (ARONLY ? '√ العربي فقط' : 'العربي فقط') + '</button>' +
+    '<a class="btn" href="#/play/' + esc(s.id) + '/' + esc(c.id) + '">▶ عرض الشرائح</a>' +
+    '<a class="btn ghost" href="#/index">الفهرس</a><a class="btn ghost" href="#/search">بحث</a></div>' +
+    grid(items);
+}
+function itemView(id) {
+  const it = IDX[id]; if (!it) return '<p class="narr">العنصر غير موجود.</p>';
+  const s = SEC[it.sec], c = CAT[it.sec + '/' + it.cat];
+  const title = (it.ar && /[\u0600-\u06FF]/.test(it.ar)) ? it.ar : (it.en || '');
+  const lat = it.en && it.en !== title ? it.en : (it.sci || '');
+  const imgs = (it.imgs && it.imgs.length ? it.imgs : (it.img ? [it.img] : []));
+  const deck = imgs.slice(0, 4).map((u, i) =>
+    '<img referrerpolicy="no-referrer" class="dcard d' + i + (isSens(it) ? ' blurred' : '') + '" src="' + esc(imgUrl(u, 320)) + '" alt="" loading="lazy" onerror="this.remove()">').join('');
+  const arType = (it.types || []).find(t => /[\u0600-\u06FF]/.test(t));
+  const fam = arType || (c ? c.ar : '') || ((it.types && it.types[0]) || '');
+  return '<div class="sp-top"><button class="chip-btn" onclick="history.back()">↩ رجوع</button>' +
+    '<a class="chip-btn" href="#/c/' + esc(it.sec) + '/' + esc(it.cat) + '">فهرس ' + esc(c ? c.ar : '') + '</a>' +
+    '<span class="chip-name">' + esc(title) + '</span></div>' +
+    '<div class="sp-main">' +
+      '<div class="hero2' + (/^OL-/.test(it.id) ? ' coverfit' : '') + '">' + (imgs[0] ? wrapImg('<img referrerpolicy="no-referrer" class="' + (isSens(it) ? 'blurred' : '') + '" src="' + esc(imgUrl(imgs[0], 800)) + '" alt="' + esc(title) + '" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.replace(/width=\\d+/,\'width=640\');}else{this.style.display=\'none\'}">', it) : '') +
+        '<div class="veil2"></div>' +
+        '<div class="names"><h1>' + esc(title) + '</h1>' + (lat ? '<div class="lat ltr">' + esc(lat) + '</div>' : '') + '</div>' +
+      '</div>' +
+      '<div class="deckwrap">' + (imgs.length > 1 && deck ? '<div class="deck">' + deck + '</div>' : '') +
+        '<div class="famline"><i></i>' + esc(fam) + ':</div></div>' +
+    '</div>' +
+    (it.long ? '<div class="talkcard"><div class="hd"><span>—</span> الكلام عنه</div>' +
+      '<p>' + esc(it.long) + '</p><div class="more"><a href="' + esc(it.ref || ('https://www.wikidata.org/wiki/' + it.id)) + '" target="_blank" rel="noopener">اضغط للتفاصيل</a></div></div>' : '') +
+    '<div class="srcs">' + (String(it.id).startsWith('AIC-')
+      ? 'الصور والبيانات من متحف شيكاغو للفنون (المشاع العام) · الخريطة: OpenStreetMap'
+      : 'الصور من ويكيميديا كومنز · الخريطة: OpenStreetMap · السجلات من ويكي بيانات') + '</div>' +
+    (((it.facts && it.facts.length) || it.sci) ? '<div class="talkcard"><div class="hd"><span>—</span> المواصفات</div><div class="specgrid">' +
+      (it.sci ? '<div class="prow"><span>الاسم العلمي</span><b class="ltr">' + esc(it.sci) + '</b></div>' : '') +
+      (it.facts || []).slice(0, 12).map(f => '<div class="prow"><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>').join('') + '</div></div>' : '') +
+    (it.geo ? '<div class="talkcard"><div class="hd"><span>—</span> الخريطة</div><div class="mapwrap"><iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=' +
+      (it.geo[1] - 0.6) + '%2C' + (it.geo[0] - 0.35) + '%2C' + (it.geo[1] + 0.6) + '%2C' + (it.geo[0] + 0.35) +
+      '&amp;layer=mapnik&amp;marker=' + it.geo[0] + '%2C' + it.geo[1] + '" title="خريطة"></iframe></div></div>' : '') +
+    (it.cartridge ? '<div class="talkcard"><div class="hd"><span>—</span> الطلقة</div>' +
+      '<div class="cart"><img src="' + esc(it.cartridge.img || '') + '" alt="" loading="lazy" onerror="this.remove()">' +
+      '<div><b>' + esc(it.cartridge.ar || '') + '</b><span class="ltr">' + esc(it.cartridge.qid || '') + '</span></div></div></div>' : '') +
+    (it.audio ? '<div class="talkcard"><div class="hd"><span>—</span> الصوت</div>' +
+      '<audio controls preload="none" style="width:100%" src="' + esc(it.audio) + '"></audio>' +
+      (it.audio_note ? '<div class="anote">' + esc(it.audio_note) + '</div>' : '') + '</div>' : '') +
+    (it.video ? '<div class="talkcard"><div class="hd"><span>—</span> فيديو</div>' +
+      '<video controls preload="none" playsinline style="width:100%;border-radius:12px" src="' + esc(it.video) + '"></video></div>' : '') +
+    (imgs.length > 1 ? '<div class="talkcard"><div class="hd"><span>—</span> صور</div><div class="gal">' +
+      imgs.map(u => '<a href="' + esc(imgUrl(u, 1200)) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(imgUrl(u, 320)) +
+        '" alt="" onerror="this.closest(\'a\').remove()"></a>').join('') + '</div></div>' : '') +
+    suggest(it) +
+    '<a class="playbar" href="#/play/' + esc(it.sec) + '/' + esc(it.cat) + '">عرض الشرائح</a>';
+}
+function suggest(it) {
+  const c = CAT[it.sec + '/' + it.cat]; if (!c) return '';
+  const others = c.items.filter(x => x.id !== it.id).slice(0, 6);
+  if (!others.length) return '';
+  return '<div class="sugg-h">اقتراحات: <b>حتت تانية في الموسوعة</b></div>' +
+    '<div class="sugg">' + others.slice(0,3).map(x => '<a class="scard" href="#/i/' + esc(x.id) + '">' +
+      (x.img ? wrapImg('<img referrerpolicy="no-referrer" class="' + (isSens(x) ? 'blurred' : '') + '" src="' + esc(imgUrl(x.img, 320)) + '" alt="" loading="lazy" onerror="this.remove()">', x) : '') +
+      '<span class="scap"><b>' + esc(x.ar || x.en || '') + '</b><span>' + esc(c.ar) + '</span></span></a>').join('') + '</div>';
+}
+function indexView() {
+  const list = ALL.slice().sort((a, b) => String(a.ar || a.en || '').localeCompare(String(b.ar || b.en || ''), 'ar'));
+  const letters = {};
+  list.forEach(it => { const t = (it.ar || it.en || '?').trim(); const k = t.charAt(0); (letters[k] = letters[k] || []).push(it); });
+  const keys = Object.keys(letters).sort((a, b) => a.localeCompare(b, 'ar'));
+  return crumbs([{ t: 'العالم', u: '#/' }, { t: D.ar, u: '#/' }, { h: 'الفهرس' }]) +
+    '<div class="sec-h"><h2>الفهرس</h2><span>' + arNum(list.length) + ' عنصر</span></div>' +
+    '<div class="letters">' + keys.map(k => '<a class="chip-btn" href="#/index/' + encodeURIComponent(k) + '">' + esc(k) + '</a>').join('') + '</div>' +
+    keys.map(k => '<div class="sec-h" id="L-' + esc(k) + '"><h2>' + esc(k) + '</h2><span>' + arNum(letters[k].length) + '</span></div>' +
+      '<div class="ialist">' + letters[k].map(it => '<a href="#/i/' + esc(it.id) + '">' + esc(it.ar || it.en) + '</a>').join('') + '</div>').join('');
+}
+async function loadGlobal() {
+  if (GIDX) return GIDX;
+  try { GIDX = await (await fetch('/data/search.json')).json(); } catch (e) { GIDX = []; }
+  return GIDX;
+}
+function searchView(q) {
+  q = (q || '').trim();
+  const nq = stem(q);
+  let res = nq && GIDX ? GIDX.filter(x => {
+    const na = stem(x[1] || ''), ne = norm(x[2] || ''), nx = norm(x[5] || '');
+    return (na && na.includes(nq)) || (ne && ne.includes(nq)) || (nx && nx.includes(nq));
+  }).map(x => ({ id: x[0], ar: x[1], en: x[2], w: x[3] })) : [];
+  res.sort((a, b) => {
+    const a0 = stem(a.ar || '').indexOf(nq) === 0 ? 0 : 1, b0 = stem(b.ar || '').indexOf(nq) === 0 ? 0 : 1;
+    if (a0 !== b0) return a0 - b0;
+    const ai = stem(a.ar || '').includes(nq) ? 0 : 1, bi = stem(b.ar || '').includes(nq) ? 0 : 1;
+    return ai - bi;
+  });
+  let body;
+  if (!q) body = '<p class="narr">اكتب اسم أي عنصر بالعربي أو الإنجليزي.</p>';
+  else if (res.length) body = '<div class="sres">' + res.slice(0, 300).map(r =>
+    '<a class="srow" href="/w/' + esc(r.w) + '/#/i/' + esc(r.id) + '"><b>' + esc(r.ar || r.en) + '</b>' +
+    '<span class="ltr">' + esc(r.en || '') + '</span></a>').join('') + '</div>';
+  else {
+    const seen = new Set(); const close = [];
+    (GIDX || []).forEach(x => {
+      const k = stem(x[1] || ''); if (!k || seen.has(k)) return; seen.add(k);
+      if (k.length > 1 && (k.includes(nq.slice(0, 2)) || nq.includes(k.slice(0, 2)))) close.push(x[1]);
+    });
+    body = close.length ? '<p class="narr">مفيش نتائج مطابقة. يمكن تقصد: ' +
+      close.slice(0, 8).map(t => '<a class="chip-btn" href="#/search/' + encodeURIComponent(t) + '">' + esc(t) + '</a>').join(' ') + '</p>'
+      : '<p class="narr">مفيش نتائج.</p>';
+  }
+  return crumbs([{ t: 'العالم', u: '#/' }, { h: 'بحث' }]) +
+    '<div class="searchbox"><input id="q" type="search" placeholder="ابحث في العالم كله" value="' + esc(q) + '"></div>' +
+    (q ? '<div class="sec-h"><h2>نتائج البحث</h2><span>' + arNum(res.length) + ' عنصر</span></div>' : '') + body;
+}
+
+/* ---------- router ---------- */
+function render() {
+  const h = location.hash.replace(/^#/, '') || '/';
+  const p = h.split('/').filter(Boolean);
+  const v = $('#view');
+  if (p[0] === 'i') v.innerHTML = itemView(p[1]);
+  else if (p[0] === 'c') v.innerHTML = categoryView(p[1], p[2]);
+  else if (p[0] === 's') v.innerHTML = sectionView(p[1]);
+  else if (p[0] === 'index') v.innerHTML = indexView();
+  else if (p[0] === 'search') { const q = decodeURIComponent(p.slice(1).join('/'));
+    if (!GIDX) { v.innerHTML = '<p class="narr">جارٍ البحث…</p>'; loadGlobal().then(() => { if (location.hash.indexOf('#/search') === 0) render(); }); return; }
+    v.innerHTML = searchView(q); }
+  else if (p[0] === 'play') { v.innerHTML = D ? worldHome() : home(); playRoute(p[1], p[2]); return; }
+  else v.innerHTML = D ? worldHome() : home();
+  const q = $('#q');
+  if (q) q.addEventListener('input', e => { clearTimeout(q._t); q._t = setTimeout(() => { location.hash = '#/search/' + encodeURIComponent(e.target.value); }, 300); });
+  const ar = $('#aronly'); if (ar) ar.onclick = () => { ARONLY = !ARONLY; render(); };
+  if (p[0] === 'index' && p[1]) { const el = document.getElementById('L-' + decodeURIComponent(p[1])); if (el) el.scrollIntoView(); }
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+function playRoute(sid, cid) {
+  const list = sid === 'all' ? ALL.slice() : ((CAT[sid + '/' + cid] || { items: [] }).items || []);
+  if (list.length) slideshow(list, 0);
+}
+
+async function boot() {
+  if (!WORLD) {
+    try { window.__WORLDS = await (await fetch('/data/worlds.json')).json(); } catch (e) { window.__WORLDS = []; }
+  } else {
+    try { D = await (await fetch('/data/' + WORLD + '.json')).json(); } catch (e) { D = null; }
+    if (D) {
+      D.sections.forEach(s => {
+        SEC[s.id] = s;
+        s.cats.forEach(c => {
+          CAT[s.id + '/' + c.id] = c;
+          c.items.forEach(it => { it.sec = s.id; it.cat = c.id; IDX[it.id] = it; ALL.push(it); });
+        });
+      });
+      loadGlobal();
+    }
+  }
+  render();
+}
+window.addEventListener('hashchange', render);
+boot();
