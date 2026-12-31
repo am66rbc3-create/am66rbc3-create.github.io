@@ -1,0 +1,69 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>موسوعة العوالم — المجلة</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#FBF7EE;color:#1A1A17;font-family:Cairo,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+.rule{height:1px;background:#1A1A17;opacity:.18}
+header{padding:14px 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+header b{font-size:13px;letter-spacing:5px}
+header span{font-size:11px;color:#8A7F5E;letter-spacing:2px}
+h1{font-family:Amiri,serif;font-weight:700;font-size:clamp(40px,8.4vw,104px);line-height:1.18;margin:16px 0 8px;letter-spacing:-1px}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(.5em) rotate(3deg);transition:all .7s cubic-bezier(.2,.9,.2,1)}
+h1.in .ch{opacity:1;transform:none}
+.dek{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;margin:42px 0 26px}
+.dek p{margin:0;flex:1 1 300px;font-size:15.5px;line-height:2;color:#3B3A32;column-count:2;column-gap:26px}
+.dek .meta{flex:0 0 190px;font-size:12px;color:#8A7F5E;line-height:2;border-inline-start:1px solid #E2DAC6;padding-inline-start:14px}
+.bignum{display:flex;gap:34px;margin:26px 0;align-items:flex-end}
+.bignum b{font-family:Amiri,serif;font-size:clamp(48px,9vw,104px);line-height:.9;color:#1A1A17}
+.bignum i{font-style:normal;font-size:12px;color:#8A7F5E;letter-spacing:2px;padding-bottom:10px}
+.parallax{height:44vh;border-radius:6px;overflow:hidden;margin:22px 0}
+.parallax img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:26px 0}
+.it{border-top:2px solid #1A1A17;padding-top:10px}
+.it img{width:100%;height:120px;object-fit:cover;margin-bottom:8px;filter:saturate(.95)}
+.it b{display:block;font-family:Amiri,serif;font-size:19px}
+.it i{font-style:normal;font-size:11.5px;color:#8A7F5E}
+footer{padding:26px 0 60px;font-size:11px;color:#8A7F5E;letter-spacing:2px}
+@media(max-width:820px){.dek p{column-count:1}.cols{grid-template-columns:1fr 1fr}.bignum{gap:20px}}
+</style><style>@media(max-width:820px){.hstrip{display:none}.grid .g:nth-child(n+7){display:none}.c:nth-child(n+7){display:none}.fams .f:nth-child(n+5){display:none}}</style></head><body><style>
+.intro{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.intro.gone{opacity:0;pointer-events:none;transition:opacity .45s ease}
+.intro .skip{position:absolute;inset-block-start:14px;inset-inline-end:16px;z-index:5;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 14px;font:600 12px Cairo,sans-serif;cursor:pointer}
+.intro .nm{font-family:Amiri,serif;font-size:clamp(28px,6vw,56px);margin:8px 0 4px}
+.intro .st{font-size:12.5px;letter-spacing:1px;opacity:.85}
+@media(prefers-reduced-motion:reduce){.intro{display:none!important}}
+
+#intro{background:#FBF7EE;color:#1A1A17}
+#intro .t{font-family:Amiri,serif;font-size:clamp(30px,7vw,72px);display:flex;gap:.18em}
+#intro .t span{opacity:0;transform:translateY(.4em);animation:ty .5s forwards}
+#intro .sub{opacity:0;font-size:13px;color:#8A7F5E;margin-top:8px;animation:fade .6s .95s forwards}
+#intro .hr{width:0;height:2px;background:#1A1A17;margin:14px auto 0;animation:ln .7s 1.05s forwards}
+#intro .half{position:absolute;inset-block:0;width:50%;background:#FBF7EE;z-index:2}
+#intro .hl{left:0;animation:openL 2.2s 1.35s forwards}
+#intro .hr2{right:0;animation:openR 2.2s 1.35s forwards}
+@keyframes ty{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes ln{to{width:min(60vw,420px)}}
+@keyframes openL{to{transform:translateX(-101%)}}
+@keyframes openR{to{transform:translateX(101%)}}
+</style><div class="intro" id="intro"><div class="half hl"></div><div class="half hr2"></div><div style="position:relative;z-index:3;text-align:center"><div class="t"><span style="animation-delay:0ms">موسوعة</span><span style="animation-delay:140ms">العوالم</span></div><div class="sub">38 عالم · 21,844 عنصر · العدد الأول</div><div class="hr"></div></div><button class="skip">تخطي</button></div><script>
+(function(){
+ try{if(sessionStorage.getItem('atlasIntro')==='1'){var el=document.getElementById('intro');if(el)el.remove();return;}}catch(e){}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){var e2=document.getElementById('intro');if(e2)e2.remove();try{sessionStorage.setItem('atlasIntro','1')}catch(e){}return;}
+ var el=document.getElementById('intro');if(!el)return;
+ function kill(){if(!el||el.classList.contains('gone'))return;el.classList.add('gone');try{sessionStorage.setItem('atlasIntro','1')}catch(e){}setTimeout(function(){if(el&&el.parentNode)el.parentNode.removeChild(el)},480);}
+ var t=setTimeout(kill,2300);
+ el.addEventListener('click',function(){clearTimeout(t);kill();});
+ addEventListener('keydown',function(ev){if(ev.key==='Escape'){clearTimeout(t);kill();}});
+})();
+</script><div class="wrap"><header><b>موسوعة العوالم</b><span>WORLD ATLAS · العدد الأول</span></header><div class="rule"></div><h1>موسوعة العوالم</h1><div class="dek"><p>كل شيء في العالم له مكان. 38 عالم، 21,844 عنصر، ولكل عنصر بطاقة فيها صورة حقيقية ورقم كبير وسطر واحد و«هل تعرف إن»، والمصدر محفوظ في البيانات بعيد عن الشاشة.</p><div class="meta">تحرير: أمير صابر<br>العدد: الأول<br>38 عالم · 6 عائلات</div></div><div class="bignum"><div><b>21,844</b><i>عنصر مشروح</i></div><div><b>38</b><i>عالم مفتوح</i></div><div><b>6</b><i>عائلات</i></div></div><div class="parallax"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Blue_Marble_%285052124705%29.jpg/500px-The_Blue_Marble_%285052124705%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="" loading=lazy decoding="async"></div><h2 style="font-family:Amiri,serif;font-size:28px;margin:26px 0 0">العائلات</h2><div class="cols"><div class="it"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Blue_Marble_%285052124705%29.jpg/500px-The_Blue_Marble_%285052124705%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="الكون" loading=lazy decoding="async"><b>الكون</b><i>1 عالم · 1,862 عنصر</i></div><div class="it"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/500px-Quercus_robur.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="الأرض والطبيعة" loading=lazy decoding="async"><b>الأرض والطبيعة</b><i>5 عالم · 4,029 عنصر</i></div><div class="it"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/PLoSBiol4.e126.Fig6fNeuron.jpg/500px-PLoSBiol4.e126.Fig6fNeuron.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="الحياة" loading=lazy decoding="async"><b>الحياة</b><i>3 عالم · 603 عنصر</i></div><div class="it"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Hagia_Sophia_Mars_2013.jpg/500px-Hagia_Sophia_Mars_2013.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="الإنسان والمجتمع" loading=lazy decoding="async"><b>الإنسان والمجتمع</b><i>11 عالم · 6,577 عنصر</i></div><div class="it"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Petite_sir%C3%A8ne_de_Copenhague_%28conforme_%C3%A0_la_loi_danoise%29.JPG/500px-Petite_sir%C3%A8ne_de_Copenhague_%28conforme_%C3%A0_la_loi_danoise%29.JPG?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="المعرفة" loading=lazy decoding="async"><b>المعرفة</b><i>9 عالم · 4,230 عنصر</i></div><div class="it"><img class="" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/10th_Mountain_Assault_Brigade_Infantry_Live_Fire_%285746716%29.jpg/500px-10th_Mountain_Assault_Brigade_Infantry_Live_Fire_%285746716%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="التقنية والقوة" loading=lazy decoding="async"><b>التقنية والقوة</b><i>9 عالم · 4,543 عنصر</i></div></div><footer>موسوعة العوالم · أرقام محسوبة من بيانات الموقع</footer></div><script>
+var h=document.querySelector('h1');
+var txt=h.textContent.trim();h.textContent='';
+txt.split('').forEach(function(c,i){var s=document.createElement('span');s.className='ch';s.textContent=c===' '?'\u00a0':c;s.style.transitionDelay=(i*38)+'ms';h.appendChild(s);});
+setTimeout(function(){h.classList.add('in')},120);
+var px=document.querySelector('.parallax img');
+addEventListener('scroll',function(){
+ var r=px.getBoundingClientRect(),vh=innerHeight;
+ if(r.top>vh||r.bottom<0)return;
+ var k=(vh-r.top)/(vh+r.height);
+ px.style.transform='translateY('+(-8+k*12)+'%)';
+},{passive:true});
+</script></body></html>
