@@ -27,10 +27,15 @@
     var hero=document.querySelector('.hero'); if(!hero)return false;
     var names=[];
     document.querySelectorAll('.wcard .cap').forEach(function(c){
-      var t=(c.textContent||'').trim(); if(t&&names.indexOf(t)<0)names.push(t);
+      var t=(c.textContent||'').trim().replace(/\s+/g,' ');
+      if(!t)return;
+      var m=t.match(/^(.+?)([0-9][0-9,]*)\s*(?:عنصر)?\s*$/);
+      var nm=m?m[1].trim():t, num=m?m[2]:'';
+      var key=nm+'|'+num;
+      if(names.indexOf(key)<0)names.push(key);
     });
     if(names.length<4)return false;
-    var one=names.map(function(n){return '<span>'+n+'<i>WORLD</i></span>';}).join('');
+    var one=names.map(function(k){var p=k.split('|');return '<span class="it">'+p[0]+'<i>'+(p[1]||'WORLD')+'</i></span><span class="dot" aria-hidden="true">·</span>';}).join('');
     var m=document.createElement('div'); m.className='nx-marq'; m.setAttribute('aria-hidden','true');
     m.innerHTML='<div class="tr">'+one+one+'</div>';
     hero.parentNode.insertBefore(m,hero);
@@ -44,7 +49,7 @@
         if(document.querySelector('.nx-marq'))return;
         var live=(w||[]).filter(function(x){return x.status!=='planned'&&x.count>0;}).slice(0,26);
         if(live.length<4)return;
-        var one=live.map(function(x){return '<span>'+x.ar+'<i>'+(x.count||0)+'</i></span>';}).join('');
+        var one=live.map(function(x){return '<span class="it">'+x.ar+'<i>'+(x.count||0)+'</i></span><span class="dot" aria-hidden="true">·</span>';}).join('');
         var m=document.createElement('div'); m.className='nx-marq'; m.setAttribute('aria-hidden','true');
         m.innerHTML='<div class="tr">'+one+one+'</div>';
         var h=document.querySelector('.hero'); if(h&&h.parentNode)h.parentNode.insertBefore(m,h);

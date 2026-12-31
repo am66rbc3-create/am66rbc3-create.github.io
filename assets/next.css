@@ -23,8 +23,9 @@ body.nx .nx-depth b{font-size:14px}
 body.nx .nx-marq{overflow:hidden;direction:ltr;border-block:1px solid var(--nx-line);background:#fff8;padding:12px 0;margin:0 0 4px}
 body.nx .nx-marq .tr{display:flex;flex-wrap:nowrap;width:max-content;direction:ltr;animation:nxmarq 46s linear infinite;will-change:transform}
 body.nx .nx-marq:hover .tr{animation-play-state:paused}
-body.nx .nx-marq span{flex:0 0 auto;display:block;font:italic 400 25px/1 "Amiri",serif;color:#123A2E;white-space:nowrap;opacity:.85;margin:0 22px}
-body.nx .nx-marq span i{font:400 11px/1 ui-monospace,monospace;font-style:normal;opacity:.45;letter-spacing:.1em;margin-inline-start:6px}
+body.nx .nx-marq .it{flex:0 0 auto;display:inline-flex;align-items:baseline;vertical-align:middle;font:italic 400 25px/1 "Amiri",serif;color:#123A2E;white-space:nowrap;opacity:.85;margin:0 4px}
+body.nx .nx-marq .it i{font:400 12px/1 ui-monospace,monospace;font-style:normal;opacity:.5;letter-spacing:.08em;margin-inline-start:6px}
+body.nx .nx-marq .dot{flex:0 0 auto;align-self:center;margin:0 14px;opacity:.4;font-size:22px;line-height:1}
 @keyframes nxmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* 5) bar-topas / lagoonpark: live status pill in header */
@@ -62,10 +63,17 @@ body.nx .nx-itembar{position:fixed;inset-block-end:0;inset-inline:0;z-index:60;d
 body.nx .nx-itembar a{text-decoration:none;color:#123A2E;border:1px solid #ddd5c2;border-radius:999px;padding:7px 14px;background:#fff9}
 
 @media (max-width:700px){
+  body.home .hero{min-height:330px}
+  body.home .hero .veil{background:linear-gradient(180deg,rgba(8,34,27,.5),rgba(8,34,27,.93))}
+  body.home .hero .in{padding:20px 16px 22px}
+  body.home .hero h1{font-size:31px;margin:4px 0 6px}
+  body.home .hero p{font-size:12.5px;line-height:1.65;max-width:30em;margin-bottom:12px}
+  body.home .hero .stats b{font-size:26px}
+  body.nx .nx-lines{opacity:.3}
   body.nx .nx-marq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   body.nx .nx-marq::-webkit-scrollbar{display:none}
   body.nx .nx-marq .tr{animation:none}
-  body.nx .nx-marq span{font-size:20px;margin:0 14px}
+  body.nx .nx-marq .it{flex:0 0 auto;display:inline-flex;align-items:baseline;vertical-align:middle;font:italic 400 25px/1 "Amiri",serif;color:#123A2E;white-space:nowrap;opacity:.85;margin:0 4px}
 }
 @media (prefers-reduced-motion:reduce){
   body.nx .nx-marq .tr,body.nx .nx-lines path,body.nx .nx-live .dot{animation:none}
