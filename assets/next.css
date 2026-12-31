@@ -1,0 +1,72 @@
+/* site-next overlay — additive layer, does not modify style.css */
+body.nx{--nx-line:#c9c0a8;--nx-accent:#123A2E}
+
+/* 1) petralithe: rounded inset hero */
+body.nx .hero{border-radius:28px;margin:10px;overflow:hidden;box-shadow:0 18px 60px #0002}
+body.nx .hero .in{max-width:760px;margin:0 auto;text-align:center}
+body.nx .hero h1{letter-spacing:.01em}
+
+/* 2) usealia: thin line-art backdrop inside hero */
+body.nx .nx-lines{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:.6;filter:drop-shadow(0 1px 6px #0006)}
+body.nx .nx-lines path{fill:none;stroke:#FBF7EC;stroke-width:2;vector-effect:non-scaling-stroke;
+  stroke-dasharray:1400;stroke-dashoffset:1400;animation:nxdraw 2.6s ease forwards}
+@keyframes nxdraw{to{stroke-dashoffset:0}}
+
+/* 3) neal.fun: waterline under hero + depth pill */
+body.nx .nx-wave{display:block;width:100%;height:46px;margin-top:-46px;position:relative;z-index:2}
+body.nx .nx-depth{position:fixed;inset-block-end:16px;inset-inline-start:16px;z-index:60;
+  font:700 13px/1 ui-monospace,monospace;letter-spacing:.14em;color:#F6F1E4;background:#123A2Ef2;
+  border:1px solid #F6F1E433;border-radius:999px;padding:8px 14px;backdrop-filter:blur(6px);direction:ltr}
+body.nx .nx-depth b{font-size:14px}
+
+/* 4) stripe.press: drifting marquee of world names */
+body.nx .nx-marq{overflow:hidden;direction:ltr;border-block:1px solid var(--nx-line);background:#fff8;padding:12px 0;margin:0 0 4px}
+body.nx .nx-marq .tr{display:flex;flex-wrap:nowrap;width:max-content;direction:ltr;animation:nxmarq 46s linear infinite;will-change:transform}
+body.nx .nx-marq:hover .tr{animation-play-state:paused}
+body.nx .nx-marq span{flex:0 0 auto;display:block;font:italic 400 25px/1 "Amiri",serif;color:#123A2E;white-space:nowrap;opacity:.85;margin:0 22px}
+body.nx .nx-marq span i{font:400 11px/1 ui-monospace,monospace;font-style:normal;opacity:.45;letter-spacing:.1em;margin-inline-start:6px}
+@keyframes nxmarq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* 5) bar-topas / lagoonpark: live status pill in header */
+body.nx .top{position:relative}
+body.nx .nx-live{display:inline-flex;align-items:center;gap:8px;font:600 12px/1 ui-monospace,monospace;
+  border:1px solid #123A2E33;background:#fff9;border-radius:999px;padding:7px 12px;color:#123A2E;direction:ltr}
+body.nx .nx-live .dot{width:7px;height:7px;border-radius:50%;background:#1f9d55;box-shadow:0 0 0 0 #1f9d5588;animation:nxpulse 2.4s infinite}
+@keyframes nxpulse{70%{box-shadow:0 0 0 8px #1f9d5500}100%{box-shadow:0 0 0 0 #1f9d5500}}
+
+/* 6) lagoonpark: icon badge inside the wordmark */
+body.nx .brand{display:inline-flex;align-items:center;gap:10px}
+body.nx .brand .nx-badge{width:30px;height:30px;flex:0 0 auto}
+
+/* 7) intergestcanada / melvinwinkeler: numbered section heads + arrow rows */
+body.nx .sec-h{counter-increment:nxsec;display:flex;align-items:baseline;gap:12px;border-block-end:1px solid var(--nx-line)}
+body.nx .sec-h h2::before{content:"0" counter(nxsec);font:600 12px/1 ui-monospace,monospace;
+  letter-spacing:.16em;opacity:.55;margin-inline-end:10px;vertical-align:middle}
+body.nx .famcard{position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+body.nx .famcard::after{content:"↗";position:absolute;inset-block-start:12px;inset-inline-end:14px;font-size:15px;opacity:.35;transition:.3s}
+body.nx .famcard:hover{transform:translateY(-3px);box-shadow:0 16px 40px #123A2E1f}
+body.nx .famcard:hover::after{opacity:.9;transform:translate(2px,-2px)}
+
+/* 8) adidas report: giant letter-spaced numeral in the hero stats */
+body.nx .hero .stats b{font-size:clamp(30px,5.4vw,54px);letter-spacing:.22em;font-weight:400;font-feature-settings:"tnum"}
+
+/* 9) lusion.co: tilt on card hover */
+body.nx .wcard{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s;transform-style:preserve-3d;will-change:transform}
+body.nx .wcard:hover{box-shadow:0 22px 50px #123A2E26}
+body.nx .wcard .cap{transition:letter-spacing .4s}
+body.nx .wcard:hover .cap{letter-spacing:.02em}
+
+/* item pages */
+body.nx .nx-itembar{position:fixed;inset-block-end:0;inset-inline:0;z-index:60;display:flex;gap:14px;justify-content:center;
+  padding:10px;background:#F6F1E4ee;border-block-start:1px solid #ddd5c2;font:600 12px/1 ui-monospace,monospace;letter-spacing:.12em}
+body.nx .nx-itembar a{text-decoration:none;color:#123A2E;border:1px solid #ddd5c2;border-radius:999px;padding:7px 14px;background:#fff9}
+
+@media (max-width:700px){
+  body.nx .nx-marq{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  body.nx .nx-marq::-webkit-scrollbar{display:none}
+  body.nx .nx-marq .tr{animation:none}
+  body.nx .nx-marq span{font-size:20px;margin:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.nx .nx-marq .tr,body.nx .nx-lines path,body.nx .nx-live .dot{animation:none}
+}
