@@ -276,12 +276,12 @@ function itemView(id) {
       '<div class="hero2' + (/^OL-/.test(it.id) ? ' coverfit' : '') + '">' + (imgs[0] ? wrapImg('<img referrerpolicy="no-referrer" class="' + (isSens(it) ? 'blurred' : '') + '" src="' + esc(imgUrl(imgs[0], 800)) + '" alt="' + esc(title) + '" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.src.replace(/width=\\d+/,\'width=640\');}else{this.style.display=\'none\'}">', it) : '') +
         '<div class="veil2"></div>' +
         '<div class="names"><h1>' + esc(title) + '</h1>' + (lat ? '<div class="lat ltr">' + esc(lat) + '</div>' : '') + '</div>' +
+      (it.num ? '<div class="ibox2"><b class="big">' + esc(it.num.v) + '</b><span class="bigu">' + esc(it.num.k) + '</span>' +
+        (it.line ? '<p class="oneline">' + esc(it.line) + '</p>' : '') +
+        '<p class="think">هل تعرف إن ' + esc(it.num.k) + ' ' + esc(it.num.v) + '؟</p></div>' : '') +
       '</div>' +
       '<div class="deckwrap">' + (imgs.length > 1 && deck ? '<div class="deck">' + deck + '</div>' : '') +
         '<div class="famline"><i></i>' + esc(fam) + ':</div>' +
-        (it.num ? '<div class="ibox2"><b class="big">' + esc(it.num.v) + '</b><span class="bigu">' + esc(it.num.k) + '</span>' +
-          (it.line ? '<p class="oneline">' + esc(it.line) + '</p>' : '') +
-          '<p class="think">هل تعرف إن ' + esc(it.num.k) + ' ' + esc(it.num.v) + '؟</p></div>' : '') +
         '</div>' +
     '</div>' +
 

@@ -435,7 +435,10 @@ body.home .stats b,body.home .stats span{color:#F6F1E4 !important}
 .fsq .ovl .cttl{display:block;color:#fff;font-size:12.5px;line-height:1.35;margin-top:5px;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fsq .ovl .cline{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:#DCD4C0;line-height:1.4;margin-top:2px}
-.hero2 .ibox2{position:absolute;inset-inline:0;bottom:0;z-index:4;padding:40px 14px 12px;text-align:start;
+.hero2 .names{position:absolute;top:12px;inset-inline-end:14px;text-align:end;z-index:5}
+.hero2 .names h1{color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);font-size:22px;margin:0}
+.hero2 .names .lat{color:#E4DCC6;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.hero2 .ibox2{position:absolute;inset-inline:0;bottom:0;z-index:4;padding:44px 14px 12px;text-align:start;
   background:linear-gradient(to top,rgba(0,0,0,.86) 0%,rgba(0,0,0,.55) 50%,transparent 100%)}
 .hero2 .ibox2 .big{display:block;font-family:var(--serif);font-size:30px;line-height:1.05;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
 .hero2 .ibox2 .bigu{display:block;font-size:11px;color:#E9E1CB;margin-top:2px}
