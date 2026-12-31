@@ -98,7 +98,7 @@ function card(it) {
   const ini = '<span class="ini">' + esc(((it.ar || it.en || '?').trim().charAt(0)) || '?') + '</span>';
   const fb = esc(imgUrl(imgs[0], 320));
   const loc = esc(it.loc || imgUrl(imgs[0], 320));
-  const mos = ini + (n ? '<img class="fill' + (isSens(it) ? ' blurred' : '') + '" width="500" height="250" src="' + loc + '" data-fb="' + (it.loc ? '' : fb) + '" alt="' + esc(it.ar || it.en || '') +
+  const mos = ini + (n ? '<img class="fill' + (isSens(it) ? ' blurred' : '') + '" style="object-position:' + esc(it.pos || '50% 50%') + '" width="500" height="250" src="' + loc + '" data-fb="' + (it.loc ? '' : fb) + '" alt="' + esc(it.ar || it.en || '') +
       '" loading="lazy" decoding="async" onerror="if(!this.dataset.e){this.dataset.e=1;this.src=this.dataset.fb}else{this.style.display=\'none\'}">' : '');
   const cnt = n > 1 ? '<em class="cnt">' + arNum(n) + '</em>' : '';
   const num = it.num ? '<b class="cnum">' + esc(it.num.v) + '<i class="ck">' + esc(it.num.k) + '</i></b>' : '';

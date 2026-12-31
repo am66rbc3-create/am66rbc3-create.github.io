@@ -3,38 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>بحث — موسوعة العوالم</title>
+<title>بحث — موسوعة العوالم وحديقة الحيوان</title>
 <meta name="theme-color" content="#123A2E">
 <style>
 :root{--green:#123A2E;--green2:#1c5544;--gold:#C9A227;--ink:#12211c;--mut:#6b7c75;--line:#e2e8e4;--bg:#f7f9f8}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6}
-.top{background:var(--green);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.top{background:var(--green);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:8}
 .brand{color:#fff;text-decoration:none;font-weight:700;font-size:17px}
 .brand small{display:block;font-size:9px;letter-spacing:2px;color:#9fc0b4;font-weight:400}
 .wrap{max-width:760px;margin:0 auto;padding:14px}
 .box{position:relative;margin:6px 0 4px}
-input[type=search]{width:100%;padding:15px 46px 15px 16px;border:2px solid var(--line);border-radius:14px;font-size:17px;font-family:inherit;background:#fff;outline:none;color:var(--ink)}
+input[type=search]{width:100%;padding:15px 84px 15px 16px;border:2px solid var(--line);border-radius:14px;font-size:17px;font-family:inherit;background:#fff;outline:none;color:var(--ink)}
 input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28,85,68,.08)}
 .ic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
-.clr{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);border:0;background:#eef3f0;color:var(--mut);width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;display:none}
-.meta{font-size:13px;color:var(--mut);min-height:20px;margin:6px 2px 10px;display:flex;justify-content:space-between;gap:8px}
+.btn{position:absolute;top:50%;transform:translateY(-50%);border:0;background:#eef3f0;color:var(--green2);width:32px;height:32px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#mic{inset-inline-end:46px}
+#clr{inset-inline-end:8px;font-size:18px;display:none}
+.btn.rec{background:#fde7e7;color:#b3261e;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+#ac{position:absolute;top:calc(100% + 6px);inset-inline:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(18,33,28,.12);overflow:hidden;z-index:9;display:none}
+#ac div{padding:9px 14px;font-size:14.5px;cursor:pointer;border-bottom:1px solid #f2f5f3}
+#ac div:last-child{border:0}
+#ac div.on,#ac div:hover{background:#eef6f2}
+#ac div small{color:var(--mut);font-size:11.5px;display:block;direction:ltr;text-align:right}
+.didyou{font-size:14px;color:var(--green2);margin:2px 2px 8px;display:none}
+.didyou b{text-decoration:underline;cursor:pointer}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;align-items:center}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--green2);border-radius:20px;padding:5px 12px;font-size:13px;font-family:inherit;cursor:pointer}
+.filters button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.filters select{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--green2);border-radius:20px;padding:5px 8px;font-size:12.5px;font-family:inherit;max-width:44vw}
+.meta{font-size:13px;color:var(--mut);min-height:20px;margin:4px 2px 10px;display:flex;justify-content:space-between;gap:8px}
 .meta b{color:var(--green2)}
-.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.answer{background:#fff;border:2px solid var(--green2);border-radius:16px;padding:14px 16px;margin-bottom:14px;position:relative}
+.answer .k{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.06em}
+.answer .n{font-size:23px;font-weight:800;margin:3px 0 2px;line-height:1.3}
+.answer .s{font-size:13px;color:var(--mut);direction:ltr;text-align:right}
+.answer .c{font-size:12.5px;color:var(--green2);margin-top:6px}
+.answer .go{display:inline-block;margin-top:10px;background:var(--green);color:#fff;text-decoration:none;padding:9px 18px;border-radius:10px;font-size:14px;font-weight:700}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 14px;margin-bottom:9px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--green2);transform:translateY(-1px)}
-.card .t{font-weight:700;font-size:16.5px;color:var(--ink)}
+.card .t{font-weight:700;font-size:16.5px;color:var(--ink);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .card .t mark{background:#fff2b8;color:inherit;padding:0 1px;border-radius:3px}
 .card .e{font-size:12.5px;color:var(--mut);direction:ltr;text-align:right;margin-top:2px}
-.card .b{font-size:12px;color:var(--green2);margin-top:6px;display:flex;gap:6px;align-items:center}
-.card .b i{font-style:normal;color:#b9c7c1}
-.empty{text-align:center;color:var(--mut);padding:34px 10px;font-size:14.5px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.card .b{font-size:12px;color:var(--green2);margin-top:5px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.rel{font-size:11.5px;color:var(--mut);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.rel .rlink{color:var(--green2);border-bottom:1px dotted #b9d0c6;cursor:pointer}
+.tag{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:6px;line-height:1.7;white-space:nowrap}
+.tag.t0{background:#eef3f0;color:#37614f}
+.tag.t1{background:#e7eefb;color:#2b4f8a}
+.tag.t2{background:#f0ecfb;color:#4a3a86}
+.tag.t3{background:#fbf1e4;color:#8a5a24}
+.tag.t4{background:#e9f6ec;color:#256c39}
+.empty{text-align:center;color:var(--mut);padding:26px 10px;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:13.5px;color:var(--green2);cursor:pointer}
 .foot{text-align:center;font-size:12px;color:var(--mut);padding:18px 10px 30px}
 .load{display:inline-block;width:14px;height:14px;border:2px solid #cfe0d9;border-top-color:var(--green2);border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-inline-end:6px}
 @keyframes s{to{transform:rotate(360deg)}}
-.tier2{font-size:12px;color:var(--green2);background:#eaf4ef;border-radius:8px;padding:6px 10px;margin-bottom:10px;display:none}
+.note{font-size:12px;color:var(--green2);background:#eaf4ef;border-radius:8px;padding:6px 10px;margin-bottom:9px;display:none}
 </style>
 </head>
 <body>
@@ -42,14 +71,37 @@ input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28
 <main class="wrap">
   <div class="box">
     <svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>
-    <input id="q" type="search" placeholder="اكتب أي حاجة بالعربي أو الإنجليزي…" autocomplete="off" enterkeyhint="search" autofocus>
-    <button class="clr" id="clr" aria-label="مسح">×</button>
+    <input id="q" type="search" placeholder="اكتب أي حاجة بالعربي أو الإنجليزي أو اللاتيني…" autocomplete="off" enterkeyhint="search" autofocus>
+    <button class="btn" id="mic" aria-label="بحث صوتي" title="بحث صوتي">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <button class="btn" id="clr" aria-label="مسح">×</button>
+    <div id="ac"></div>
+  </div>
+  <div class="didyou" id="didyou"></div>
+  <div class="filters" id="filters">
+    <button data-t="" class="on">الكل</button>
+    <button data-t="4">كائنات</button>
+    <button data-t="0">عناصر</button>
+    <button data-t="1">عوالم</button>
+    <button data-t="2">أقسام</button>
+    <button data-t="3">تصنيفات</button>
+    <select id="world"><option value="">كل العوالم</option></select>
+    <select id="year" style="display:none">
+      <option value="">أي سنة</option>
+      <option value="..1800">قبل ١٨٠٠</option>
+      <option value="1800..1900">١٨٠٠–١٩٠٠</option>
+      <option value="1900..2000">١٩٠٠–٢٠٠٠</option>
+      <option value="2000..">بعد ٢٠٠٠</option>
+    </select>
   </div>
   <div class="meta"><span id="cnt"></span><span id="ms"></span></div>
-  <div id="tier2" class="tier2">بندوّر كمان في وصف العناصر…</div>
+  <div id="note" class="note">بندوّر كمان في الكائنات…</div>
+  <div id="answer"></div>
   <div id="res"></div>
   <div id="empty" class="empty" style="display:none">
-    مفيش نتائج مطابقة.<div class="chips" id="chips"></div>
+    <div id="emptyTxt">مفيش نتائج مطابقة.</div>
+    <div class="chips" id="chips"></div>
   </div>
   <div class="foot">البحث شغّال على المتصفح نفسه — مفيش سيرفر ومفيش إرسال لأي حاجة بتكتبها.</div>
 </main>
@@ -779,14 +831,31 @@ input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28
       var ct = catn ? catn.split(' ') : [], wt = wn ? wn.split(' ') : [];
       for (j = 0; j < ct.length; j++) { push(catpost, ct[j], i); push(catpost, A.stem0(ct[j]), i); }
       for (j = 0; j < wt.length; j++) { push(worldpost, wt[j], i); push(worldpost, A.stem0(wt[j]), i); }
+      var narSt = (nar && nar.indexOf(' ') < 0) ? A.stem0(nar) : '';
+      var nenSt = (nen && nen.indexOf(' ') < 0) ? A.stem0(nen) : '';
       out[i] = {
-        d: d, nar: nar, nen: nen,
+        d: d, nar: nar, nen: nen, narSt: narSt, nenSt: nenSt,
         narSp: ' ' + nar + ' ', nenSp: ' ' + nen + ' ',
         ntoks: ta.length ? ta.length : te.length,
         pop: d.sl ? Math.min(90, Math.log(1 + d.sl) * 9) : 0
       };
     }
-    return { docs: out, post: post, skmap: skmap, catpost: catpost, worldpost: worldpost, vocab: Object.keys(post).sort() };
+    return { docs: out, post: post, skmap: skmap, catpost: catpost, worldpost: worldpost,
+             vocab: Object.keys(post).sort(), buckets: makeBuckets(Object.keys(post)) };
+  }
+
+  // دلاء (حرف أول/تاني + طول) لتسريع التقريب الإملائي
+  function makeBuckets(vocab) {
+    var b = Object.create(null);
+    for (var i = 0; i < vocab.length; i++) {
+      var t = vocab[i];
+      if (!t || t.charCodeAt(0) === 0xA7) continue;
+      var k1 = 'a' + t.charCodeAt(0) + '_' + t.length;
+      var k2 = 'b' + t.charCodeAt(1) + '_' + t.length;
+      (b[k1] || (b[k1] = [])).push(t);
+      (b[k2] || (b[k2] = [])).push(t);
+    }
+    return b;
   }
 
   function expandQuery(qn) {
@@ -890,11 +959,16 @@ input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28
         var Q2 = qs[j];
         if (Q2.t.length < 3) continue;
         var maxD = Q2.t.length >= 6 ? 2 : 1;
-        var local2 = new Map(), vocab = idx.vocab, found = 0;
-        for (i = 0; i < vocab.length && found < 40; i++) {
-          var v = vocab[i];
-          if (Math.abs(v.length - Q2.t.length) > maxD) continue;
-          if (v.charCodeAt(0) !== Q2.t.charCodeAt(0) && v.charCodeAt(1) !== Q2.t.charCodeAt(1)) continue;
+        var local2 = new Map(), found = 0, seenT = Object.create(null);
+        var cand = [];
+        for (var L = Q2.t.length - maxD; L <= Q2.t.length + maxD; L++) {
+          var k1 = 'a' + Q2.t.charCodeAt(0) + '_' + L, k2 = 'b' + Q2.t.charCodeAt(1) + '_' + L;
+          if (idx.buckets[k1]) cand = cand.concat(idx.buckets[k1]);
+          if (idx.buckets[k2]) cand = cand.concat(idx.buckets[k2]);
+        }
+        for (i = 0; i < cand.length && found < 40; i++) {
+          var v = cand[i];
+          if (seenT[v]) continue; seenT[v] = 1;
           var d = A.lev(Q2.t, v, maxD);
           if (d <= maxD) { addTerm(local2, idx.post[v], d === 1 ? 5 : 3.5, d === 1 ? QW.fuzzy : QW.fuzzy * 0.7); found++; }
         }
@@ -910,7 +984,10 @@ input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28
       score *= (0.35 + 0.65 * Math.min(1, c / nq));
       // مكافآت الاسم
       var ql = qual.get(id) || 0;
+      var wholeName = (D.nar === qn || D.nen === qn || (D.narSt && D.narSt === qn) || (D.nenSt && D.nenSt === qn));
+      if (D.d.t > 0 && !wholeName) score *= 0.7;   // الكيان بياخد الصدارة بس لو الاسم كله مطابق
       if (D.nar === qn || D.nen === qn) score += 1000;
+      else if ((D.narSt && D.narSt === qn) || (D.nenSt && D.nenSt === qn)) score += 800;
       else {
         score += 300 * Math.min(1, ql / Math.max(1, D.ntoks));
         if (D.nar.indexOf(qn) === 0 || D.nen.indexOf(qn) === 0) score += 15;
@@ -927,6 +1004,8 @@ input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28
       if (worldHit) score += 190;
       score += D.pop;
       if (opt.world && D.d.w === opt.world) score += 25;
+      if (opt.type !== undefined && opt.type !== null && D.d.t !== opt.type) continue;
+      if (opt.onlyWorld && D.d.w !== opt.onlyWorld) continue;
       out.push({ i: id, s: score });
     }
     // مطابقة الوصف (لو الوصف محمَّل) بوزن أقل من الاسم والتصنيف
@@ -968,6 +1047,149 @@ input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28
     return idx;
   }
   A.attachDesc = attachDesc;
+  // دمج مجموعة إضافية (مثلاً أنواع الحديقة) في فهرس قائم
+  function addDocs(idx, docs) {
+    var start = idx.docs.length, i, j;
+    for (i = 0; i < docs.length; i++) {
+      var d = docs[i], id = start + i;
+      var nar = A.norm(d.ar || ''), nen = A.norm(d.en || '');
+      var ta = nar ? nar.split(' ') : [], te = nen ? nen.split(' ') : [];
+      var toks = ta.concat(te);
+      var st = new Array(toks.length), sk = new Array(toks.length);
+      for (j = 0; j < toks.length; j++) {
+        st[j] = A.stem(toks[j]); sk[j] = A.skeleton(toks[j]);
+        push(idx.post, toks[j], id);
+        if (st[j] && st[j] !== toks[j]) push(idx.post, st[j], id);
+        if (sk[j] && sk[j].length >= 3) push(idx.skmap, sk[j], id);
+      }
+      var catn = A.norm(d.cat || ''), wn = A.norm(d.world || '');
+      var ct = catn ? catn.split(' ') : [], wt = wn ? wn.split(' ') : [];
+      for (j = 0; j < ct.length; j++) { push(idx.catpost, ct[j], id); push(idx.catpost, A.stem0(ct[j]), id); }
+      for (j = 0; j < wt.length; j++) { push(idx.worldpost, wt[j], id); push(idx.worldpost, A.stem0(wt[j]), id); }
+      idx.docs.push({
+        d: d, nar: nar, nen: nen,
+        narSt: (nar && nar.indexOf(' ') < 0) ? A.stem0(nar) : '',
+        nenSt: (nen && nen.indexOf(' ') < 0) ? A.stem0(nen) : '',
+        narSp: ' ' + nar + ' ', nenSp: ' ' + nen + ' ',
+        ntoks: ta.length ? ta.length : te.length,
+        pop: d.sl ? Math.min(90, Math.log(1 + d.sl) * 9) : 0
+      });
+    }
+    idx.vocab = Object.keys(idx.post).sort();
+    idx.buckets = makeBuckets(idx.vocab);
+    return idx;
+  }
+  A.addDocs = addDocs;
+
+  /* ============ 11. مساعدات: إكمال تلقائي، «هل تقصد»، أقرب نتائج، مرتبط ============ */
+  function buildNames(idx) {
+    var arr = [], i, D;
+    for (i = 0; i < idx.docs.length; i++) {
+      D = idx.docs[i];
+      if (D.nar) arr.push({ n: D.nar, i: i, p: D.pop });
+      if (D.nen && D.nen !== D.nar) arr.push({ n: D.nen, i: i, p: D.pop });
+    }
+    arr.sort(function (a, b) { return a.n < b.n ? -1 : a.n > b.n ? 1 : (b.p - a.p); });
+    idx.names = arr;
+  }
+
+  function complete(idx, q, limit) {
+    if (!idx.names) buildNames(idx);
+    var p = A.norm(q);
+    if (!p) return [];
+    var arr = idx.names, lo = 0, hi = arr.length, mid;
+    while (lo < hi) { mid = (lo + hi) >> 1; if (arr[mid].n < p) lo = mid + 1; else hi = mid; }
+    var out = [], seen = Object.create(null);
+    for (var i = lo; i < arr.length && out.length < limit; i++) {
+      if (arr[i].n.lastIndexOf(p, 0) !== 0) break;
+      if (seen[arr[i].i]) continue;
+      seen[arr[i].i] = 1;
+      out.push({ i: arr[i].i, name: arr[i].n });
+    }
+    return out;
+  }
+
+  // أفضل تصحيح لكل كلمة غير موجودة في المفردات
+  function suggest(idx, q) {
+    var qn = A.norm(q), toks = qn.split(' '), changed = false, out = [];
+    for (var t = 0; t < toks.length; t++) {
+      var w = toks[t];
+      if (!w || A.isStop(w)) { out.push(w); continue; }
+      if (idx.post[w] || A.SYN[w] || A.CONCEPT[w]) { out.push(w); continue; }
+      var maxD = w.length >= 6 ? 2 : 1, best = null, bestD = 99, cand = [];
+      for (var L = w.length - maxD; L <= w.length + maxD; L++) {
+        var k1 = 'a' + w.charCodeAt(0) + '_' + L, k2 = 'b' + w.charCodeAt(1) + '_' + L;
+        if (idx.buckets[k1]) cand = cand.concat(idx.buckets[k1]);
+        if (idx.buckets[k2]) cand = cand.concat(idx.buckets[k2]);
+      }
+      for (var i = 0; i < cand.length && i < 4000; i++) {
+        var d = A.lev(w, cand[i], maxD);
+        if (d < bestD || (d === bestD && idx.post[cand[i]] && best && idx.post[best] && idx.post[cand[i]].length > idx.post[best].length)) {
+          bestD = d; best = cand[i];
+        }
+      }
+      if (best) { out.push(best); changed = true; } else out.push(w);
+    }
+    return changed ? out.join(' ') : null;
+  }
+
+  // أقرب العناصر لما مفيش نتائج: تقريب + هيكل صوتي
+  function nearest(idx, q, limit) {
+    limit = limit || 5;
+    var qn = A.norm(q), toks = qn.split(' ').filter(function (x) { return x && !A.isStop(x); });
+    if (!toks.length) return [];
+    var score = new Map(), i, t;
+    for (t = 0; t < toks.length; t++) {
+      var w = toks[t], cand = [], maxD = w.length >= 6 ? 2 : 1;
+      for (var L = w.length - maxD; L <= w.length + maxD; L++) {
+        var k1 = 'a' + w.charCodeAt(0) + '_' + L, k2 = 'b' + w.charCodeAt(1) + '_' + L;
+        if (idx.buckets[k1]) cand = cand.concat(idx.buckets[k1]);
+        if (idx.buckets[k2]) cand = cand.concat(idx.buckets[k2]);
+      }
+      var sk = A.skeleton(w);
+      if (sk && sk.length >= 3 && idx.skmap[sk]) cand = cand.concat([sk]);
+      for (i = 0; i < cand.length && i < 4000; i++) {
+        var v = cand[i];
+        if (v.charCodeAt(0) === 0xA7) continue;
+        if (A.lev(w, v, maxD) > maxD) continue;
+        var ids = idx.post[v];
+        if (!ids) continue;
+        for (var j = 0; j < ids.length; j++) score.set(ids[j], (score.get(ids[j]) || 0) + 1);
+      }
+      if (sk && idx.skmap[sk]) {
+        var sids = idx.skmap[sk];
+        for (i = 0; i < sids.length; i++) score.set(sids[i], (score.get(sids[i]) || 0) + 0.5);
+      }
+    }
+    var arr = Array.from(score.entries()).sort(function (a, b) { return b[1] - a[1]; });
+    return arr.slice(0, limit).map(function (x) { return x[0]; });
+  }
+
+  // عناصر من نفس التصنيف/الفصيلة
+  function related(idx, docIdx, limit) {
+    limit = limit || 3;
+    var D = idx.docs[docIdx];
+    if (!D) return [];
+    if (!idx.catmap) {
+      idx.catmap = Object.create(null);
+      for (var i = 0; i < idx.docs.length; i++) {
+        var X = idx.docs[i], k = (X.d.w || '') + '|' + (X.d.cat || '');
+        if (!k) continue;
+        (idx.catmap[k] || (idx.catmap[k] = [])).push(i);
+      }
+    }
+    var key = (D.d.w || '') + '|' + (D.d.cat || '');
+    var list = idx.catmap[key] || [];
+    var out = [];
+    for (var j = 0; j < list.length && out.length < limit; j++) {
+      if (list[j] === docIdx) continue;
+      out.push(list[j]);
+    }
+    return out;
+  }
+
+  A.buildNames = buildNames; A.complete = complete; A.suggest = suggest; A.nearest = nearest; A.related = related;
+
   A.prep = prep; A.searchScan = search; A.searchMem = search; A.expandQuery = expandQuery;
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -975,118 +1197,302 @@ input[type=search]:focus{border-color:var(--green2);box-shadow:0 0 0 4px rgba(28
 (function(){
   var A = window.ArSearch;
   var $ = function(id){ return document.getElementById(id); };
-  var DATA = null, DOCS = null, IDX = null, DESC = null, loading = false, ready = false;
-  var SUGG = ['الهرم الأكبر','نيوتن','سفينة','مسجد','ذهب','بركان','حرب','شاي'];
+  var DATA = null, ZOO = null, IDX = null, DESC = null, ready = false, zooState = 0;
+  var TYPE = { 0:'عنصر', 1:'عالم', 2:'قسم', 3:'تصنيف', 4:'كائن' };
+  var VOLAR = { birds:'الطيور', fish:'الأسماك', insects:'الحشرات', mammals:'الثدييات', plants:'النباتات', reptiles:'الزواحف' };
+  var ZOO_BASE = 'https://worldzoo-alam.surge.sh';
+  var filterType = '', filterWorld = '', filterYear = '';
+  var acList = [], acIdx = -1, lastQ = '';
+  var SUGG = ['أسد','نحلة','الهرم الأكبر','نيوتن','كيمياء','Ursus maritimus','الفضاء','سفينة'];
 
-  function loadData(){
-    if (DATA) return Promise.resolve(DATA);
-    return fetch('data.json').then(function(r){ return r.json(); }).then(function(d){
-      DATA = d;
-      DOCS = d.d.map(function(r){
-        return { id:r[0], ar:r[1]||'', en:r[2]||'', world:d.w[r[3]]||'', cat:d.c[r[4]]||'', w:d.wid[r[3]]||'', sl:r[5]||0 };
-      });
-      return d;
-    });
+  function docsFromData(d){
+    var out = [];
+    for (var i = 0; i < d.d.length; i++){
+      var r = d.d[i];
+      out.push({ id:r[0], ar:r[1]||'', en:r[2]||'', w:d.wi[r[3]]||'', world:d.w[r[3]]||'',
+                 cat:d.c[r[4]]||'', sid:d.si[r[5]]||'', sec:d.s[r[5]]||'', sl:r[6]||0, t:r[7]||0, yr:r[8]||0 });
+    }
+    return out;
   }
-  function buildIndex(){
-    if (IDX) return IDX;
-    var t0 = performance.now();
-    IDX = A.prep(DOCS);
-    window.__prepMs = performance.now() - t0;
-    document.documentElement.setAttribute('data-prep-ms', Math.round(window.__prepMs));
-    return IDX;
+  function docsFromZoo(z){
+    var out = [];
+    for (var i = 0; i < z.d.length; i++){
+      var r = z.d[i], fam = z.f[r[3]] || ['',''], vol = z.vo[r[4]] || '';
+      out.push({ id:r[0], ar:r[1]||'', en:r[2]||'', world:VOLAR[vol]||vol, cat:fam[1]||'',
+                 w:'zoo', sl:0, t:4, page:r[5]===1, fam:fam[0]||'', vol:vol });
+    }
+    return out;
+  }
+  function link(d){
+    if (d.t === 1) return '/w/' + encodeURIComponent(d.id) + '/';
+    if (d.t === 2) return '/w/' + encodeURIComponent(d.w) + '/#/s/' + encodeURIComponent(d.id);
+    if (d.t === 3) return '/w/' + encodeURIComponent(d.w) + '/#/c/' + encodeURIComponent(d.sid) + '/' + encodeURIComponent(d.id);
+    if (d.t === 4) return d.page ? ZOO_BASE + '/v16.html?k=' + encodeURIComponent(d.id)
+                                 : ZOO_BASE + '/' + d.vol + '/f/' + String(d.fam).toLowerCase() + '.html';
+    return '/w/' + encodeURIComponent(d.w) + '/#/i/' + encodeURIComponent(d.id);
+  }
+  function crumb(d){
+    if (d.t === 4) return (d.world || '') + (d.cat ? ' › ' + d.cat : '');
+    if (d.t === 1) return 'عالم';
+    if (d.t === 2) return (d.world || '') + ' › قسم';
+    if (d.t === 3) return (d.world || '') + (d.sec ? ' › ' + d.sec : '');
+    return (d.world || '') + (d.sec && d.sec !== d.cat ? ' › ' + d.sec : '') + (d.cat ? ' › ' + d.cat : '');
   }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
-  // تظليل واعي بالهمزات والتشكيل: كل حرف عربي يسمح بعده بعلامات، والألف/الياء/الهاء تقبل صورها
   function qRegex(t){
     var AL = {'ا':'[اأإآٱ]','ي':'[يى]','ه':'[هة]','و':'[وؤ]'};
     var out = '';
     for (var i = 0; i < t.length; i++){
       var c = t.charAt(i);
-      out += (AL[c] || c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')) + '[\u064B-\u0652\u0670\u0640]*';
+      out += (AL[c] || c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')) + '[\\u064B-\\u0652\\u0670\\u0640]*';
     }
     return new RegExp('(' + out + ')','g');
   }
   function hl(text, qn){
     var parts = qn.split(' ').filter(function(t){ return t.length > 1; });
     var out = esc(text);
-    parts.forEach(function(t){
-      try { out = out.replace(qRegex(t), '<mark>$1</mark>'); } catch(e){}
-    });
+    parts.forEach(function(t){ try { out = out.replace(qRegex(t), '<mark>$1</mark>'); } catch(e){} });
     return out;
   }
-  function render(res, qn, total, ms){
-    var box = $('res');
-    if (!res.length){
-      box.innerHTML = '';
-      $('empty').style.display = 'block';
-      $('cnt').textContent = 'مفيش نتائج';
-      $('ms').textContent = '';
+  function yearOK(d){
+    if (!filterYear) return true;
+    if (!d.yr) return false;
+    var p = filterYear.split('..'), lo = p[0] ? +p[0] : 0, hi = p[1] ? +p[1] : 9999;
+    return d.yr >= lo && d.yr <= hi;
+  }
+  function render(list, qn, total, ms){
+    $('answer').innerHTML = '';
+    if (!list.length){
+      $('res').innerHTML = '';
+      showEmpty(qn);
+      $('cnt').textContent = 'مفيش نتائج'; $('ms').textContent = '';
       return;
     }
     $('empty').style.display = 'none';
-    $('cnt').innerHTML = '<b>' + total + '</b> نتيجة' + (res.length < total ? ' — أول ' + res.length : '');
+    $('cnt').innerHTML = '<b>' + total + '</b> نتيجة' + (list.length < total ? ' — أول ' + list.length : '');
     $('ms').textContent = ms.toFixed(1) + ' مللي ثانية';
+    document.documentElement.setAttribute('data-docs', IDX.docs.length);
     document.documentElement.setAttribute('data-search-ms', ms.toFixed(2));
-    var html = '';
-    for (var i = 0; i < res.length; i++){
-      var d = DOCS[res[i].i];
-      var title = d.ar || d.en || d.id;
-      var sub = d.ar && d.en ? d.en : '';
-      html += '<a class="card" href="/w/' + encodeURIComponent(d.w) + '/#/i/' + encodeURIComponent(d.id) + '">' +
-        '<div class="t">' + hl(title, qn) + '</div>' +
-        (sub ? '<div class="e">' + esc(sub) + '</div>' : '') +
-        '<div class="b">' + esc(d.world) + (d.cat ? ' <i>›</i> ' + esc(d.cat) : '') + '</div></a>';
+    // إجابة فورية: لو أول نتيجة مطابقة بالاسم كامل
+    var top = list[0];
+    if (top && top.s >= 800){
+      var d0 = top.doc;
+      $('answer').innerHTML = '<div class="answer"><div class="k">نتيجة مباشرة · ' + TYPE[d0.t] + '</div>' +
+        '<div class="n">' + esc(d0.ar || d0.en) + '</div>' +
+        (d0.en && d0.ar ? '<div class="s">' + esc(d0.en) + '</div>' : '') +
+        '<div class="c">' + esc(crumb(d0)) + '</div>' +
+        '<a class="go" href="' + link(d0) + '"' + (d0.t === 4 ? ' target="_blank" rel="noopener"' : '') + '>افتح</a></div>';
     }
-    box.innerHTML = html;
+    var html = '';
+    var skipFirst = ($('answer').innerHTML !== '');
+    for (var i = 0; i < list.length; i++){
+      if (skipFirst && i === 0) continue;
+      var d = list[i].doc, t = d.t;
+      var title = d.ar || d.en || d.id;
+      var sub = (t === 4 || d.ar) ? d.en : '';
+      var rel = '';
+      if (i < 6){
+        var sib = A.related(IDX, list[i].idx, 3);
+        if (sib.length){
+          rel = '<div class="rel">نفس التصنيف: ' + sib.map(function(j){
+            var sd = IDX.docs[j].d;
+            return '<span class="rlink" data-href="' + link(sd) + '">' + esc(sd.ar || sd.en) + '</span>';
+          }).join(' · ') + '</div>';
+        }
+      }
+      html += '<a class="card" href="' + link(d) + '"' + (t === 4 ? ' target="_blank" rel="noopener"' : '') + '>' +
+        '<div class="t">' + hl(title, qn) + '<span class="tag t' + t + '">' + TYPE[t] + '</span></div>' +
+        (sub ? '<div class="e">' + esc(sub) + '</div>' : '') +
+        '<div class="b">' + esc(crumb(d)) + '</div>' + rel + '</a>';
+    }
+    $('res').innerHTML = html;
+  }
+  function showEmpty(qn){
+    var near = IDX ? A.nearest(IDX, qn, 6) : [];
+    var txt = 'مفيش نتائج مطابقة لـ«' + esc($('q').value.trim()) + '».';
+    var body = '';
+    if (near.length){
+      body = '<div style="margin-top:14px;font-size:13px;color:var(--green2)">قريب من كده:</div><div class="chips">' +
+        near.map(function(i){ var d = IDX.docs[i].d; return '<span class="chip" data-q="' + esc(d.ar || d.en) + '">' + esc(d.ar || d.en) + '</span>'; }).join('') + '</div>';
+    }
+    $('emptyTxt').innerHTML = txt;
+    $('chips').innerHTML = body || SUGG.slice(0,5).map(function(s){ return '<span class="chip" data-q="' + esc(s) + '">' + esc(s) + '</span>'; }).join('');
+    $('empty').style.display = 'block';
   }
   function run(q){
     q = (q || '').trim();
     $('clr').style.display = q ? 'block' : 'none';
-    if (!q){ $('res').innerHTML=''; $('cnt').textContent=''; $('ms').textContent=''; $('empty').style.display='none'; $('tier2').style.display='none'; return; }
+    if (!q){ $('res').innerHTML=''; $('answer').innerHTML=''; $('cnt').textContent=''; $('ms').textContent=''; $('empty').style.display='none'; $('didyou').style.display='none'; return; }
     var qn = A.norm(q);
     if (!qn) return;
     if (!IDX){
       if (!ready){ $('cnt').innerHTML = '<span class="load"></span>بنجهّز البحث…'; return; }
       buildIndex();
     }
-    var r = A.searchScan(IDX, q, { limit: 40 });
-    render(r.results, qn, r.total, r.ms);
+    lastQ = q;
+    var r = A.searchScan(IDX, q, { limit: 80, type: filterType === '' ? undefined : +filterType,
+                                   onlyWorld: filterWorld || undefined });
+    var list = r.results.map(function(x){ return { doc: IDX.docs[x.i].d, s: x.s, idx: x.i }; });
+    var before = list.length;
+    if (filterYear) list = list.filter(function(x){ return yearOK(x.doc); });
+    render(list, qn, filterYear ? list.length : r.total, r.ms);
+    // مفيش تطابق حرفي؟ نوضّح إن دي أقرب نتائج
+    var toks = qn.split(' ').filter(function(x){ return x && !A.isStop(x); });
+    var literal = toks.length > 0;
+    for (var ti = 0; ti < toks.length; ti++){
+      var w = toks[ti];
+      if (!IDX.post[w] && !IDX.post[A.stem(w)] && !A.SYN[w] && !A.CONCEPT[w]) { literal = false; break; }
+    }
+    if (!literal && list.length){
+      $('note').style.display = 'block';
+      $('note').textContent = 'مفيش تطابق حرفي لـ«' + $('q').value.trim() + '» — دي أقرب نتائج.';
+    } else if (zooState === 2){
+      $('note').style.display = 'none';
+    }
+    // هل تقصد…
+    var dy = $('didyou');
+    if (list.length < 5){
+      var sug = A.suggest(IDX, q);
+      if (sug && sug !== qn){
+        dy.style.display = 'block';
+        dy.innerHTML = 'هل تقصد: <b data-q="' + esc(sug) + '">' + esc(sug) + '</b>؟';
+      } else dy.style.display = 'none';
+    } else dy.style.display = 'none';
     if (r.total < 5 && !DESC){ loadDesc(q); }
   }
   function loadDesc(q){
-    $('tier2').style.display = 'block';
-    fetch('desc.json').then(function(r){ return r.json(); }).then(function(list){
-      A.attachDesc(IDX, list); DESC = list;
-      $('tier2').style.display = 'none';
-      run(q);
-    }).catch(function(){ $('tier2').style.display = 'none'; });
+    Promise.all([
+      fetch('desc.json').then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; }),
+      fetch('zoo-desc.json').then(function(r){ return r.ok ? r.json() : []; }).catch(function(){ return []; })
+    ]).then(function(list){
+      var all = list[0].concat(list[1]);
+      if (!all.length) return;
+      A.attachDesc(IDX, all); DESC = all; run(q);
+    });
   }
+  function loadZoo(){
+    if (zooState) return;
+    zooState = 1;
+    $('note').style.display = 'block';
+    fetch('zoo.json').then(function(r){ return r.json(); }).then(function(z){
+      ZOO = z;
+      A.addDocs(IDX, docsFromZoo(z));
+      A.buildNames(IDX);
+      $('note').style.display = 'none';
+      zooState = 2;
+      document.documentElement.setAttribute('data-zoo', z.d.length);
+      var q = $('q').value.trim();
+      if (q) run(q);
+    }).catch(function(){ $('note').style.display = 'none'; zooState = 2; });
+  }
+  function buildIndex(){
+    if (IDX) return IDX;
+    var t0 = performance.now();
+    IDX = A.prep(docsFromData(DATA));
+    A.buildNames(IDX);
+    document.documentElement.setAttribute('data-prep-ms', Math.round(performance.now() - t0));
+    return IDX;
+  }
+  // ---------- الإكمال التلقائي ----------
+  function showAC(v){
+    var box = $('ac');
+    if (!IDX || !v || v.length < 2){ box.style.display = 'none'; acList = []; return; }
+    var res = A.complete(IDX, v, 6);
+    if (!res.length){ box.style.display = 'none'; acList = []; return; }
+    acList = res; acIdx = -1;
+    box.innerHTML = res.map(function(x, i){
+      var d = IDX.docs[x.i].d;
+      return '<div data-i="' + i + '">' + esc(d.ar || d.en) + '<small>' + esc(d.en || '') + ' · ' + TYPE[d.t] + '</small></div>';
+    }).join('');
+    box.style.display = 'block';
+  }
+  $('ac').addEventListener('mousedown', function(e){
+    var el = e.target.closest('div[data-i]'); if (!el) return;
+    e.preventDefault();
+    var d = IDX.docs[acList[+el.getAttribute('data-i')].i].d;
+    $('q').value = d.ar || d.en; $('ac').style.display='none'; run($('q').value);
+  });
   var tmr = null;
   $('q').addEventListener('input', function(e){
     var v = e.target.value;
+    showAC(v.trim());
     clearTimeout(tmr);
-    tmr = setTimeout(function(){ run(v); history.replaceState(null,'', v ? '?q=' + encodeURIComponent(v) : location.pathname); }, 120);
+    tmr = setTimeout(function(){ run(v); history.replaceState(null,'', v ? '?q=' + encodeURIComponent(v) : location.pathname); }, 140);
   });
-  $('clr').addEventListener('click', function(){ $('q').value=''; run(''); $('q').focus(); history.replaceState(null,'',location.pathname); });
   $('q').addEventListener('keydown', function(e){
-    if (e.key === 'Enter'){ var a = document.querySelector('#res .card'); if (a) a.click(); }
+    var box = $('ac');
+    if (box.style.display === 'block' && acList.length){
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+        e.preventDefault();
+        acIdx = (acIdx + (e.key === 'ArrowDown' ? 1 : -1) + acList.length) % acList.length;
+        Array.prototype.forEach.call(box.children, function(c, i){ c.classList.toggle('on', i === acIdx); });
+        return;
+      }
+      if (e.key === 'Enter' && acIdx >= 0){
+        e.preventDefault();
+        var d = IDX.docs[acList[acIdx].i].d;
+        $('q').value = d.ar || d.en; box.style.display = 'none'; run($('q').value); return;
+      }
+      if (e.key === 'Escape'){ box.style.display = 'none'; }
+    }
+    if (e.key === 'Enter'){ box.style.display='none'; var a = document.querySelector('#res .card'); if (a) a.click(); }
   });
-  // اقتراحات
-  $('chips').innerHTML = SUGG.map(function(s){ return '<span class="chip" data-q="' + s + '">' + s + '</span>'; }).join('');
+  $('q').addEventListener('blur', function(){ setTimeout(function(){ $('ac').style.display = 'none'; }, 120); });
+  // ---------- أزرار ----------
+  $('clr').addEventListener('click', function(){ $('q').value=''; run(''); $('q').focus(); history.replaceState(null,'',location.pathname); });
+  $('didyou').addEventListener('click', function(e){
+    var t = e.target.getAttribute('data-q'); if (!t) return;
+    $('q').value = t; run(t);
+  });
+  document.addEventListener('click', function(e){
+    var r = e.target.closest('.rlink'); if (!r) return;
+    e.preventDefault(); e.stopPropagation(); location.href = r.getAttribute('data-href');
+  });
   $('chips').addEventListener('click', function(e){
     var t = e.target.getAttribute('data-q'); if (!t) return;
     $('q').value = t; run(t);
   });
-
-  // تحميل البيانات وبناء الفهرس
+  $('filters').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); filterType = b.getAttribute('data-t'); run($('q').value);
+  });
+  $('world').addEventListener('change', function(){ filterWorld = this.value; run($('q').value); });
+  $('year').addEventListener('change', function(){ filterYear = this.value; run($('q').value); });
+  // ---------- البحث الصوتي ----------
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ $('mic').style.display = 'none'; }
+  else {
+    var rec = null;
+    $('mic').addEventListener('click', function(){
+      if (rec){ try { rec.stop(); } catch(e){} rec = null; $('mic').classList.remove('rec'); return; }
+      rec = new SR(); rec.lang = 'ar-EG'; rec.interimResults = false; rec.maxAlternatives = 1;
+      $('mic').classList.add('rec');
+      rec.onresult = function(ev){
+        var t = ev.results[0][0].transcript;
+        $('q').value = t; run(t); history.replaceState(null,'', '?q=' + encodeURIComponent(t));
+      };
+      rec.onerror = function(){ $('mic').classList.remove('rec'); rec = null; };
+      rec.onend = function(){ $('mic').classList.remove('rec'); rec = null; };
+      try { rec.start(); } catch(e){ $('mic').classList.remove('rec'); rec = null; }
+    });
+    document.documentElement.setAttribute('data-voice', '1');
+  }
+  // ---------- بدء ----------
   var start = function(){
     var q = new URLSearchParams(location.search).get('q') || '';
     if (q){ $('q').value = q; $('cnt').innerHTML = '<span class="load"></span>بنجهّز البحث…'; }
-    loadData().then(function(){
-      ready = true;
-      buildIndex();               // ~300ms مرة واحدة عند أول تحميل
+    fetch('data.json').then(function(r){ return r.json(); }).then(function(d){
+      DATA = d; ready = true;
+      var wsel = $('world');
+      for (var i = 0; i < d.wi.length; i++){
+        var o = document.createElement('option'); o.value = d.wi[i]; o.textContent = d.w[i]; wsel.appendChild(o);
+      }
+      var hasYear = d.d.some(function(r){ return r[8]; });
+      if (hasYear) $('year').style.display = 'block';
+      buildIndex();
       if (q) run(q);
+      loadZoo();
     });
   };
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
