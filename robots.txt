@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://am66rbc3-create.github.io/sitemap.xml
