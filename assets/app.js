@@ -8,6 +8,35 @@ const arNum = (n) => (n == null ? '' : Number(n).toLocaleString('ar-EG'));
 
 const WORLD = document.body.dataset.world || null;
 let D = null, ALL = [], IDX = {}, SEC = {}, CAT = {}, GIDX = null;
+const VIEWMODE = {};
+function setView(k, m) { VIEWMODE[k] = m; render(); }
+function openZoom(img, nm, pos) {
+  let lb = document.getElementById('lb');
+  if (!lb) {
+    lb = document.createElement('div'); lb.id = 'lb'; lb.className = 'lb';
+    lb.innerHTML = '<button class="x" aria-label="إغلاق">×</button><img alt=""><div class="cap"></div>';
+    document.body.appendChild(lb);
+    lb.querySelector('.x').onclick = () => lb.classList.remove('on');
+    lb.onclick = e => { if (e.target === lb) lb.classList.remove('on'); };
+    const im = lb.querySelector('img'); let sc = 1, tx = 0, ty = 0, pts = new Map(), d0 = 0, base = 1;
+    const ap = () => { im.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')'; };
+    im.addEventListener('pointerdown', e => { im.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (pts.size === 2) { const [a, b] = [...pts.values()]; d0 = Math.hypot(a.x - b.x, a.y - b.y); base = sc; } });
+    im.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const p = pts.get(e.pointerId), px = p.x, py = p.y; p.x = e.clientX; p.y = e.clientY;
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; sc = Math.max(1, Math.min(5, base * Math.hypot(a.x - b.x, a.y - b.y) / (d0 || 1))); ap(); return; }
+      if (sc > 1) { tx += p.x - px; ty += p.y - py; ap(); } });
+    im.addEventListener('pointerup', e => { pts.delete(e.pointerId); if (sc <= 1.02) { sc = 1; tx = ty = 0; ap(); } });
+    im.addEventListener('wheel', e => { e.preventDefault(); sc = Math.max(1, Math.min(5, sc - e.deltaY / 400)); ap(); }, { passive: false });
+  }
+  const im = lb.querySelector('img');
+  im.src = img; im.alt = nm || ''; im.style.transform = 'none';
+  lb.querySelector('.cap').textContent = nm || '';
+  lb.classList.add('on');
+}
+document.addEventListener('click', e => {
+  const z = e.target.closest && e.target.closest('.zi');
+  if (z) { e.preventDefault(); e.stopPropagation(); openZoom(z.dataset.img, z.dataset.nm); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { const lb = document.getElementById('lb'); if (lb) lb.classList.remove('on'); } });
 
 function imgUrl(u, w) {
   if (!u) return '';
@@ -103,7 +132,8 @@ function card(it) {
   const cnt = n > 1 ? '<em class="cnt">' + arNum(n) + '</em>' : '';
   const num = it.num ? '<b class="cnum">' + esc(it.num.v) + '<i class="ck">' + esc(it.num.k) + '</i></b>' : '';
   const line = it.line ? '<span class="cline">' + esc(it.line) + '</span>' : '';
-  return '<a class="fsq' + (it.sec === 'weapons' ? ' wpn' : '') + '" href="#/i/' + esc(it.id) + '"><span class="th">' + mos + cnt +
+  const zi = imgs[0] ? '<i class="zi" role="button" tabindex="0" data-img="' + esc(imgs[0]) + '" data-nm="' + esc(it.ar || it.en || '') + '" data-pos="' + esc(it.pos || '50% 50%') + '" title="تكبير">⤢</i>' : '';
+  return '<a class="fsq' + (it.sec === 'weapons' ? ' wpn' : '') + '" href="#/i/' + esc(it.id) + '"><span class="th">' + mos + cnt + zi +
     '<span class="ovl"><span class="ctxt"><b class="cttl">' + esc(it.ar || it.en || '') + '</b>' + line + '</span>' + num + '</span></span></a>';
 }
 function grid(list) {
@@ -112,7 +142,12 @@ function grid(list) {
   const part = list.slice(0, n);
   const rest = list.length - part.length;
   const btn = rest > 0 ? '<button class="morebtn" onclick="SHOWN[\'' + key + '\']=' + (n + 60) + ';render()">شوف المزيد (' + rest + ')</button>' : '';
-  return '<div class="grid">' + part.map(card).join('') + '</div>' + btn;
+  const vm = VIEWMODE[key] || (new URLSearchParams(location.search).get('vm') || 'grid');
+  const bar = '<div class="vbar"><button class="vb' + (vm === 'grid' ? ' on' : '') + '" onclick="setView(\'' + key + '\',\'grid\')">شبكة</button>' +
+    '<button class="vb' + (vm === 'story' ? ' on' : '') + '" onclick="setView(\'' + key + '\',\'story\')">ستوري</button>' +
+    '<button class="vb' + (vm === 'cine' ? ' on' : '') + '" onclick="setView(\'' + key + '\',\'cine\')">سينمائي</button></div>';
+  const cls = vm === 'grid' ? 'grid' : (vm === 'story' ? 'rail2' : 'cine');
+  return bar + '<div class="' + cls + '">' + part.map(card).join('') + '</div>' + btn;
 }
 
 /* ---------- pages ---------- */
@@ -127,6 +162,7 @@ function searchBox() {
 function wireSearch() {
   const q = $('#tq');
   if (!q) return;
+  q.addEventListener('focus', () => { loadGlobal(); }, { once: true });
   q.addEventListener('input', e => {
     clearTimeout(q._t);
     q._t = setTimeout(() => {
@@ -415,7 +451,6 @@ async function boot() {
           c.items.forEach(it => { it.sec = s.id; it.cat = c.id; IDX[it.id] = it; ALL.push(it); });
         });
       });
-      loadGlobal();
     }
   }
   render();
