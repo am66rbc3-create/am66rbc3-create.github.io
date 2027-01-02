@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة التحكم — موسوعة العوالم</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080c16; --panel:rgba(15,23,40,.72); --panel-solid:#0f1728; --line:#1e293b;
+  --cyan:#00b4d8; --violet:#a855f7; --magenta:#f43f5e; --mint:#10b981; --gold:#e0b95a;
+  --ink:#e6edf6; --muted:#8ea0b8; --dim:#7f8ea6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,Tahoma,sans-serif;line-height:1.7;overflow-x:hidden;max-width:100%}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(30,41,59,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(30,41,59,.35) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,rgba(0,0,0,.55) 55%,transparent 100%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(900px 420px at 80% -10%,rgba(0,180,216,.14),transparent 70%),radial-gradient(700px 380px at 10% 0%,rgba(168,85,247,.10),transparent 70%);
+}
+.hidden{display:none!important}
+a{color:inherit}
+
+/* ===== gate ===== */
+#gate{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 300px at 50% 0%,rgba(0,180,216,.16),transparent 70%),var(--bg)}
+#gate .box{position:relative;width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 22px;backdrop-filter:blur(12px);box-shadow:0 0 60px rgba(0,180,216,.10),inset 0 0 0 1px rgba(255,255,255,.02)}
+#gate .box::before,#gate .box::after{content:'';position:absolute;width:16px;height:16px;border:2px solid var(--cyan);opacity:.8}
+#gate .box::before{top:-1px;inset-inline-start:-1px;border-width:2px 0 0 2px;border-radius:6px 0 0 0}
+#gate .box::after{bottom:-1px;inset-inline-end:-1px;border-width:0 2px 2px 0;border-radius:0 0 6px 0}
+#gate .lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--cyan);margin:0 0 6px}
+#gate h1{font-size:22px;margin:0 0 4px;font-weight:600}
+#gate p{color:var(--dim);font-size:12.5px;margin:0 0 18px}
+#gate input{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0b1220;color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:15px;text-align:center;letter-spacing:.16em}
+#gate input:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,180,216,.18)}
+#gate button{width:100%;margin-top:12px;padding:13px;border:1px solid rgba(0,180,216,.5);border-radius:10px;background:rgba(0,180,216,.12);color:#d7f6ff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;letter-spacing:.04em}
+#gate button:hover{background:rgba(0,180,216,.2)}
+#gate .err{margin-top:12px;background:rgba(244,63,94,.12);border:1px solid rgba(244,63,94,.45);color:#ffc2cd;border-radius:10px;padding:9px 12px;font-size:12.5px}
+
+/* ===== shell ===== */
+.hud-bar{position:sticky;top:0;z-index:60;background:rgba(8,12,22,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.hud-bar .in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.hud-bar .brand{display:flex;flex-direction:column;gap:1px;text-decoration:none}
+.hud-bar .brand b{font-size:15px;font-weight:600}
+.hud-bar .brand span{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.22em;color:var(--dim)}
+.hud-bar .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(15,23,40,.7);border-radius:999px;padding:6px 11px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px rgba(16,185,129,.9);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(15,23,40,.7);border-radius:10px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--cyan);color:#d7f6ff}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:18px 16px 60px}
+
+h2.sec{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--dim);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;backdrop-filter:blur(12px);transition:border-color .2s,box-shadow .2s}
+.panel:hover{border-color:rgba(0,180,216,.45);box-shadow:0 0 34px rgba(0,180,216,.10)}
+.panel .ttl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+.panel .ttl b{font-size:13px;font-weight:600;letter-spacing:.02em}
+.panel .ttl .tag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;color:var(--cyan);border:1px solid rgba(0,180,216,.4);border-radius:999px;padding:2px 8px}
+
+/* stats */
+.stats{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:900px){.stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stat{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;overflow:hidden}
+.stat::after{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:var(--accent,var(--cyan));opacity:.75;box-shadow:0 0 12px var(--accent,var(--cyan))}
+.stat .k{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;color:var(--dim);margin:0 0 6px}
+.stat .v{font-size:clamp(22px,3.1vw,30px);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.stat .v small{font-size:12px;font-weight:400;color:var(--muted);margin-inline-start:5px}
+.stat .u{font-size:11.5px;color:var(--dim);margin-top:3px}
+
+/* enrichment */
+.enr{display:grid;gap:12px;grid-template-columns:1fr;margin-top:12px}
+@media(min-width:860px){.enr{grid-template-columns:1fr 1fr}}
+.enr .panel{padding:15px}
+.enr .big{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:2px 0 8px}
+.enr .big b{font-size:clamp(26px,3.6vw,34px);font-weight:600;line-height:1.1}
+.enr .big span{font-size:12.5px;color:var(--muted)}
+.enr .big i{font-style:normal;font-size:14px;font-weight:600;font-family:"IBM Plex Mono",monospace}
+.track{height:8px;border-radius:99px;background:#0b1220;border:1px solid #16213a;overflow:hidden}
+.track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),#5eead4);box-shadow:0 0 14px rgba(16,185,129,.6);min-width:5px}
+.track.v i{background:linear-gradient(90deg,var(--gold),#f6d78b);box-shadow:0 0 14px rgba(224,185,90,.55)}
+.meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--dim)}
+.meta b{color:var(--ink);font-weight:600;font-family:"IBM Plex Mono",monospace}
+
+/* three panels */
+.cols{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:1000px){.cols{grid-template-columns:repeat(3,1fr)}}
+.row{padding:10px 0;border-bottom:1px dashed #16213a}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-size:13px;font-weight:600;line-height:1.55}
+.row i{display:block;font-style:normal;font-size:11.5px;color:var(--dim);line-height:1.65;margin-top:2px}
+.bar{height:5px;border-radius:99px;background:#0b1220;overflow:hidden;margin-top:7px;border:1px solid #16213a}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 10px rgba(0,180,216,.5)}
+.pct{font-size:10.5px;color:var(--dim);margin-top:4px;display:block;font-family:"IBM Plex Mono",monospace}
+
+/* charts */
+.charts{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:1000px){.charts{grid-template-columns:1fr 1fr}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px;backdrop-filter:blur(12px)}
+.card.wide{grid-column:1/-1}
+.card h4{margin:0 0 2px;font-size:13px;font-weight:600}
+.card p.tip{margin:0 0 6px;font-size:11px;color:var(--dim)}
+.chart{position:relative;height:300px;width:100%}
+.chart.tall{height:360px}
+.foot{margin-top:26px;text-align:center;font-size:11px;color:var(--dim);font-family:"IBM Plex Mono",monospace}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .dot{box-shadow:none}
+}
+@media(max-width:760px){
+  .hud-bar .in{gap:8px;padding:8px 12px}
+  .hud-bar .brand b{font-size:13.5px}
+  .hud-bar .brand span{font-size:8.5px;letter-spacing:.16em}
+  .chip{font-size:9.5px;padding:5px 9px}
+  .chip:nth-of-type(2){order:9;width:100%;justify-content:center}
+  .btn{padding:6px 10px;font-size:11px}
+  .wrap{padding:12px 12px 44px}
+  .stat .v{font-size:clamp(20px,7vw,26px)}
+  .stat{padding:12px}
+  .chart{height:260px}.chart.tall{height:300px}
+  .enr .big b{font-size:26px}
+  .foot{font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form class="box" id="gateform" autocomplete="off">
+    <p class="lbl">ACCESS CONTROL // WORLD ATLAS</p>
+    <h1>لوحة التحكم</h1>
+    <p>ادخل كلمة السر للدخول على شاشة التحكم.</p>
+    <input type="password" id="pw" placeholder="••••••••" aria-label="كلمة السر" required>
+    <button type="submit" id="enterbtn">دخول</button>
+    <div class="err hidden" id="gateerr">كلمة السر غلط. جرّب تاني.</div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+<div class="hud-bar"><div class="in">
+  <a class="brand" href="https://am66rbc3-create.github.io/"><b>موسوعة العوالم</b><span>WORLD ATLAS // CONTROL</span></a>
+  <span class="sp"></span>
+  <span class="chip"><span class="dot"></span> متصل</span>
+  <span class="chip">آخر تحديث <b id="stamp">…</b> · <b id="ago">—</b></span>
+  <button class="btn" id="refresh">تحديث</button>
+  <a class="btn" href="https://am66rbc3-create.github.io/">الموقع</a>
+  <button class="btn" id="logout">خروج</button>
+</div></div>
+
+<div class="wrap">
+  <h2 class="sec">نظرة سريعة // LIVE TELEMETRY</h2>
+  <div class="stats" id="kpis"></div>
+
+  <h2 class="sec">تقدّم الإغناء // ENRICHMENT</h2>
+  <div class="enr">
+    <div class="panel">
+      <div class="ttl"><b>مكتمل</b><span class="tag">٤ صور + ٣ أقسام</span></div>
+      <div class="big"><b id="enrDone">…</b><span>من</span><b id="enrTotal">…</b><i id="enrPct" style="color:var(--mint)"></i></div>
+      <div class="track"><i id="enrBar" style="width:1%"></i></div>
+    </div>
+    <div class="panel">
+      <div class="ttl"><b>عناصر عندها فيديو</b><span class="tag" style="color:var(--gold);border-color:rgba(224,185,90,.45)">HAS VIDEO</span></div>
+      <div class="big"><b id="vidDone">…</b><span>من</span><b id="vidTotal">…</b><i id="vidPct" style="color:var(--gold)"></i></div>
+      <div class="track v"><i id="vidBar" style="width:1%"></i></div>
+    </div>
+  </div>
+  <div class="meta" id="enrMeta"></div>
+
+  <h2 class="sec">حالة المشروع // STATUS</h2>
+  <div class="cols">
+    <section class="panel"><div class="ttl"><b>عملنا إيه</b><span class="tag" style="color:var(--mint);border-color:rgba(16,185,129,.45)">DONE</span></div><div id="doneList"></div></section>
+    <section class="panel"><div class="ttl"><b>هنعمل إيه</b><span class="tag" style="color:var(--gold);border-color:rgba(224,185,90,.45)">NEXT</span></div><div id="nextList"></div></section>
+    <section class="panel"><div class="ttl"><b>رايحين فين</b><span class="tag" style="color:var(--violet);border-color:rgba(168,85,247,.45)">VISION</span></div><div id="headList"></div></section>
+  </div>
+
+  <h2 class="sec">المخططات // ANALYTICS</h2>
+  <div class="charts">
+    <div class="card wide">
+      <h4>الإغناء لكل عالم</h4>
+      <p class="tip">الشريط الفاضي = اللي لسه، والملوّن = اللي خلص. الرقم على اليمين = مكتمل من إجمالي</p>
+      <div class="chart tall" id="cEnrWorld"></div>
+    </div>
+    <div class="card wide">
+      <h4>سرعة الإغناء عبر الوقت</h4>
+      <p class="tip">الخط = إجمالي المكتمل، والبار = كام عنصر خلص في الساعة. لو الخط واقف يبقى الشغل واقف</p>
+      <div class="chart" id="cEnrTime"></div>
+    </div>
+    <div class="card">
+      <h4>خريطة العوالم بالحجم</h4>
+      <p class="tip">مساحة كل مستطيل = عدد عناصر العالم. دوس على عالم يفتح صفحته</p>
+      <div class="chart tall" id="cTreemap"></div>
+    </div>
+    <div class="card">
+      <h4>توزيع العناصر على العوالم</h4>
+      <p class="tip">كل قوس = عالم، ومساحته على قد عدد عناصره. الرقم في النص إجمالي العناصر</p>
+      <div class="chart tall" id="cSunburst"></div>
+    </div>
+    <div class="card wide">
+      <h4>التقدّم عبر الوقت</h4>
+      <p class="tip">العناصر والعوالم المنشورة على GitHub Pages من أول نشر</p>
+      <div class="chart" id="cTime"></div>
+    </div>
+    <div class="card wide">
+      <h4>تغطية الوصف العربي لكل عالم</h4>
+      <p class="tip">نسبة العناصر اللي عندها وصف عربي، عالم عالم</p>
+      <div class="chart" id="cCover"></div>
+    </div>
+  </div>
+
+  <div class="foot">WORLD ATLAS // CONTROL · البيانات من /admin/state.json · تحديث تلقائي كل دقيقة</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var PASS_HASH = "f68a48a9c71bc372e609614120de1687419e54974418fadeb37b8a0454ad5f68";
+  var AR = "ar-EG";
+  var C = {cyan:"#00b4d8", violet:"#a855f7", magenta:"#f43f5e", mint:"#10b981", gold:"#e0b95a",
+           ink:"#e6edf6", muted:"#8ea0b8", dim:"#64748b", line:"#1e293b", panel:"#0f1728"};
+  function fmt(n){ try{ return Number(n).toLocaleString(AR); }catch(e){ return String(n); } }
+  function pct(n){ var v=Number(n); var d=(v>0&&v<0.1)?2:1; return Number(v.toFixed(d)).toLocaleString(AR,{maximumFractionDigits:d})+"٪"; }
+  function $(id){ return document.getElementById(id); }
+  function sha256hex(s){
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function(b){
+      var u=new Uint8Array(b), o=""; for(var i=0;i<u.length;i++) o+=("0"+u[i].toString(16)).slice(-2); return o;
+    });
+  }
+  function unlock(){ $("gate").classList.add("hidden"); $("app").classList.remove("hidden"); start(); }
+  $("gateform").addEventListener("submit", function(ev){
+    ev.preventDefault(); var v=$("pw").value; if(!v) return;
+    $("enterbtn").disabled=true;
+    sha256hex(v).then(function(h){
+      $("enterbtn").disabled=false;
+      if(h===PASS_HASH){ try{sessionStorage.setItem("wa_admin_ok","1");}catch(e){} $("pw").value=""; unlock(); }
+      else { $("gateerr").classList.remove("hidden"); $("pw").value=""; $("pw").focus(); }
+    }).catch(function(){ $("enterbtn").disabled=false; $("gateerr").textContent="المتصفح مش قادر يشغّل التشفير. افتح الصفحة على https."; $("gateerr").classList.remove("hidden"); });
+  });
+  $("logout").addEventListener("click", function(){ try{sessionStorage.removeItem("wa_admin_ok");}catch(e){} location.reload(); });
+
+  /* charts */
+  var charts={};
+  function chart(id){ if(!charts[id]) charts[id]=echarts.init($(id),null,{renderer:"canvas"}); return charts[id]; }
+  function resizeAll(){ Object.keys(charts).forEach(function(k){ try{charts[k].resize();}catch(e){} }); }
+  window.addEventListener("resize", resizeAll);
+  if(window.ResizeObserver){ ["cTreemap","cSunburst","cTime","cCover","cEnrWorld","cEnrTime"].forEach(function(id){
+    var el=$(id); if(el) new ResizeObserver(function(){ requestAnimationFrame(function(){ if(charts[id]) charts[id].resize(); }); }).observe(el);
+  }); }
+
+  var AXIS = {axisLine:{show:false},axisTick:{show:false},splitLine:{show:false}};
+  var GRIDL = {show:true,lineStyle:{color:"rgba(255,255,255,.05)",width:1}};
+  var TT = {backgroundColor:"rgba(10,14,24,.94)",borderWidth:0,padding:[10,14],
+            textStyle:{color:C.ink,fontFamily:"IBM Plex Sans Arabic",fontSize:12,lineHeight:20},
+            extraCssText:"backdrop-filter:blur(14px);border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.55);"};
+  var ANIM = {animationDuration:900, animationEasing:"cubicOut",
+              animationDurationUpdate:450, animationEasingUpdate:"cubicOut"};
+  var CROSS = {type:"line",lineStyle:{color:"rgba(0,180,216,.45)",width:1,type:"dashed"}};
+  function grad(color,a1,a2){ return {type:"linear",x:0,y:0,x2:0,y2:1,
+    colorStops:[{offset:0,color:color.replace(")",","+(a1||.35)+")").replace("rgb","rgba")},{offset:1,color:color.replace(")",","+(a2||0)+")").replace("rgb","rgba")}]}; }
+  function hexA(hex,a){ var h=hex.replace("#",""); var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+    return "rgba("+r+","+g+","+b+","+a+")"; }
+  function areaGrad(hex){ return {type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[
+    {offset:0,color:hexA(hex,.34)},{offset:.55,color:hexA(hex,.10)},{offset:1,color:hexA(hex,0)}]}; }
+
+  function drawTreemap(d){
+    var data=d.worlds.map(function(w){ return {name:w.ar,value:w.items,id:w.id,cats:w.cats.length,itemStyle:{color:w.color}}; });
+    chart("cTreemap").setOption(Object.assign({},ANIM,{
+      tooltip:Object.assign({},TT,{formatter:function(p){ return "<b>"+p.name+"</b><br>"+fmt(p.value)+" عنصر · "+fmt(p.data.cats||0)+" فئة"; }}),
+      series:[{type:"treemap",roam:false,nodeClick:"zoomToNode",
+        breadcrumb:{show:false},
+        top:2,bottom:2,left:2,right:2,width:"100%",
+        itemStyle:{borderColor:C.panel,borderWidth:3,borderRadius:8,gapWidth:3},
+        label:{show:true,color:"#f2f7ff",fontFamily:"IBM Plex Sans Arabic",fontSize:11,lineHeight:15,
+               formatter:function(p){ return (p.value/d.totals.items*100)>=1.1 ? (p.name+"\n"+fmt(p.value)) : ""; }},
+        levels:[{itemStyle:{borderWidth:0,gapWidth:3,borderRadius:10}},{itemStyle:{borderWidth:3,gapWidth:3,borderRadius:8},colorSaturation:[.35,.62]}],
+        data:data}]}));
+  }
+
+  function drawSunburst(d){
+    var data=d.worlds.map(function(w){ return {name:w.ar,value:w.items,itemStyle:{color:w.color}}; });
+    chart("cSunburst").setOption(Object.assign({},ANIM,{
+      tooltip:Object.assign({},TT,{formatter:function(p){ return "<b>"+p.name+"</b><br>"+fmt(p.value)+" عنصر · "+pct(p.value/d.totals.items*100); }}),
+      series:[{type:"pie",radius:["64%","90%"],center:["50%","50%"],padAngle:1.6,minAngle:2,
+        itemStyle:{borderRadius:8,borderColor:C.panel,borderWidth:2},
+        label:{show:false},labelLine:{show:false},
+        emphasis:{scale:true,scaleSize:5,itemStyle:{shadowBlur:20,shadowColor:hexA("#000000",.6)}},
+        data:data}],
+      graphic:[
+        {type:"text",left:"center",top:"41%",silent:true,style:{text:fmt(d.totals.items),fill:C.ink,font:"600 26px 'IBM Plex Sans Arabic'",textAlign:"center"}},
+        {type:"text",left:"center",top:"53%",silent:true,style:{text:"عنصر",fill:C.dim,font:"12px 'IBM Plex Sans Arabic'",textAlign:"center"}}]}));
+  }
+
+  function drawTime(d){
+    var tl=d.timeline||[];
+    var xs=tl.map(function(p){ var q=p.d.split("-"); return fmt(q[2])+"/"+fmt(q[1]); });
+    chart("cTime").setOption(Object.assign({},ANIM,{
+      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:CROSS,formatter:function(ps){
+        var r="<b>"+ps[0].name+"</b>";
+        ps.forEach(function(p){ r+="<br>"+p.marker+p.seriesName+": <b>"+fmt(p.value)+"</b>"; }); return r; }}),
+      grid:{left:10,right:34,top:22,bottom:14,containLabel:true},
+      xAxis:Object.assign({type:"category",data:xs,boundaryGap:false,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,interval:Math.max(0,Math.ceil(xs.length/6)-1)}},AXIS),
+      yAxis:Object.assign({type:"value",splitNumber:3,splitLine:GRIDL,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return v>=1000?fmt(Math.round(v/1000))+" ألف":fmt(v);}}},AXIS),
+      series:[{name:"العناصر المنشورة",type:"line",smooth:.42,symbol:"none",showSymbol:false,
+        data:tl.map(function(p){return p.i;}),
+        lineStyle:{width:2.5,color:C.cyan,shadowBlur:16,shadowColor:hexA(C.cyan,.55)},
+        areaStyle:{color:areaGrad(C.cyan)},
+        emphasis:{focus:"series"},
+        endLabel:{show:true,color:C.cyan,fontFamily:"IBM Plex Mono",fontSize:11,formatter:function(p){return fmt(p.value);}}}]}));
+  }
+
+  function drawCover(d){
+    var ws=d.worlds.slice().sort(function(a,b){return a.desc_pct-b.desc_pct;});
+    chart("cCover").setOption(Object.assign({},ANIM,{
+      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"shadow",shadowStyle:{color:"rgba(255,255,255,.03)"}},formatter:function(ps){ return "<b>"+ps[0].name+"</b><br>تغطية الوصف: "+pct(ps[0].value); }}),
+      grid:{left:10,right:52,top:10,bottom:10,containLabel:true},
+      xAxis:Object.assign({type:"value",min:40,max:100,show:false},AXIS),
+      yAxis:Object.assign({type:"category",data:ws.map(function(w){return w.ar;}),
+        axisLabel:{color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:11}},AXIS),
+      series:[{type:"bar",barWidth:9,showBackground:true,
+        backgroundStyle:{color:"rgba(255,255,255,.045)",borderRadius:99},
+        itemStyle:{borderRadius:99,color:function(p){ return p.value>=99?C.mint:(p.value>=70?C.cyan:C.gold); }},
+        data:ws.map(function(w){return w.desc_pct;}),
+        label:{show:true,position:"right",distance:8,color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(p){return pct(p.value);}}}]}));
+  }
+
+  function drawEnrWorld(d){
+    var e=d.enrichment||{}; var rows=(e.by_world||[]).slice();
+    rows.sort(function(a,b){ var pa=a.total?a.done/a.total:0, pb=b.total?b.done/b.total:0; return (pb-pa)||(b.done-a.done)||(b.total-a.total); });
+    chart("cEnrWorld").setOption(Object.assign({},ANIM,{
+      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"shadow",shadowStyle:{color:"rgba(255,255,255,.03)"}},formatter:function(ps){
+        var r=rows[ps[0].dataIndex]||{}; var share=r.total?(100*r.done/r.total):0;
+        return "<b>"+(r.ar||"")+"</b><br>مكتمل: "+fmt(r.done||0)+" من "+fmt(r.total||0)+"<br>فيديو: "+fmt(r.vid||0)+"<br>النسبة: "+pct(share); }}),
+      grid:{left:10,right:52,top:10,bottom:10,containLabel:true},
+      xAxis:Object.assign({type:"value",max:100,show:false},AXIS),
+      yAxis:Object.assign({type:"category",inverse:true,data:rows.map(function(r){return r.ar;}),
+        axisLabel:{color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:11}},AXIS),
+      series:[{name:"خلص",type:"bar",barWidth:10,showBackground:true,
+        backgroundStyle:{color:"rgba(255,255,255,.045)",borderRadius:99},
+        itemStyle:{borderRadius:99,color:{type:"linear",x:0,y:0,x2:1,y2:0,colorStops:[{offset:0,color:C.cyan},{offset:1,color:C.mint}]},
+                   shadowBlur:14,shadowColor:hexA(C.cyan,.45)},
+        data:rows.map(function(r){return r.total?(100*r.done/r.total):0;}),
+        label:{show:true,position:"right",distance:8,color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,
+               formatter:function(p){ var r=rows[p.dataIndex]||{}; return fmt(r.done||0)+" / "+fmt(r.total||0); }}}]}));
+  }
+
+  function drawEnrTime(d){
+    var e=d.enrichment||{}; var h=e.history||[];
+    var xs=h.map(function(p){ var q=String(p.t).split("T"); var dm=q[0].split("-"); return fmt(dm[2])+"/"+fmt(dm[1])+" "+q[1]; });
+    var rates=h.map(function(p,i){
+      if(i===0) return p.done||0;
+      var a=new Date(h[i-1].t), b=new Date(p.t); var hrs=Math.max((b-a)/3600000,1/60);
+      return Math.round((((p.done||0)-(h[i-1].done||0))/hrs)*10)/10;
+    });
+    chart("cEnrTime").setOption(Object.assign({},ANIM,{
+      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:CROSS,formatter:function(ps){
+        var i=ps[0].dataIndex; return "<b>"+xs[i]+"</b><br>إجمالي المكتمل: "+fmt(h[i].done)+"<br>السرعة: "+fmt(rates[i])+" عنصر/ساعة"; }}),
+      grid:{left:10,right:34,top:22,bottom:14,containLabel:true},
+      xAxis:Object.assign({type:"category",data:xs,boundaryGap:false,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9.5,interval:0,hideOverlap:true}},AXIS),
+      yAxis:Object.assign({type:"value",minInterval:1,splitNumber:3,splitLine:GRIDL,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return fmt(v);}}},AXIS),
+      series:[{name:"عناصر/ساعة",type:"bar",barWidth:10,
+        itemStyle:{borderRadius:[99,99,99,99],color:hexA(C.gold,.5)},
+        data:rates},
+        {name:"إجمالي المكتمل",type:"line",smooth:.42,symbol:"none",showSymbol:false,
+         data:h.map(function(p){return p.done;}),
+         lineStyle:{width:2.5,color:C.mint,shadowBlur:16,shadowColor:hexA(C.mint,.55)},
+         areaStyle:{color:areaGrad(C.mint)},
+         endLabel:{show:true,color:C.mint,fontFamily:"IBM Plex Mono",fontSize:11,formatter:function(p){return fmt(p.value);}}}]}));
+  }
+
+  function renderKpis(d){
+    var t=d.totals;
+    var cards=[
+      {k:"WORLDS",v:fmt(t.worlds),u:"عالم منشور",a:"#00b4d8"},
+      {k:"CATEGORIES",v:fmt(t.categories),u:"فئة",a:"#a855f7"},
+      {k:"ITEMS",v:fmt(t.items),u:"عنصر ليه صفحة",a:"#00b4d8"},
+      {k:"ARABIC DESC",v:pct(t.desc_pct),u:"العناصر بوصف عربي",a:"#e0b95a"},
+      {k:"PLANNED",v:fmt(t.planned_worlds),u:"عالم في الخطة",a:"#f43f5e"}
+    ];
+    $("kpis").innerHTML=cards.map(function(c){
+      return '<div class="stat" style="--accent:'+c.a+'"><p class="k">'+c.k+'</p><div class="v">'+c.v+'</div><div class="u">'+c.u+'</div></div>';
+    }).join("");
+  }
+  function renderList(el,arr,kind){
+    el.innerHTML=(arr||[]).map(function(x){
+      var bar="";
+      if(typeof x.pct==="number"){
+        bar='<div class="bar"><i style="width:'+Math.max(1.5,Math.min(100,x.pct))+'%"></i></div><span class="pct">'+pct(x.pct)+(x.goal?(' · '+fmt(x.now)+' / '+fmt(x.goal)):'')+'</span>';
+      }
+      return '<div class="row"><b>'+x.t+'</b><i>'+(x.d||"")+'</i>'+bar+'</div>';
+    }).join("");
+  }
+  function renderEnrich(d){
+    var e=d.enrichment; if(!e) return;
+    $("enrDone").textContent=fmt(e.done); $("enrTotal").textContent=fmt(e.total);
+    $("enrPct").textContent=pct(e.pct); $("enrBar").style.width=Math.max(0.4,Math.min(100,e.pct))+"%";
+    $("vidDone").textContent=fmt(e.with_video||0); $("vidTotal").textContent=fmt(e.total);
+    $("vidPct").textContent=pct(e.video_pct||0); $("vidBar").style.width=Math.max(0.4,Math.min(100,e.video_pct||0))+"%";
+    var asOf="";
+    if(e.as_of){ var q=String(e.as_of).split("T"); var dd=q[0].split("-"); asOf=fmt(dd[2])+"/"+fmt(dd[1])+" "+q[1].slice(0,5); }
+    $("enrMeta").innerHTML='<span>عندهم ملف إغناء: <b>'+fmt(e.enriched_any||0)+'</b></span>'+
+      '<span>عوالم فيها فيديو: <b>'+fmt(Object.keys(e.video_by_world||{}).length)+'</b></span>'+
+      '<span>فاضل: <b>'+fmt(e.total-e.done)+'</b></span>'+(asOf?'<span>آخر قياس: <b>'+asOf+'</b></span>':'');
+  }
+  function render(d){
+    renderKpis(d); renderEnrich(d);
+    renderList($("doneList"),d.done,"done"); renderList($("nextList"),d.next,"next"); renderList($("headList"),d.heading,"head");
+    var up=new Date(d.updated);
+    $("stamp").textContent=up.toLocaleString(AR,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+    requestAnimationFrame(function(){
+      drawEnrWorld(d); drawEnrTime(d); drawTreemap(d); drawSunburst(d); drawTime(d); drawCover(d);
+      requestAnimationFrame(resizeAll);
+    });
+  }
+  var lastFetch=null;
+  function tickAgo(){
+    var el=$("ago"); if(!el) return;
+    if(!lastFetch){ el.textContent="—"; return; }
+    var s=Math.max(0,Math.round((Date.now()-lastFetch)/1000));
+    el.textContent = s<60 ? ("من "+fmt(s)+" ثانية") : ("من "+fmt(Math.floor(s/60))+" دقيقة");
+  }
+  setInterval(tickAgo,1000);
+
+  var busy=false;
+  function load(quiet){
+    if(busy) return; busy=true;
+    fetch("../state.json?v="+Date.now(),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+      .then(function(d){ lastFetch=Date.now(); tickAgo(); render(d); })
+      .catch(function(e){ if(window.console) console.warn("state.json",e); })
+      .then(function(){ busy=false; });
+  }
+  function start(){ load(false); $("refresh").addEventListener("click",function(){load(false);}); setInterval(function(){load(true);},60000); }
+  try{ if(sessionStorage.getItem("wa_admin_ok")==="1"){ unlock(); } }catch(e){}
+})();
+</script>
+</body>
+</html>
