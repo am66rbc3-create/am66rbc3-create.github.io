@@ -88,12 +88,14 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
 .enrich h3{margin:0 0 2px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .enrich h3 em{font-style:normal;font-size:11px;font-weight:800;color:#1D7A6B;background:#F1EFE4;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
 .enrich .num{margin:10px 0 8px;font-family:"Amiri",serif;font-size:30px;line-height:1.2;color:#123A2E}
+.enrich .num b,.enrich .num span,.enrich .num i{display:inline-block;unicode-bidi:isolate}
 .enrich .num span{font-family:"Cairo",sans-serif;font-size:14px;color:var(--muted);font-weight:800;margin:0 6px}
 .enrich .num i{font-style:normal;font-family:"Cairo",sans-serif;font-size:15px;font-weight:900;color:#B78B3C;margin-inline-start:10px}
 .bigbar{position:relative;height:18px;border-radius:99px;background:#EDE7D6;overflow:hidden;border:1px solid #E2D8BE}
 .bigbar i{position:absolute;inset-block:0;inset-inline-start:0;min-width:6px;border-radius:99px;background:linear-gradient(90deg,#1D7A6B,#123A2E)}
 .enrich .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:800;color:var(--muted)}
 .enrich .meta b{color:var(--ink)}
+.enrich .meta span{display:inline-block;unicode-bidi:isolate}
 #loaderr{background:#FBE9E7;border:1px solid #E9B4AC;color:#8C2F1E;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:800;margin:0 0 14px}
 </style>
 </head>
@@ -396,31 +398,33 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
     $("enrPct").textContent = pct(e.pct);
     $("enrBar").style.width = Math.max(0.4, Math.min(100, e.pct)) + "%";
     if(e.criteria_ar) $("enrCrit").textContent = e.criteria_ar;
+    var asOf = "";
+    if(e.as_of){ var q=String(e.as_of).split("T"); var d=q[0].split("-"); asOf = fmt(d[2])+"/"+fmt(d[1])+" "+q[1].slice(0,5); }
     $("enrMeta").innerHTML =
       '<span>عندهم ملف إغناء: <b>'+fmt(e.enriched_any||0)+'</b></span>'+
       '<span>فيهم فيديو: <b>'+fmt(e.with_video||0)+'</b></span>'+
       '<span>فاضل: <b>'+fmt(e.total-e.done)+'</b></span>'+
-      '<span>آخر قياس: <b>'+String(e.as_of||"").replace("T"," ")+'</b></span>';
+      (asOf? '<span>آخر قياس: <b>'+asOf+'</b></span>' : '');
   }
 
   function drawEnrWorld(d){
     var e = d.enrichment || {}; var rows = (e.by_world||[]).slice();
-    rows.sort(function(a,b){ return (b.done-a.done) || (b.total-a.total); });
+    rows.sort(function(a,b){ var pa=a.total?a.done/a.total:0, pb=b.total?b.done/b.total:0; return (pb-pa) || (b.done-a.done) || (b.total-a.total); });
     chart("cEnrWorld").setOption({
       tooltip: Object.assign({}, TOOLTIP, {trigger:"axis", axisPointer:{type:"shadow"}, formatter:function(ps){
         var r = rows[ps[0].dataIndex] || {};
         var share = r.total ? (100*r.done/r.total) : 0;
         return "<b>"+(r.ar||"")+"</b><br>خلص: "+fmt(r.done||0)+" من "+fmt(r.total||0)+"<br>النسبة: "+pct(share);
       }}),
-      legend:{data:["الإجمالي","خلص"], textStyle:{fontFamily:"Cairo",fontSize:11.5,color:"#4A544C"}, top:0},
+      legend:{data:["باقي العالم","خلص"], textStyle:{fontFamily:"Cairo",fontSize:11.5,color:"#4A544C"}, top:0},
       grid:{left:10,right:60,top:34,bottom:40,containLabel:true},
-      xAxis:{type:"value",axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return fmt(v);}},splitLine:{lineStyle:{color:"#EDE7D6"}}},
+      xAxis:{type:"value",max:100,axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return pct(v);}},splitLine:{lineStyle:{color:"#EDE7D6"}}},
       yAxis:{type:"category",data:rows.map(function(r){return r.ar;}),axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#4A544C"},axisLine:{lineStyle:{color:"#D9CDB0"}}},
       dataZoom:[{type:"inside",yAxisIndex:0},{type:"slider",yAxisIndex:0,width:14,right:2,top:34,bottom:40,borderColor:"#D9CDB0",fillerColor:"rgba(29,122,107,.18)"}],
       series:[
-        {name:"الإجمالي",type:"bar",barMaxWidth:15,itemStyle:{color:"#E7E0CC",borderRadius:[0,5,5,0]},data:rows.map(function(r){return r.total;}),silent:true,
-         label:{show:true,position:"right",fontFamily:"Cairo",fontSize:9.5,fontWeight:"800",color:"#6B7268",formatter:function(p){var r=rows[p.dataIndex];return r.done?fmt(r.done)+" من "+fmt(r.total):"";}}},
-        {name:"خلص",type:"bar",barMaxWidth:15,barGap:"-100%",itemStyle:{color:"#1D7A6B",borderRadius:[0,5,5,0]},data:rows.map(function(r){return r.done;})}
+        {name:"باقي العالم",type:"bar",barMaxWidth:15,itemStyle:{color:"#E7E0CC",borderRadius:[0,5,5,0]},data:rows.map(function(r){return 100;}),silent:true,
+         label:{show:true,position:"right",fontFamily:"Cairo",fontSize:9.5,fontWeight:"800",color:"#6B7268",formatter:function(p){var r=rows[p.dataIndex];return fmt(r.done||0)+" من "+fmt(r.total);}}},
+        {name:"خلص",type:"bar",barMaxWidth:15,barGap:"-100%",itemStyle:{color:"#1D7A6B",borderRadius:[0,5,5,0]},data:rows.map(function(r){return r.total?(100*r.done/r.total):0;})}
       ]
     }, true);
   }
