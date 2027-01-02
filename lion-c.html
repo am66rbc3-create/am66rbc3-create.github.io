@@ -26,10 +26,10 @@ h1,h2{font-family:Amiri,serif}
 .doc .th .pl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:0;height:0;border-left:15px solid #fff;border-right:0;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:3px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
 .doc .lb{position:absolute;left:0;right:0;bottom:0;background:rgba(10,8,4,.62);color:#fff;font-size:10.5px;font-weight:800;text-align:center;padding:3px 0;letter-spacing:.2px}
 .doc:active .th{transform:scale(.96)}
-.gal{position:relative;overflow:hidden;background:#0E1512;margin:16px 0;padding:10px 0}
+.gal{position:relative;overflow:hidden;background:transparent;margin:16px 0;padding:6px 0}
 .track{display:flex;gap:12px;direction:ltr;transition:transform .42s cubic-bezier(.22,.61,.36,1);will-change:transform;touch-action:pan-y}
-.sl{flex:0 0 67%;min-width:0;margin:0;position:relative;border-radius:14px;overflow:hidden;transition:transform .42s cubic-bezier(.22,.61,.36,1),opacity .42s ease;transform:scale(.82);opacity:.55;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.sl.on{transform:scale(1);opacity:1}
+.sl{flex:0 0 67%;min-width:0;margin:0;position:relative;border-radius:14px;overflow:hidden;transition:transform .42s cubic-bezier(.22,.61,.36,1),opacity .42s ease;transform:scale(.82);opacity:.72;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.sl.on{transform:scale(1);opacity:1;box-shadow:0 10px 26px rgba(0,0,0,.18)}
 .sl img{width:100%;height:clamp(200px,34vh,320px);object-fit:cover;display:block}
 .sl figcaption{position:absolute;bottom:0;left:0;right:0;padding:22px 12px 9px;color:#fff;font-size:12px;font-weight:700;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));opacity:0;transition:opacity .3s}
 .sl.on figcaption{opacity:1}
@@ -229,27 +229,42 @@ body.lock{overflow:hidden}
     c.addEventListener('click',function(){ open(+c.getAttribute('data-i'),c); });
   });
   // معرض
-  var IMGS=[{"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/1920px-Lion_in_masai_mara.jpg", "a": "أسد ذكر في محمية ماساي مارا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/1920px-PZ_lion_pride.jpg", "a": "زمرة أسود"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Okonjima_Lioness.jpg/1920px-Okonjima_Lioness.jpg", "a": "لبؤة في ناميبيا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/3M9A0210_result.jpg/1920px-3M9A0210_result.jpg", "a": "أسد يستريح"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/515A2522.jpg/1920px-515A2522.jpg", "a": "أسد في البرية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg/1920px-A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg", "a": "زوج من الأسود الآسيوية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg/1920px-African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg", "a": "شبل أسد"}], i=0, gal=document.getElementById('gal'), track=document.getElementById('track');
-  var sls=[].slice.call(track.children), AUTO=3000, RESUME=6000, timer=null, resumeT=null;
+  var IMGS=[{"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/1920px-Lion_in_masai_mara.jpg", "a": "أسد ذكر في محمية ماساي مارا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/1920px-PZ_lion_pride.jpg", "a": "زمرة أسود"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Okonjima_Lioness.jpg/1920px-Okonjima_Lioness.jpg", "a": "لبؤة في ناميبيا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/3M9A0210_result.jpg/1920px-3M9A0210_result.jpg", "a": "أسد يستريح"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/515A2522.jpg/1920px-515A2522.jpg", "a": "أسد في البرية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg/1920px-A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg", "a": "زوج من الأسود الآسيوية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg/1920px-African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg", "a": "شبل أسد"}], gal=document.getElementById('gal'), track=document.getElementById('track');
+  var REAL=[].slice.call(track.children), N=REAL.length, i=0, idx=1;
+  var AUTO=3000, RESUME=6000, timer=null, resumeT=null, moving=false;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // clones للّف المستمر
+  var cl1=REAL[N-1].cloneNode(true), cl2=REAL[0].cloneNode(true);
+  cl1.setAttribute('aria-hidden','true'); cl2.setAttribute('aria-hidden','true');
+  track.insertBefore(cl1,REAL[0]); track.appendChild(cl2);
+  var sls=[].slice.call(track.children);
   function curX(){ var m=/translateX\((-?[\d.]+)px\)/.exec(track.style.transform); return m?parseFloat(m[1]):0; }
-  function slideW(){ return sls[0]?sls[0].getBoundingClientRect().width:0; }
-  function place(anim){
-    var w=slideW(), cw=gal.getBoundingClientRect().width, gap=12;
-    var x=(cw-w)/2 - i*(w+gap);
+  function slideW(){ return sls[1]?sls[1].getBoundingClientRect().width:0; }
+  function xFor(k){ var w=slideW(), cw=gal.getBoundingClientRect().width, gap=12; return (cw-w)/2 - k*(w+gap); }
+  function paint(){ sls.forEach(function(el,k){ el.classList.toggle('on',k===idx); }); }
+  function place(anim,k){
+    if(typeof k==='number') idx=k;
+    var x=xFor(idx);
     track.style.transition=anim?'':'none';
     track.style.transform='translateX('+x+'px)';
-    if(!anim) void track.offsetWidth;
-    sls.forEach(function(el,k){ el.classList.toggle('on',k===i); });
+    if(!anim){ void track.offsetWidth; }
+    paint();
+    if(anim){
+      moving=true;
+      setTimeout(function(){
+        moving=false;
+        if(idx===0){ idx=N; place(false); }
+        else if(idx===N+1){ idx=1; place(false); }
+      },440);
+    }
   }
-  function go(n){ i=(n+IMGS.length)%IMGS.length; place(true); }
-  function autoStart(){ if(reduce) return; autoStop(); timer=setInterval(function(){ go(i+1); },AUTO); }
+  function go(n,anim){ i=((n%N)+N)%N; place(anim!==false, i+1); }
+  function autoStart(){ if(reduce) return; autoStop(); timer=setInterval(function(){ if(!moving) go(i+1); },AUTO); }
   function autoStop(){ if(timer){ clearInterval(timer); timer=null; } }
   function touchStop(){ autoStop(); if(resumeT) clearTimeout(resumeT); resumeT=setTimeout(autoStart,RESUME); }
   document.getElementById('gp').addEventListener('click',function(){ go(i+1); touchStop(); });
   document.getElementById('gn').addEventListener('click',function(){ go(i-1); touchStop(); });
-  sls.forEach(function(el,k){ el.addEventListener('click',function(){ if(k!==i){ go(k); touchStop(); } }); });
-  // سحب
+  sls.forEach(function(el,k){ el.addEventListener('click',function(){ if(k!==idx){ var t=k-1; if(k===0) t=-1; if(k===N+1) t=N; go(t); touchStop(); } }); });
   var sx=0, dx=0, drag=false, base=0, baseX=0;
   track.addEventListener('touchstart',function(e){ drag=true; sx=e.touches[0].clientX; dx=0; base=i; autoStop(); baseX=curX(); },{passive:true});
   track.addEventListener('touchmove',function(e){ if(!drag) return; dx=e.touches[0].clientX-sx; track.style.transition='none'; track.style.transform='translateX('+(baseX+dx)+'px)'; },{passive:true});
