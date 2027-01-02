@@ -162,7 +162,7 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
   <div class="charts">
     <div class="card wide">
       <h4>الإغناء لكل عالم</h4>
-      <p class="tip">كام عنصر خلص من كام في كل عالم. البار الغامق = اللي خلص، والفاتح = إجمالي العالم</p>
+      <p class="tip">كل بار على قد العالم بالكامل، والجزء الغامق هو اللي خلص منه. دوس على أي عالم يوريك «خلص كام من كام»، واسحب الشريط تحت تشوف باقي العوالم</p>
       <div class="chart tall" id="cEnrWorld"></div>
     </div>
     <div class="card wide">
@@ -419,11 +419,11 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
       legend:{data:["باقي العالم","خلص"], textStyle:{fontFamily:"Cairo",fontSize:11.5,color:"#4A544C"}, top:0},
       grid:{left:10,right:60,top:34,bottom:40,containLabel:true},
       xAxis:{type:"value",max:100,axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return pct(v);}},splitLine:{lineStyle:{color:"#EDE7D6"}}},
-      yAxis:{type:"category",data:rows.map(function(r){return r.ar;}),axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#4A544C"},axisLine:{lineStyle:{color:"#D9CDB0"}}},
-      dataZoom:[{type:"inside",yAxisIndex:0},{type:"slider",yAxisIndex:0,width:14,right:2,top:34,bottom:40,borderColor:"#D9CDB0",fillerColor:"rgba(29,122,107,.18)"}],
+      yAxis:{type:"category",inverse:true,data:rows.map(function(r){return r.ar;}),axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#4A544C"},axisLine:{lineStyle:{color:"#D9CDB0"}}},
+      dataZoom:[{type:"inside",yAxisIndex:0,startValue:0,endValue:8},{type:"slider",yAxisIndex:0,width:14,right:2,top:34,bottom:40,start:0,end:25,borderColor:"#D9CDB0",fillerColor:"rgba(29,122,107,.18)"}],
       series:[
         {name:"باقي العالم",type:"bar",barMaxWidth:15,itemStyle:{color:"#E7E0CC",borderRadius:[0,5,5,0]},data:rows.map(function(r){return 100;}),silent:true,
-         label:{show:true,position:"right",fontFamily:"Cairo",fontSize:9.5,fontWeight:"800",color:"#6B7268",formatter:function(p){var r=rows[p.dataIndex];return fmt(r.done||0)+" من "+fmt(r.total);}}},
+         label:{show:false}},
         {name:"خلص",type:"bar",barMaxWidth:15,barGap:"-100%",itemStyle:{color:"#1D7A6B",borderRadius:[0,5,5,0]},data:rows.map(function(r){return r.total?(100*r.done/r.total):0;})}
       ]
     }, true);
