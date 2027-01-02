@@ -258,11 +258,12 @@ body.lock{overflow:hidden}
     var real=[];
     for(var i=0;i<imgs.length;i++){
       var f=document.createElement('figure'); f.className='sl';
-      var im=document.createElement('img'); im.src=up(imgs[i]); im.alt=''; im.loading=i<2?'eager':'lazy'; im.decoding='async';
+      var im=document.createElement('img'); im.src=up(imgs[i]); im.alt=''; im.loading='eager'; im.decoding='async';
       var cp=document.createElement('figcaption'); cp.textContent='';
       f.appendChild(im); f.appendChild(cp); real.push(f);
     }
     var c1=real[real.length-1].cloneNode(true), c2=real[0].cloneNode(true);
+    var ci1=c1.querySelector('img'), ci2=c2.querySelector('img'); if(ci1){ci1.loading='eager';} if(ci2){ci2.loading='eager';}
     track.appendChild(c1); for(var r=0;r<real.length;r++) track.appendChild(real[r]); track.appendChild(c2);
     sls=[].slice.call(track.children); N=imgs.length; place(false,1);
     if(!reduce){ timer=setInterval(function(){ if(!moving){ go(idx); } },3000); }
