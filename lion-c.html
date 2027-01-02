@@ -360,7 +360,7 @@ body.lock{overflow:hidden}
     track.style.transform='translateX('+x+'px)';
     if(anim){ moving=true; setTimeout(function(){ moving=false; if(idx===0){ idx=N; place(false); } else if(idx===N+1){ idx=1; place(false); } },440); }
   }
-  function go(n,anim){ var target; if(n<0) target=0; else if(n>N-1) target=N+1; else target=n+1; place(anim!==false,target); i=((n%N)+N)%N; }
+  function go(n,anim){ if(n<-1) n=-1; if(n>N) n=N; var target; if(n<0) target=0; else if(n>N-1) target=N+1; else target=n+1; place(anim!==false,target); i=((n%N)+N)%N; }
   function autoStart(){ if(reduce) return; autoStop(); timer=setInterval(function(){ if(!moving) go(i+1); },AUTO); }
   function autoStop(){ if(timer){ clearInterval(timer); timer=null; } }
   function touchStop(){ autoStop(); if(resumeT) clearTimeout(resumeT); resumeT=setTimeout(autoStart,RESUME); }
