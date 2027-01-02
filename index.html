@@ -13,7 +13,7 @@ body{font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.75
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .hero{position:relative;min-height:min(72vh,600px);display:flex;align-items:flex-end;overflow:hidden;background:#0B0F0C}
-.hero .ph{position:absolute;inset:0;background:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._01.jpg/960px-%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._01.jpg') center 42%/cover no-repeat;transform:scale(1.06)}
+.hero .ph{position:absolute;inset:0;background:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/500px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail') center 42%/cover no-repeat;transform:scale(1.06)}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,12,.72) 0%,rgba(10,15,12,.35) 38%,rgba(10,15,12,.93) 100%)}
 .hero .in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:60px 18px 34px;width:100%;color:#fff}
 .kick{font-size:12px;font-weight:800;letter-spacing:.09em;color:#E8C979;margin:0 0 10px}
@@ -40,8 +40,8 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
 .en:hover .im img{transform:scale(1.06)}
 .en::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,16,.15),rgba(10,20,16,.88))}
 .en .tx{position:relative;z-index:2;padding:16px;color:#fff}
-.en .tx b{display:block;font-size:18px;font-weight:900;margin:0 0 7px;line-height:1.35}
-.en .tx i{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.86);line-height:1.65;margin:0}
+.en .tx b{display:block;font-size:18px;font-weight:900;margin-bottom:4px}
+.en .tx i{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.6}
 .en .tx em{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-style:normal;font-size:12px;font-weight:900;color:#E8C979}
 .worlds{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:820px){.worlds{grid-template-columns:repeat(3,1fr)}}
@@ -101,21 +101,22 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
   <div class="desk">
     <a href="https://am66rbc3-create.github.io/">الرئيسية</a>
     <a href="https://am66rbc3-create.github.io/worlds-index.html">العوالم</a>
-    <a href="https://am66rbc3-create.github.io/search-lab.html">البحث</a>
+    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
+    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
     <a href="https://am66rbc3-create.github.io/tree/">الشجرة</a>
-    <a href="https://am66rbc3-create.github.io/videos%20(2).html">أفلام</a>
+    <a href="https://am66rbc3-create.github.io/films.html">أفلام</a>
   </div>
-  <a class="ic" href="https://am66rbc3-create.github.io/search-lab.html" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  <a class="ic" href="https://am66rbc3-create.github.io/search.html" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
   <button class="ic menu" id="smbtn" aria-label="القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
 <div id="smenu"><div class="pane">
   <h4>القائمة <button class="x" id="smx"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h4>
   <a href="https://am66rbc3-create.github.io/">الرئيسية <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
   <a href="https://am66rbc3-create.github.io/worlds-index.html">فهرس العوالم <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
-  <a href="https://am66rbc3-create.github.io/search-lab.html">البحث <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/search.html">البحث <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
   <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
-  <a href="https://am66rbc3-create.github.io/videos%20(2).html">أفلام وثائقية <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
-  <a href="https://am66rbc3-create.github.io/item-earth-v3.html">صفحة عنصر <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/films.html">أفلام وثائقية <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
 </div></div>
 <script>
 (function(){
@@ -130,7 +131,7 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
     <p class="kick">موسوعة عربية</p>
     <h1>كل حاجة في الدنيا،<br>في مكان واحد</h1>
     <p class="sub">٣٨ عالم و21٬844 عنصر — من الكواكب للأهرامات للفلسفة. كل عنصر له صفحة كاملة بصوره وحقائقه ومصدره.</p>
-    <form class="srch" action="https://am66rbc3-create.github.io/search-v7.html" method="get">
+    <form class="srch" action="https://am66rbc3-create.github.io/search.html" method="get">
       <input type="search" name="q" placeholder="دوّر على أي عنصر… الهرم الأكبر، الأرض، أينشتاين" autocomplete="off" aria-label="بحث">
       <button type="submit"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg> دور</button>
     </form>
@@ -140,7 +141,7 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
 <div class="wrap">
   <h2 class="sec">ابدأ من هنا</h2>
   <p class="lede">تلات مداخل — الخريطة للفهم، الفهرس للأرقام، والأفلام للاستكشاف.</p>
-  <div class="entries"><a class="en" href="https://am66rbc3-create.github.io/atlas%20(3).html"><span class="im"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Blue_Marble_%285052124705%29.jpg/500px-The_Blue_Marble_%285052124705%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="خريطة العوالم" loading="lazy"></span><span class="tx"><b>خريطة العوالم</b><i>شوف الـ٣٨ عالم على خريطة واحدة، وحجم كل عالم على قد محتواه.</i><em>افتح <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></em></span></a><a class="en" href="https://am66rbc3-create.github.io/worlds-v3.html"><span class="im"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/500px-Quercus_robur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="فهرس العوالم" loading="lazy"></span><span class="tx"><b>فهرس العوالم</b><i>كل العوالم مرتّبة بالأرقام — من الفضاء (١٨٦٢) للأدب (٥٣).</i><em>افتح <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></em></span></a><a class="en" href="https://am66rbc3-create.github.io/videos%20(3).html"><span class="im"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Mount_Everest_as_seen_from_Drukair2_PLW_edit.jpg/500px-Mount_Everest_as_seen_from_Drukair2_PLW_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="أفلام وثائقية" loading="lazy"></span><span class="tx"><b>أفلام وثائقية</b><i>١٤ فيلم وثائقي رسمي عن الكون والأرض والحضارة.</i><em>افتح <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></em></span></a></div>
+  <div class="entries"><a class="en" href="https://am66rbc3-create.github.io/atlas.html"><span class="im"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Blue_Marble_%285052124705%29.jpg/500px-The_Blue_Marble_%285052124705%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="خريطة العوالم" loading="lazy"></span><span class="tx"><b>خريطة العوالم</b><i>شوف الـ٣٨ عالم على خريطة واحدة، وحجم كل عالم على قد محتواه.</i><em>افتح <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></em></span></a><a class="en" href="https://am66rbc3-create.github.io/worlds-index.html"><span class="im"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/500px-Quercus_robur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="فهرس العوالم" loading="lazy"></span><span class="tx"><b>فهرس العوالم</b><i>كل العوالم مرتّبة بالأرقام — من الفضاء (١٨٦٢) للأدب (٥٣).</i><em>افتح <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></em></span></a><a class="en" href="https://am66rbc3-create.github.io/films.html"><span class="im"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Mount_Everest_as_seen_from_Drukair2_PLW_edit.jpg/500px-Mount_Everest_as_seen_from_Drukair2_PLW_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="أفلام وثائقية" loading="lazy"></span><span class="tx"><b>أفلام وثائقية</b><i>١٤ فيلم وثائقي رسمي عن الكون والأرض والحضارة.</i><em>افتح <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></em></span></a></div>
 
   <h2 class="sec">عوالم تستاهل تشوفها</h2>
   <p class="lede">من أكبر عوالم الموسوعة — كل كارت بيفتح العالم كامل بصوره.</p>
@@ -158,9 +159,9 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
     <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة</a>
   </div>
   <div><h5>تصفح</h5>
-    <a href="https://am66rbc3-create.github.io/search-lab.html">البحث</a>
-    <a href="https://am66rbc3-create.github.io/videos%20(2).html">أفلام وثائقية</a>
-    <a href="https://am66rbc3-create.github.io/item-earth-v3.html">صفحة عنصر</a>
+    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
+    <a href="https://am66rbc3-create.github.io/films.html">أفلام وثائقية</a>
+    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
   </div>
   <div><h5>المصادر</h5>
     <a href="https://www.wikidata.org" target="_blank" rel="noopener">ويكي بيانات</a>
@@ -170,7 +171,7 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
   <div><h5>الأرقام</h5>
     <a href="https://am66rbc3-create.github.io/worlds-index.html">٣٨ عالم</a>
     <a href="https://am66rbc3-create.github.io/worlds-index.html">٢١٬٨٤٤ عنصر</a>
-    <a href="https://am66rbc3-create.github.io/item-earth-v3.html">٦ عائلات</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">٦ عائلات</a>
   </div>
   <div class="cr">موسوعة العوالم — بيانات من ويكي بيانات وويكيميديا كومنز. الصور برخص حرة، والمصوّر والرخصة تحت كل صورة.</div>
 </div></footer>
