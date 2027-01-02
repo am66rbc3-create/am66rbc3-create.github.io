@@ -243,7 +243,7 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
         top:6,bottom:26,left:0,right:0,
         width:"100%", height:"auto",
         itemStyle:{borderColor:"#F6F1E4",borderWidth:2,gapWidth:2},
-        label:{show:true,formatter:function(p){ return p.name+"\n"+fmt(p.value); },fontFamily:"Cairo",fontSize:11.5,fontWeight:"700",color:"#fff",lineHeight:15,overflow:"truncate"},
+        label:{show:true,formatter:function(p){ var share=(p.value/data.totals.items)*100; return share>=1.1 ? (p.name+"\n"+fmt(p.value)) : ""; },fontFamily:"Cairo",fontSize:10.5,fontWeight:"700",color:"#fff",lineHeight:14,overflow:"truncate"},
         upperLabel:{show:false},
         levels:[{itemStyle:{borderWidth:0,gapWidth:3}},{itemStyle:{borderWidth:2,gapWidth:2},colorSaturation:[.35,.6]}],
         data: series
@@ -267,8 +267,8 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
         emphasis:{focus:"ancestor"},
         itemStyle:{borderColor:"#F6F1E4",borderWidth:1.5},
         levels:[{},
-          {r0:"12%",r:"44%",label:{rotate:0,fontFamily:"Cairo",fontSize:11,fontWeight:"800",color:"#fff",minAngle:8}},
-          {r0:"44%",r:"80%",label:{rotate:"tangential",fontFamily:"Cairo",fontSize:9.5,color:"#F6F1E4",minAngle:10}},
+          {r0:"12%",r:"44%",label:{rotate:0,fontFamily:"Cairo",fontSize:10.5,fontWeight:"800",color:"#fff",minAngle:20}},
+          {r0:"44%",r:"82%",label:{rotate:"tangential",fontFamily:"Cairo",fontSize:9,color:"#F6F1E4",minAngle:34}},
           {r0:"80%",r:"96%",label:{show:false}}],
         label:{overflow:"truncate"}
       }]
@@ -287,7 +287,7 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
       grid:{left:14,right:14,top:36,bottom:52,containLabel:true},
       xAxis:{type:"category",data:xs,axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",interval:0,rotate:0,hideOverlap:true},axisLine:{lineStyle:{color:"#D9CDB0"}}},
       yAxis:[
-        {type:"value",name:"عناصر",nameTextStyle:{fontFamily:"Cairo",color:"#6B7268",fontSize:11},axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return fmt(v);}},splitLine:{lineStyle:{color:"#EDE7D6"}}},
+        {type:"value",name:"عناصر",nameTextStyle:{fontFamily:"Cairo",color:"#6B7268",fontSize:11},axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return v>=1000?fmt(Math.round(v/1000))+" ألف":fmt(v);}},splitNumber:4,scale:true,splitLine:{lineStyle:{color:"#EDE7D6"}}},
         {type:"value",name:"عوالم",nameTextStyle:{fontFamily:"Cairo",color:"#6B7268",fontSize:11},axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return fmt(v);}},splitLine:{show:false}}
       ],
       dataZoom:[{type:"inside"},{type:"slider",height:16,bottom:10,borderColor:"#D9CDB0",fillerColor:"rgba(183,139,60,.18)",handleStyle:{color:"#B78B3C"}}],
@@ -329,7 +329,7 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
       {n:t.worlds, l:"عالم منشور", c:"green"},
       {n:t.categories, l:"فئة", c:"teal"},
       {n:t.items, l:"عنصر ليه صفحة", c:"green"},
-      {n:t.desc_pct+"٪", l:"العناصر بوصف عربي", c:"gold"},
+      {n:pct(t.desc_pct), l:"العناصر بوصف عربي", c:"gold"},
       {n:t.planned_worlds, l:"عالم في الخطة", c:"gold"}
     ];
     $("kpis").innerHTML = cards.map(function(c){
@@ -339,7 +339,7 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
   }
   function renderList(el, arr, kind){
     el.innerHTML = arr.map(function(x){
-      var num = (kind==="done" && x.n) ? '<span class="num">'+fmt(x.n)+'</span>' : '';
+      var num = "";
       var bar = "";
       if(typeof x.pct === "number"){
         bar = '<div class="bar"><i style="width:'+Math.max(1.5,Math.min(100,x.pct))+'%"></i></div>'+
