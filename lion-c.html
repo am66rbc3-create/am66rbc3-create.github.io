@@ -255,8 +255,10 @@ body.lock{overflow:hidden}
     sls.forEach(function(e){ save.push(e.style.transition); e.style.transition='none'; });
     var tsave=track.style.transition; track.style.transition='none';
     void track.offsetWidth;
+    track.style.transform='translateX(0px)';
+    void track.offsetWidth;
     var rg=gal.getBoundingClientRect(), ro=sls[idx].getBoundingClientRect();
-    var x=curX()+((rg.left+rg.width/2)-(ro.left+ro.width/2));
+    var x=(rg.left+rg.width/2)-(ro.left+ro.width/2);
     sls.forEach(function(e,j){ e.style.transition=save[j]; });
     track.style.transition=anim?'transform .42s cubic-bezier(.22,.61,.36,1)':(tsave||'none');
     track.style.transform='translateX('+x+'px)';
