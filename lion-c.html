@@ -268,7 +268,7 @@ body.lock{overflow:hidden}
     else if(tr.children.length===0){ for(var q=0;q<2;q++){ var dz=document.createElement('figure'); dz.className='sl'; dz.innerHTML='<img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221%22 height=%221%22/%3E" alt="">'; tr.appendChild(dz); } }
   }
   var wrap=document.querySelector('.wrap');
-  var old=wrap?wrap.querySelectorAll('.card'):[];
+  var old=document.querySelectorAll('.card');
   for(var o=0;o<old.length;o++){ old[o].parentNode.removeChild(old[o]); }
   var anchor=document.getElementById('sech')||wrap?wrap.querySelector('.secs'):null;
   if(wrap){
@@ -360,7 +360,7 @@ body.lock{overflow:hidden}
     track.style.transform='translateX('+x+'px)';
     if(anim){ moving=true; setTimeout(function(){ moving=false; if(idx===0){ idx=N; place(false); } else if(idx===N+1){ idx=1; place(false); } },440); }
   }
-  function go(n,anim){ i=((n%N)+N)%N; place(anim!==false, i+1); }
+  function go(n,anim){ var target; if(n<0) target=0; else if(n>N-1) target=N+1; else target=n+1; place(anim!==false,target); i=((n%N)+N)%N; }
   function autoStart(){ if(reduce) return; autoStop(); timer=setInterval(function(){ if(!moving) go(i+1); },AUTO); }
   function autoStop(){ if(timer){ clearInterval(timer); timer=null; } }
   function touchStop(){ autoStop(); if(resumeT) clearTimeout(resumeT); resumeT=setTimeout(autoStart,RESUME); }
