@@ -197,11 +197,6 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
       <div class="chart" id="cEnrTime"></div>
     </div>
     <div class="card">
-      <h4>خريطة العوالم بالحجم</h4>
-      <p class="tip">مساحة كل مستطيل = عدد عناصر العالم. دوس على عالم يفتح صفحته</p>
-      <div class="chart tall" id="cTreemap"></div>
-    </div>
-    <div class="card">
       <h4>توزيع العناصر على العوالم</h4>
       <p class="tip">كل قوس = عالم، ومساحته على قد عدد عناصره. الرقم في النص إجمالي العناصر</p>
       <div class="chart tall" id="cSunburst"></div>
@@ -252,7 +247,7 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
 
   /* charts */
   var charts={};
-  function chart(id){ if(!charts[id]) charts[id]=echarts.init($(id),null,{renderer:"canvas"}); return charts[id]; }
+  function chart(id){ if(!$(id)) return {setOption:function(){},resize:function(){}}; if(!charts[id]) charts[id]=echarts.init($(id),null,{renderer:"canvas"}); return charts[id]; }
   function resizeAll(){ Object.keys(charts).forEach(function(k){ try{charts[k].resize();}catch(e){} }); }
   window.addEventListener("resize", resizeAll);
   if(window.ResizeObserver){ ["cTreemap","cSunburst","cTime","cCover","cEnrWorld","cEnrTime"].forEach(function(id){
@@ -289,10 +284,14 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
   }
 
   function drawSunburst(d){
-    var data=d.worlds.map(function(w){ return {name:w.ar,value:w.items,itemStyle:{color:w.color}}; });
+    var all=d.worlds.slice().sort(function(a,b){return b.items-a.items;});
+    var top=all.slice(0,8), rest=all.slice(8);
+    var data=top.map(function(w){ return {name:w.ar,value:w.items,itemStyle:{color:w.color}}; });
+    if(rest.length){ data.push({name:"أخرى ("+fmt(rest.length)+" عالم)",value:rest.reduce(function(s,w){return s+w.items;},0),
+      itemStyle:{color:"rgba(148,163,184,.45)"}}); }
     chart("cSunburst").setOption(Object.assign({},ANIM,{
       tooltip:Object.assign({},TT,{formatter:function(p){ return "<b>"+p.name+"</b><br>"+fmt(p.value)+" عنصر · "+pct(p.value/d.totals.items*100); }}),
-      series:[{type:"pie",radius:["64%","90%"],center:["50%","50%"],padAngle:1.6,minAngle:2,
+      series:[{type:"pie",radius:["58%","84%"],center:["50%","50%"],padAngle:1.6,minAngle:2,
         itemStyle:{borderRadius:8,borderColor:C.panel,borderWidth:2},
         label:{show:false},labelLine:{show:false},
         emphasis:{scale:true,scaleSize:5,itemStyle:{shadowBlur:20,shadowColor:hexA("#000000",.6)}},
@@ -311,9 +310,9 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
         ps.forEach(function(p){ r+="<br>"+p.marker+p.seriesName+": <b>"+fmt(p.value)+"</b>"; }); return r; }}),
       grid:{left:10,right:34,top:22,bottom:14,containLabel:true},
       xAxis:Object.assign({type:"category",data:xs,boundaryGap:false,
-        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,interval:Math.max(0,Math.ceil(xs.length/6)-1)}},AXIS),
-      yAxis:Object.assign({type:"value",splitNumber:3,splitLine:GRIDL,
-        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return v>=1000?fmt(Math.round(v/1000))+" ألف":fmt(v);}}},AXIS),
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,interval:Math.max(0,Math.ceil(xs.length/4)-1),hideOverlap:true}},AXIS),
+      yAxis:Object.assign({type:"value",splitNumber:3,splitLine:GRIDL,min:function(v){return Math.max(0,Math.floor(v.min*0.92/500)*500);},
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,margin:6,formatter:function(v){return v>=1000?fmt(Math.round(v/1000))+" ألف":fmt(Math.round(v));}}},AXIS),
       series:[{name:"العناصر المنشورة",type:"line",smooth:.42,symbol:"none",showSymbol:false,
         data:tl.map(function(p){return p.i;}),
         lineStyle:{width:2.5,color:C.cyan,shadowBlur:16,shadowColor:hexA(C.cyan,.55)},
@@ -326,15 +325,15 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
     var ws=d.worlds.slice().sort(function(a,b){return a.desc_pct-b.desc_pct;});
     chart("cCover").setOption(Object.assign({},ANIM,{
       tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"shadow",shadowStyle:{color:"rgba(255,255,255,.03)"}},formatter:function(ps){ return "<b>"+ps[0].name+"</b><br>تغطية الوصف: "+pct(ps[0].value); }}),
-      grid:{left:10,right:52,top:10,bottom:10,containLabel:true},
+      grid:{left:10,right:14,top:10,bottom:10,containLabel:true},
       xAxis:Object.assign({type:"value",min:40,max:100,show:false},AXIS),
-      yAxis:Object.assign({type:"category",data:ws.map(function(w){return w.ar;}),
-        axisLabel:{color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:11}},AXIS),
-      series:[{type:"bar",barWidth:9,showBackground:true,
+      yAxis:Object.assign({type:"category",data:ws.map(function(w){return w.ar;}),axisLabel:{interval:0,hideOverlap:true,
+        color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:10}},AXIS),
+      series:[{type:"bar",barWidth:9,barMinHeight:6,showBackground:true,
         backgroundStyle:{color:"rgba(255,255,255,.045)",borderRadius:99},
         itemStyle:{borderRadius:99,color:function(p){ return p.value>=99?C.mint:(p.value>=70?C.cyan:C.gold); }},
         data:ws.map(function(w){return w.desc_pct;}),
-        label:{show:true,position:"right",distance:8,color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(p){return pct(p.value);}}}]}));
+        label:{show:true,position:"insideLeft",distance:10,color:"#04121a",fontWeight:600,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(p){return pct(p.value);}}}]}));
   }
 
   function drawEnrWorld(d){
@@ -348,18 +347,18 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
       xAxis:Object.assign({type:"value",max:100,show:false},AXIS),
       yAxis:Object.assign({type:"category",inverse:true,data:rows.map(function(r){return r.ar;}),
         axisLabel:{color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:11}},AXIS),
-      series:[{name:"خلص",type:"bar",barWidth:10,showBackground:true,
+      series:[{name:"خلص",type:"bar",barWidth:10,barMinHeight:6,showBackground:true,
         backgroundStyle:{color:"rgba(255,255,255,.045)",borderRadius:99},
         itemStyle:{borderRadius:99,color:{type:"linear",x:0,y:0,x2:1,y2:0,colorStops:[{offset:0,color:C.cyan},{offset:1,color:C.mint}]},
                    shadowBlur:14,shadowColor:hexA(C.cyan,.45)},
         data:rows.map(function(r){return r.total?(100*r.done/r.total):0;}),
-        label:{show:true,position:"right",distance:8,color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,
+        label:{show:true,position:"insideLeft",distance:8,color:C.muted,fontFamily:"IBM Plex Mono",fontSize:10,
                formatter:function(p){ var r=rows[p.dataIndex]||{}; return fmt(r.done||0)+" / "+fmt(r.total||0); }}}]}));
   }
 
   function drawEnrTime(d){
     var e=d.enrichment||{}; var h=e.history||[];
-    var xs=h.map(function(p){ var q=String(p.t).split("T"); var dm=q[0].split("-"); return fmt(dm[2])+"/"+fmt(dm[1])+" "+q[1]; });
+    var xs=h.map(function(p){ var q=String(p.t).split("T"); var hm=(q[1]||"00:00").split(":"); return fmt(hm[0])+":"+hm[1]; });
     var rates=h.map(function(p,i){
       if(i===0) return p.done||0;
       var a=new Date(h[i-1].t), b=new Date(p.t); var hrs=Math.max((b-a)/3600000,1/60);
@@ -368,15 +367,15 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
     chart("cEnrTime").setOption(Object.assign({},ANIM,{
       tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:CROSS,formatter:function(ps){
         var i=ps[0].dataIndex; return "<b>"+xs[i]+"</b><br>إجمالي المكتمل: "+fmt(h[i].done)+"<br>السرعة: "+fmt(rates[i])+" عنصر/ساعة"; }}),
-      grid:{left:10,right:34,top:22,bottom:14,containLabel:true},
-      xAxis:Object.assign({type:"category",data:xs,boundaryGap:false,
-        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9.5,interval:0,hideOverlap:true}},AXIS),
-      yAxis:Object.assign({type:"value",minInterval:1,splitNumber:3,splitLine:GRIDL,
-        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return fmt(v);}}},AXIS),
+      grid:{left:8,right:40,top:22,bottom:14,containLabel:true},
+      xAxis:Object.assign({type:"category",data:xs,boundaryGap:true,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,interval:0,hideOverlap:true}},AXIS),
+      yAxis:Object.assign({type:"value",minInterval:1,splitNumber:2,splitLine:GRIDL,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,margin:6,formatter:function(v){return fmt(Math.round(v));}}},AXIS),
       series:[{name:"عناصر/ساعة",type:"bar",barWidth:10,
         itemStyle:{borderRadius:[99,99,99,99],color:hexA(C.gold,.5)},
         data:rates},
-        {name:"إجمالي المكتمل",type:"line",smooth:.42,symbol:"none",showSymbol:false,
+        {name:"إجمالي المكتمل",type:"line",smooth:.3,symbol:"circle",symbolSize:6,showSymbol:true,
          data:h.map(function(p){return p.done;}),
          lineStyle:{width:2.5,color:C.mint,shadowBlur:16,shadowColor:hexA(C.mint,.55)},
          areaStyle:{color:areaGrad(C.mint)},
