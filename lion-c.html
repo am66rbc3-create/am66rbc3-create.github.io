@@ -333,9 +333,10 @@ body.lock{overflow:hidden}
         _bi.src=_hi.replace('/1280px-','/640px-');
         var _pre=new Image(); _pre.src=_hi; _pre.onload=function(){ _bi.src=_hi; };
       }
-      _bi.onload=function(){ _bi.classList.add('rdy'); _ic.style.animation='none'; _ic.style.opacity='0'; };
-      _bi.onerror=function(){ window.__bigErr(_bi); };
-      if(_bi.complete&&_bi.naturalWidth>0){ _bi.classList.add('rdy'); _ic.style.animation='none'; _ic.style.opacity='0'; }
+      var _done=false;
+      function _reveal(){ if(_done) return; if(_bi.naturalWidth>0){ _done=true; _bi.classList.add('rdy'); _ic.style.animation='none'; _ic.style.opacity='0'; } }
+      _bi.onload=_reveal; _bi.onerror=function(){ window.__bigErr(_bi); };
+      var _poll=setInterval(_reveal,100); setTimeout(function(){ clearInterval(_poll); },9000); _reveal();
     }
     ovb.scrollTop=0;
     cnt.textContent=(i+1)+' / '+SECS.length;
