@@ -238,7 +238,7 @@ body.lock{overflow:hidden}
   track.insertBefore(cl1,REAL[0]); track.appendChild(cl2);
   var sls=[].slice.call(track.children);
   function paint(){ sls.forEach(function(el,k){ el.classList.toggle('on',k===idx); }); }
-  function xFor(k){ var el=sls[k], cw=gal.clientWidth; var off=el.offsetLeft + track.offsetLeft - gal.offsetLeft; return cw/2 - (off + el.offsetWidth/2); }
+  function xFor(k){ var el=sls[k], cw=gal.clientWidth; var off=el.offsetLeft; return cw/2 - (off + el.offsetWidth/2); }
   function place(anim,k){
     if(typeof k==='number') idx=k;
     paint(); void track.offsetWidth;
