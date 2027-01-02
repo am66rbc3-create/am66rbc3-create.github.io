@@ -207,22 +207,24 @@ function failPage(title,msg,hint){
 }
 
 function pickNei(sections,catId,itemId){
+  /* الشكل المطلوب في الرسم: مصفوفة عناصر، كل عنصر فيه cat و sec */
   var out=[],seen={};
-  function push(it,cn){
+  function push(it,cn,sn){
     if(!it||it.id===itemId||seen[it.id]||out.length>=3) return;
-    seen[it.id]=1; out.push({i:it,c:cn});
+    seen[it.id]=1;
+    out.push({id:it.id,ar:it.ar,en:it.en,desc:it.desc,img:it.img,cat:cn,sec:sn});
   }
-  function scan(sections,onlyCat,skipCat){
+  function scan(onlyCat,skipCat){
     sections.forEach(function(s){
       (s.cats||[]).forEach(function(c){
         if(onlyCat&&c.id!==onlyCat) return;
         if(skipCat&&c.id===skipCat) return;
-        (c.items||[]).forEach(function(it){ push(it,c.ar); });
+        (c.items||[]).forEach(function(it){ push(it,c.ar,s.ar); });
       });
     });
   }
-  scan(sections,catId,null);          /* نفس الفئة */
-  if(out.length<3) scan(sections,null,catId);  /* نفس القسم والعوالم التانية */
+  scan(catId,null);                 /* نفس الفئة الأول */
+  if(out.length<3) scan(null,catId); /* وبعدين باقي الموسوعة */
   return out;
 }
 
