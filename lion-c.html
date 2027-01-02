@@ -248,14 +248,18 @@ body.lock{overflow:hidden}
   var sls=[].slice.call(track.children);
   var gcnt=document.getElementById('gcnt');
   function paint(){ sls.forEach(function(el,k){ el.classList.toggle('on',k===idx); el.classList.remove('k1','k2','k3'); var real=((k-1)%N+N)%N; if(real===1) el.classList.add('k1'); else if(real===2) el.classList.add('k2'); else if(real===3) el.classList.add('k3'); }); if(gcnt){ var r=((idx-1)%N+N)%N+1; gcnt.textContent=r+' / '+N; } }
-  function xFor(k){ var gw=gal.getBoundingClientRect().width; var sw=gw*0.18, aw=gw*0.67, g=12; var off = k<=idx ? k*(sw+g) : (idx*(sw+g) + aw + g + (k-idx-1)*(sw+g)); var w = (k===idx)?aw:sw; return gw/2 - (off + w/2); }
   function place(anim,k){
     if(typeof k==='number') idx=k;
-    paint(); void track.offsetWidth;
-    var x=xFor(idx);
-    track.style.transition=anim?'transform .42s cubic-bezier(.22,.61,.36,1)':'none';
+    paint();
+    var save=[];
+    sls.forEach(function(e){ save.push(e.style.transition); e.style.transition='none'; });
+    var tsave=track.style.transition; track.style.transition='none';
+    void track.offsetWidth;
+    var rg=gal.getBoundingClientRect(), ro=sls[idx].getBoundingClientRect();
+    var x=curX()+((rg.left+rg.width/2)-(ro.left+ro.width/2));
+    sls.forEach(function(e,j){ e.style.transition=save[j]; });
+    track.style.transition=anim?'transform .42s cubic-bezier(.22,.61,.36,1)':(tsave||'none');
     track.style.transform='translateX('+x+'px)';
-    if(!anim){ void track.offsetWidth; }
     if(anim){ moving=true; setTimeout(function(){ moving=false; if(idx===0){ idx=N; place(false); } else if(idx===N+1){ idx=1; place(false); } },440); }
   }
   function go(n,anim){ i=((n%N)+N)%N; place(anim!==false, i+1); }
