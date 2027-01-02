@@ -26,6 +26,10 @@ h1{font-family:"Amiri",serif;font-size:34px;margin:0 0 8px;line-height:1.2}
 .wcard em{display:inline-block;margin-top:8px;font-style:normal;font-size:11px;font-weight:800;color:var(--green);
  background:#E7EFE9;border:1px solid #C9DCD1;border-radius:999px;padding:3px 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
 </style></head><body>
 <header class="head">
   <p class="kicker">موسوعة العوالم</p>
@@ -43,5 +47,49 @@ f.addEventListener('input',function(){
     c.style.display=(!q||t.indexOf(q)>=0)?'':'none';
   });
 });
+</script>
+<footer class="sfoot"><div class="in">
+  <div><h5>الموسوعة</h5>
+    <a href="https://am66rbc3-create.github.io/">الرئيسية</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">فهرس العوالم</a>
+    <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة</a>
+    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
+    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
+  </div>
+  <div><h5>تصفح</h5>
+    <a href="https://am66rbc3-create.github.io/films.html">أفلام وثائقية</a>
+    <a href="https://am66rbc3-create.github.io/w/space/">عالم الفضاء</a>
+    <a href="https://am66rbc3-create.github.io/w/egypt/">الحضارة المصرية</a>
+    <a href="https://am66rbc3-create.github.io/item.html?w=egypt&amp;id=Q635">عنصر مختار</a>
+  </div>
+  <div><h5>عن الموسوعة</h5>
+    <a href="https://am66rbc3-create.github.io/#about">عن الموسوعة</a>
+    <a href="https://am66rbc3-create.github.io/#method">منهجية المصادر</a>
+    <a href="https://am66rbc3-create.github.io/#images">سياسة الصور</a>
+    <a href="https://am66rbc3-create.github.io/sitemap.xml">خريطة الموقع</a>
+  </div>
+  <div><h5>المصادر</h5>
+    <a href="https://www.wikidata.org" target="_blank" rel="noopener">ويكي بيانات</a>
+    <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز</a>
+    <a href="https://ar.wikipedia.org" target="_blank" rel="noopener">ويكيبيديا العربية</a>
+  </div>
+  <div><h5>الأرقام</h5>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">٣٨ عالم</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">٢١٬٨٤٤ عنصر</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">٦ عائلات</a>
+  </div>
+  <div class="cr">موسوعة العوالم — بيانات من ويكي بيانات وويكيميديا كومنز. الصور برخص حرة، والمصوّر والرخصة تحت كل صورة.</div>
+</div></footer><script>
+(function(){
+  var sel='h2.sec,.en,.wc,.fm,.pcard,.gal figure,.nei button';
+  var els=[].slice.call(document.querySelectorAll(sel));
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('on');}); return; }
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } });
+  },{rootMargin:'0px 0px -30px 0px',threshold:0.04});
+  els.forEach(function(e,k){ e.classList.add('rv'); e.style.transitionDelay=Math.min((k%3)*50,150)+'ms'; io.observe(e); });
+  setTimeout(function(){ els.forEach(function(e){ e.classList.add('on'); }); },2600);
+})();
 </script>
 </body></html>

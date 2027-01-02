@@ -13,7 +13,7 @@ body{font-family:"Cairo",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.75
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .hero{position:relative;min-height:min(72vh,600px);display:flex;align-items:flex-end;overflow:hidden;background:#0B0F0C}
-.hero .ph{position:absolute;inset:0;background:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg/500px-Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail') center 42%/cover no-repeat;transform:scale(1.06)}
+.hero .ph{position:absolute;inset:0;background:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._01.jpg/960px-%2B146%2C6_Meter_hoch_war_urspr%C3%BCnglich_die_Cheopspyramide._01.jpg') center 42%/cover no-repeat;transform:scale(1.06)}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,12,.72) 0%,rgba(10,15,12,.35) 38%,rgba(10,15,12,.93) 100%)}
 .hero .in{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:60px 18px 34px;width:100%;color:#fff}
 .kick{font-size:12px;font-weight:800;letter-spacing:.09em;color:#E8C979;margin:0 0 10px}
@@ -40,8 +40,8 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
 .en:hover .im img{transform:scale(1.06)}
 .en::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,16,.15),rgba(10,20,16,.88))}
 .en .tx{position:relative;z-index:2;padding:16px;color:#fff}
-.en .tx b{display:block;font-size:18px;font-weight:900;margin-bottom:4px}
-.en .tx i{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.6}
+.en .tx b{display:block;font-size:18px;font-weight:900;margin:0 0 7px;line-height:1.35}
+.en .tx i{display:block;font-style:normal;font-size:12.5px;color:rgba(255,255,255,.86);line-height:1.65;margin:0}
 .en .tx em{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-style:normal;font-size:12px;font-weight:900;color:#E8C979}
 .worlds{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:820px){.worlds{grid-template-columns:repeat(3,1fr)}}
@@ -63,6 +63,10 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
 .fam a{display:inline-block;font-size:11.5px;font-weight:800;color:#3D463F;background:#F4F0E3;border:1px solid var(--line);
  padding:3px 10px;border-radius:999px;margin:0 0 5px 5px}
 .fam a:hover{background:#EDE7D6}
+
+.rv{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -89,7 +93,8 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
 #smenu a i{font-style:normal;color:#B78B3C}
 .sfoot{background:#123A2E;color:#EFE9D8;margin-top:34px}
 .sfoot .in{max-width:1080px;margin:0 auto;padding:28px 16px 30px;display:grid;gap:22px;grid-template-columns:1fr 1fr}
-@media(min-width:800px){.sfoot .in{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:800px){.sfoot .in{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:600px) and (max-width:799px){.sfoot .in{grid-template-columns:repeat(3,1fr)}}
 .sfoot h5{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:#B7C4B9;font-weight:800}
 .sfoot a{display:block;color:#EFE9D8;text-decoration:none;font-size:13px;font-weight:700;padding:4px 0}
 .sfoot a:hover{color:#F2D68A}
@@ -150,6 +155,15 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
   <h2 class="sec">العائلات الست</h2>
   <p class="lede">٣٨ عالم مقسّمين على ٦ عائلات كبرى.</p>
   <div class="fams"><div class="fam" style="--c:#2F6B4F"><b>الطبيعة</b><span>6 عوالم</span><a href="https://am66rbc3-create.github.io/w/animal/">الحيوان</a><a href="https://am66rbc3-create.github.io/w/plants/">النبات</a><a href="https://am66rbc3-create.github.io/w/water/">الماء والأنهار</a><a href="https://am66rbc3-create.github.io/w/lakes/">البحيرات</a><a href="https://am66rbc3-create.github.io/w/climate/">المناخ والطقس</a><a href="https://am66rbc3-create.github.io/w/earth/">الأرض والجيولوجيا</a></div><div class="fam" style="--c:#1D3F7A"><b>الكون والعلوم</b><span>5 عوالم</span><a href="https://am66rbc3-create.github.io/w/space/">الفضاء</a><a href="https://am66rbc3-create.github.io/w/physics/">الفيزياء</a><a href="https://am66rbc3-create.github.io/w/chemistry/">الكيمياء</a><a href="https://am66rbc3-create.github.io/w/math/">الرياضيات</a><a href="https://am66rbc3-create.github.io/w/energy/">الطاقة</a></div><div class="fam" style="--c:#A8503F"><b>الإنسان والجسم</b><span>6 عوالم</span><a href="https://am66rbc3-create.github.io/w/body/">جسم الإنسان</a><a href="https://am66rbc3-create.github.io/w/medicine/">الطب</a><a href="https://am66rbc3-create.github.io/w/food/">المطبخ والأكل</a><a href="https://am66rbc3-create.github.io/w/sport/">الرياضة</a><a href="https://am66rbc3-create.github.io/w/sport2/">رياضة ٢ — الأبطال</a><a href="https://am66rbc3-create.github.io/w/venues/">الملاعب والمنشآت الرياضية</a></div><div class="fam" style="--c:#1F5A68"><b>التقنية</b><span>5 عوالم</span><a href="https://am66rbc3-create.github.io/w/tech/">الإلكترونيات</a><a href="https://am66rbc3-create.github.io/w/computing/">الحوسبة</a><a href="https://am66rbc3-create.github.io/w/ai/">الذكاء الاصطناعي</a><a href="https://am66rbc3-create.github.io/w/software/">البرمجيات والذكاء الاصطناعي</a><a href="https://am66rbc3-create.github.io/w/transport/">النقل والمركبات</a></div><div class="fam" style="--c:#8A6A12"><b>الحضارة والفن</b><span>11 عوالم</span><a href="https://am66rbc3-create.github.io/w/egypt/">الحضارة المصرية</a><a href="https://am66rbc3-create.github.io/w/islamic/">الحضارة الإسلامية</a><a href="https://am66rbc3-create.github.io/w/history/">التاريخ</a><a href="https://am66rbc3-create.github.io/w/religion/">الأديان والمقدسات</a><a href="https://am66rbc3-create.github.io/w/philosophy/">الفلسفة</a><a href="https://am66rbc3-create.github.io/w/literature/">الأدب</a><a href="https://am66rbc3-create.github.io/w/art/">الفن</a><a href="https://am66rbc3-create.github.io/w/music/">الموسيقى</a><a href="https://am66rbc3-create.github.io/w/museum/">تحف المتاحف</a><a href="https://am66rbc3-create.github.io/w/books/">الكتب</a><a href="https://am66rbc3-create.github.io/w/buildings/">العمارة والمباني</a></div><div class="fam" style="--c:#6B4A7A"><b>الحياة والمجتمع</b><span>5 عوالم</span><a href="https://am66rbc3-create.github.io/w/money/">الاقتصاد</a><a href="https://am66rbc3-create.github.io/w/fashion/">الأزياء</a><a href="https://am66rbc3-create.github.io/w/home/">البيت والحياة اليومية</a><a href="https://am66rbc3-create.github.io/w/weapons/">الأسلحة والتاريخ العسكري</a><a href="https://am66rbc3-create.github.io/w/military/">الجيوش والوحدات</a></div></div>
+
+  <h2 class="sec" id="about">عن الموسوعة</h2>
+  <p class="lede">موسوعة عربية للعوالم: <b>٣٨ عالم</b> و<b>٢١٬٨٤٤ عنصر</b> — من الكواكب للأهرامات للفلسفة. كل عنصر له صفحة كاملة: صورة، وصف، أرقام، ومصادر مفتوحة. المحتوى عربي بالكامل، وكل رقم في الموقع متولّد من ملفات البيانات نفسها، مش مكتوب بالإيد.</p>
+
+  <h2 class="sec" id="method">منهجية المصادر</h2>
+  <p class="lede">كل عنصر بيبدأ من <b>ويكي بيانات</b> بمعرّفه (زي Q2 للأرض)، والصورة من <b>ويكيميديا كومنز</b>، والنص من <b>ويكيبيديا العربية</b>. مفيش عنصر في الموسوعة من غير معرّف ويكي بيانات تشوفه بنفسك من صفحته. العناصر مقسّمة عوالم وفئات، وعدد عناصر كل عالم هو عدد عناصره في ملف بياناته — مش رقم تقديري.</p>
+
+  <h2 class="sec" id="images">سياسة الصور</h2>
+  <p class="lede">كل صورة برخصة حرة من ويكيميديا كومنز، وتحت كل صورة اسم المصوّر والرخصة ولينك صفحة الملف الأصلية على كومنز. الموسوعة مش بتستضيف صور — بتقراها من كومونز مباشرة، فلو صورة اختفت فده معناه إن الملف نفسه اتغيّر هناك.</p>
 </div>
 
 <footer class="sfoot"><div class="in">
@@ -157,11 +171,20 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
     <a href="https://am66rbc3-create.github.io/">الرئيسية</a>
     <a href="https://am66rbc3-create.github.io/worlds-index.html">فهرس العوالم</a>
     <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة</a>
+    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
+    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
   </div>
   <div><h5>تصفح</h5>
-    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
     <a href="https://am66rbc3-create.github.io/films.html">أفلام وثائقية</a>
-    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
+    <a href="https://am66rbc3-create.github.io/w/space/">عالم الفضاء</a>
+    <a href="https://am66rbc3-create.github.io/w/egypt/">الحضارة المصرية</a>
+    <a href="https://am66rbc3-create.github.io/item.html?w=egypt&amp;id=Q635">عنصر مختار</a>
+  </div>
+  <div><h5>عن الموسوعة</h5>
+    <a href="https://am66rbc3-create.github.io/#about">عن الموسوعة</a>
+    <a href="https://am66rbc3-create.github.io/#method">منهجية المصادر</a>
+    <a href="https://am66rbc3-create.github.io/#images">سياسة الصور</a>
+    <a href="https://am66rbc3-create.github.io/sitemap.xml">خريطة الموقع</a>
   </div>
   <div><h5>المصادر</h5>
     <a href="https://www.wikidata.org" target="_blank" rel="noopener">ويكي بيانات</a>
@@ -176,5 +199,18 @@ p.lede{color:#5A544B;font-size:14px;margin:0 0 16px}
   <div class="cr">موسوعة العوالم — بيانات من ويكي بيانات وويكيميديا كومنز. الصور برخص حرة، والمصوّر والرخصة تحت كل صورة.</div>
 </div></footer>
 
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('h2.sec,.entries .en,.worlds .wc,.fams .fm,.hero .cap'));
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('on');}); return; }
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } });
+  },{rootMargin:'0px 0px -30px 0px',threshold:0.04});
+  els.forEach(function(e,k){ e.classList.add('rv'); e.style.transitionDelay=Math.min((k%3)*50,150)+'ms'; io.observe(e); });
+  setTimeout(function(){ els.forEach(function(e){ e.classList.add('on'); }); },2600);
+})();
+</script>
 </body>
 </html>

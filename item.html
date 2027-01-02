@@ -86,7 +86,15 @@ h2.sec span{font-size:11px;color:var(--muted);font-weight:700}
 #lb .nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
 #lb .x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
 .gal figure img{cursor:zoom-in}
+
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.share button,.share a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-weight:800;font-size:13px;text-decoration:none;cursor:pointer}
+.share button:active,.share a:active{transform:scale(.97)}
+.share button.done{background:#EFF2E4;border-color:#D6DDC2;color:var(--olive)}
 .noimg{background:#EDE7D6;border:1px dashed #D9CDB0;border-radius:14px;padding:26px 18px;text-align:center;color:#4A544C;font-weight:700;font-size:14px}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -157,7 +165,7 @@ h2.sec span{font-size:11px;color:var(--muted);font-weight:700}
 <button id="lbn" aria-label="التالي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
 <img id="lbi" src="" alt=""><div class="cap" id="lbc"></div></div><div id="sheet"><div class="box"><div class="xh"><h3 id="sh-t"></h3><button class="cl" id="sh-c">✕</button></div><div id="sh-b"></div></div></div>
 <script>
-var WNAME={"animal": "الحيوان", "plants": "النبات", "space": "الفضاء", "earth": "الأرض والجيولوجيا", "body": "جسم الإنسان", "tech": "الإلكترونيات", "water": "الماء والأنهار", "climate": "المناخ والطقس", "energy": "الطاقة", "transport": "النقل والمركبات", "weapons": "الأسلحة والتاريخ العسكري", "food": "المطبخ والأكل", "sport": "الرياضة", "egypt": "الحضارة المصرية", "buildings": "العمارة والمباني", "art": "الفن", "music": "الموسيقى", "literature": "الأدب", "history": "التاريخ", "religion": "الأديان والمقدسات", "philosophy": "الفلسفة", "math": "الرياضيات", "physics": "الفيزياء", "chemistry": "الكيمياء", "medicine": "الطب", "money": "الاقتصاد", "computing": "الحوسبة", "ai": "الذكاء الاصطناعي", "military": "الجيوش والوحدات", "fashion": "الأزياء", "home": "البيت والحياة اليومية", "islamic": "الحضارة الإسلامية", "software": "البرمجيات والذكاء الاصطناعي", "venues": "الملاعب والمنشآت الرياضية", "museum": "تحف المتاحف", "books": "الكتب", "lakes": "البحيرات", "sport2": "رياضة ٢ — الأبطال"};
+var WNAME={"animal": ["الحيوان", 54], "plants": ["النبات", 1243], "space": ["الفضاء", 1862], "earth": ["الأرض والجيولوجيا", 1198], "body": ["جسم الإنسان", 346], "tech": ["الإلكترونيات", 433], "water": ["الماء والأنهار", 682], "climate": ["المناخ والطقس", 327], "energy": ["الطاقة", 188], "transport": ["النقل والمركبات", 1379], "weapons": ["الأسلحة والتاريخ العسكري", 1470], "food": ["المطبخ والأكل", 1005], "sport": ["الرياضة", 398], "egypt": ["الحضارة المصرية", 783], "buildings": ["العمارة والمباني", 543], "art": ["الفن", 726], "music": ["الموسيقى", 460], "literature": ["الأدب", 53], "history": ["التاريخ", 713], "religion": ["الأديان والمقدسات", 574], "philosophy": ["الفلسفة", 655], "math": ["الرياضيات", 460], "physics": ["الفيزياء", 660], "chemistry": ["الكيمياء", 89], "medicine": ["الطب", 203], "money": ["الاقتصاد", 149], "computing": ["الحوسبة", 222], "ai": ["الذكاء الاصطناعي", 223], "military": ["الجيوش والوحدات", 222], "fashion": ["الأزياء", 264], "home": ["البيت والحياة اليومية", 601], "islamic": ["الحضارة الإسلامية", 1128], "software": ["البرمجيات والذكاء الاصطناعي", 257], "venues": ["الملاعب والمنشآت الرياضية", 294], "museum": ["تحف المتاحف", 600], "books": ["الكتب", 527], "lakes": ["البحيرات", 579], "sport2": ["رياضة ٢ — الأبطال", 274]};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function nf(n){return (n||0).toLocaleString('en-US').replace(/,/g,'٬');}
 function qurl(id){return 'https://www.wikidata.org/wiki/'+id;}
@@ -184,13 +192,21 @@ function imgTag(u,px,cls,alt,fb){
 }
 
 var app=document.getElementById('app');
-/* ===== لودر العنصر: بيقرا ?w= و ?id= ويجيب العنصر من data/<w>.json ===== */
+/* ===== صفحة العنصر =====
+   بتقرا ?w= و ?id=. مفيش افتراضي على الأرض.
+   مرحلتين: فهرس خفيف data/ix/w-<w>.json للرسم الأول، وبعديه الملف الكامل للتفاصيل. */
 var PARAMS=new URLSearchParams(location.search);
 var W=(PARAMS.get('w')||'').trim();
 var ID=(PARAMS.get('id')||'').trim();
 var D=null;
-/* سهم اللينك الخارجي SVG — الحرف «↗» الصغير بيتقري كحرف غريب في الصفحة */
 var EXT='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-inline-start:4px"><path d="M8 16L16 8"/><path d="M10 8h6v6"/></svg>';
+var ICON_COPY='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+var ICON_WA='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.1.1-.3 0-.5l-.7-1.6c-.1-.3-.3-.3-.5-.3h-.5c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.5 1 2.7.1.2 1.7 2.7 4.2 3.6 2.1.8 2.5.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1z"/></svg>';
+
+function copyFallback(u){
+  try{ var t=document.createElement('textarea'); t.value=u; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
+    document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); }catch(e){}
+}
 
 function failPage(title,msg,hint){
   document.getElementById('app').innerHTML=
@@ -209,7 +225,6 @@ function failPage(title,msg,hint){
 }
 
 function pickNei(sections,catId,itemId){
-  /* الشكل المطلوب في الرسم: مصفوفة عناصر، كل عنصر فيه cat و sec */
   var out=[],seen={};
   function push(it,cn,sn){
     if(!it||it.id===itemId||seen[it.id]||out.length>=3) return;
@@ -225,9 +240,75 @@ function pickNei(sections,catId,itemId){
       });
     });
   }
-  scan(catId,null);                 /* نفس الفئة الأول */
-  if(out.length<3) scan(null,catId); /* وبعدين باقي الموسوعة */
+  scan(catId,null);
+  if(out.length<3) scan(null,catId);
   return out;
+}
+
+/* ---- الرسم الأول من الفهرس الخفيف: [ar, img, id, en, desc] ---- */
+function renderShell(list){
+  var idx=-1,k;
+  for(k=0;k<list.length;k++){ if(String(list[k][2])===ID){ idx=k; break; } }
+  if(idx<0) return false;
+  var row=list[idx], ar=row[0], img=row[1], en=row[3], desc=row[4];
+  var wname=(WNAME[W]&&WNAME[W][0])||W, wcount=(WNAME[W]&&WNAME[W][1])||0;
+  document.getElementById('app').innerHTML=
+    '<section class="hero">'+(img?imgTag(big(img,500),0,'',ar,img):'')+'<div class="veil"></div>'
+    +'<div class="cap"><p class="kicker">'+esc(wname)+'</p><h1>'+esc(ar)+'</h1>'
+    +'<p class="sub">'+esc(en||'')+'</p></div></section>'
+    +'<div class="sheet"><p class="desc">'+esc(desc||'')+'</p>'
+    +'<div class="chips"><span class="chip gold">'+esc(wname)+'</span>'
+    +(wcount?'<span class="chip">'+nf(wcount)+' عنصر في '+esc(wname)+'</span>':'')
+    +'<span class="chip olive">'+esc(ID)+'</span></div>'
+    +'<div class="skel" id="hyd">بنجهّز التفاصيل والصور…</div></div>';
+  document.title=ar+' — '+wname+' | موسوعة العوالم';
+  wireHero();
+  window.ITEM_SHELL={id:ID,ar:ar,bytes:1};
+  return true;
+}
+
+function hydrate(){
+  return fetch('data/'+encodeURIComponent(W)+'.json',{cache:'force-cache'}).then(function(r){
+    if(!r.ok) throw new Error('http '+r.status);
+    return r.json();
+  }).then(function(data){
+    var item=null,sec=null,cat=null;
+    (data.sections||[]).forEach(function(s){
+      (s.cats||[]).forEach(function(c){
+        (c.items||[]).forEach(function(it){ if(String(it.id)===ID){ item=it; sec=s; cat=c; } });
+      });
+    });
+    if(!item){
+      if(!window.ITEM_SHELL) failPage('العنصر مش موجود','مفيش عنصر بالمعرّف '+ID+' جوه عالم '+WNAME[W][0]+'. يمكن اللينك قديم أو العنصر اتشال.');
+      else { var h0=document.getElementById('hyd'); if(h0) h0.textContent='مفيش تفاصيل إضافية للعنصر ده.'; }
+      return;
+    }
+    if(data.ar) WNAME[W][0]=data.ar;
+    var wcount=data.count||0;
+    if(!wcount){ (data.sections||[]).forEach(function(s){ (s.cats||[]).forEach(function(c){ wcount+=(c.items||[]).length; }); }); }
+    D={item:item, sec:sec.ar, cat:cat.ar, w:W, wcount:wcount, catcount:(cat.items||[]).length,
+       facts:item.facts||[], long:item.long||'', ref:item.ref||'',
+       nei:pickNei(data.sections||[],cat.id,item.id)};
+    renderItem();
+    wireHero();
+    wireLightbox();
+    reveal();
+    window.ITEM_FULL={bytes:1};
+  }).catch(function(e){
+    if(!window.ITEM_SHELL){ failPage('العنصر مش موجود','مقدرناش نحمّل بيانات عالم '+WNAME[W][0]+' دلوقتي. جرّب تحديث الصفحة بعد شوية.'); }
+    else { var h=document.getElementById('hyd'); if(h) h.textContent='مقدرناش نحمّل باقي التفاصيل. جرّب تحديث الصفحة.'; }
+  });
+}
+
+function reveal(){
+  var els=[].slice.call(document.querySelectorAll('h2.sec,.gal figure,.nei button,.srcs a'));
+  if(!els.length) return;
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('on');}); return; }
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target); } });
+  },{rootMargin:'0px 0px -30px 0px',threshold:0.04});
+  els.forEach(function(e,k){ e.classList.add('rv'); e.style.transitionDelay=Math.min((k%3)*50,150)+'ms'; io.observe(e); });
+  setTimeout(function(){ els.forEach(function(e){ e.classList.add('on'); }); },2600);
 }
 
 function boot(){
@@ -239,32 +320,12 @@ function boot(){
     failPage('العالم مش موجود','مفيش عالم بالاسم ده في الموسوعة. اتأكد من الاسم أو ابدأ من فهرس العوالم.');
     return;
   }
-  fetch('data/'+encodeURIComponent(W)+'.json',{cache:'force-cache'}).then(function(r){
-    if(!r.ok) throw new Error('http '+r.status);
-    return r.json();
-  }).then(function(data){
-    var item=null,sec=null,cat=null;
-    (data.sections||[]).forEach(function(s){
-      (s.cats||[]).forEach(function(c){
-        (c.items||[]).forEach(function(it){ if(String(it.id)===ID){ item=it; sec=s; cat=c; } });
-      });
-    });
-    if(!item){
-      failPage('العنصر مش موجود','مفيش عنصر بالمعرّف '+ID+' جوه عالم '+WNAME[W]+'. يمكن اللينك قديم أو العنصر اتشال.');
-      return;
-    }
-    if(data.ar) WNAME[W]=data.ar;
-    var wcount=data.count||0;
-    if(!wcount){ (data.sections||[]).forEach(function(s){ (s.cats||[]).forEach(function(c){ wcount+=(c.items||[]).length; }); }); }
-    D={item:item, sec:sec.ar, cat:cat.ar, w:W, wcount:wcount, catcount:(cat.items||[]).length,
-       facts:item.facts||[], long:item.long||'', ref:item.ref||'',
-       nei:pickNei(data.sections||[],cat.id,item.id)};
-    renderItem();
-    wireHero();
-    wireLightbox();
-  }).catch(function(e){
-    failPage('العنصر مش موجود','مقدرناش نحمّل بيانات عالم '+WNAME[W]+' دلوقتي. جرّب تحديث الصفحة بعد شوية.');
-  });
+  fetch('data/ix/w-'+encodeURIComponent(W)+'.json',{cache:'force-cache'}).then(function(r){
+    return r.ok?r.json():null;
+  }).then(function(list){
+    if(!list || !renderShell(list)){ document.getElementById('app').innerHTML='<div class="skel">بنجهّز الصفحة…</div>'; }
+    return hydrate();
+  }).catch(function(){ return hydrate(); });
 }
 boot();
 
@@ -274,17 +335,19 @@ function renderItem(){
   var rawimgs=(it.imgs&&it.imgs.length?it.imgs.slice(0):(it.img?[it.img]:[])).filter(function(u){return !!u;});
   var imgs=rawimgs.map(function(u,k){return {u:big(u,500),fb:u,why:(k===0?'الصورة الرئيسية':'صورة إضافية للعنصر'),name:it.ar};});
   /* الجيران ليهم ورقتهم، مش جوه جاليري العنصر */
-  var crumbs='<div class="crumbs"><span>'+esc(WNAME[W]||W)+'</span><span>›</span><span>'+esc(me.s)+'</span><span>›</span><b>'+esc(me.c)+'</b></div>';
+  var crumbs='<div class="crumbs"><span>'+esc(WNAME[W][0]||W)+'</span><span>›</span><span>'+esc(me.s)+'</span><span>›</span><b>'+esc(me.c)+'</b></div>';
   var gal=imgs.map(function(g){ return '<figure>'+imgTag(g.u,0,'',g.name,g.fb)+'<figcaption><b>'+esc(g.name)+'</b> — '+esc(g.why)
     +'<a href="'+filePage(g.fb)+'" target="_blank" rel="noopener" style="display:block;margin-top:4px;color:var(--olive);font-weight:800;text-decoration:none">المصوّر والرخصة ←</a></figcaption></figure>'; }).join('');
   var neib=nei.map(function(x,k){ return '<button data-i="'+k+'"><span class="th">'+imgTag(x.i.img,0,'',x.i.ar)+'</span><span><b>'+esc(x.i.ar)+'</b><span>'+esc(x.c)+'</span></span></button>'; }).join('');
   app.innerHTML =
    '<section class="hero">'+(it.img?imgTag(big(it.img,500),0,'',it.ar,it.img):'')+'<div class="veil"></div>'
-   +'<div class="cap"><p class="kicker">'+esc(WNAME[W]||W)+'</p><h1>'+esc(it.ar)+'</h1>'
+   +'<div class="cap"><p class="kicker">'+esc(WNAME[W][0]||W)+'</p><h1>'+esc(it.ar)+'</h1>'
    +'<p class="sub">'+esc(it.en)+' · '+esc(me.c)+'</p></div></section>'
    +'<div class="sheet">'+crumbs+'<p class="desc">'+esc(it.desc||'')+'</p>'
-   +'<div class="chips"><span class="chip gold">'+esc(me.s)+'</span><span class="chip">'+nf(D.wcount)+' عنصر في '+esc(WNAME[W]||W)+'</span>'
+   +'<div class="chips"><span class="chip gold">'+esc(me.s)+'</span><span class="chip">'+nf(D.wcount)+' عنصر في '+esc(WNAME[W][0]||W)+'</span>'
    +'<a class="chip olive" href="'+qurl(it.id)+'" target="_blank" rel="noopener">المصدر '+esc(it.id)+'</a></div>'
+   +'<div class="share"><button type="button" id="shc">'+ICON_COPY+'<span>انسخ الرابط</span></button>'
+   +'<a id="shw" href="#" target="_blank" rel="noopener">'+ICON_WA+'<span>واتساب</span></a></div>'
    +'<dl class="data" style="margin:14px 0 0">'
    +(D.facts||[]).map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>';}).join('')
    +'<div><dt>الفئة</dt><dd>'+esc(me.c)+'</dd></div>'
@@ -310,6 +373,16 @@ function renderItem(){
       +'<p style="font-size:12px"><a href="'+qurl(x.i.id)+'" target="_blank" rel="noopener" style="color:var(--olive);font-weight:800">المصدر: ويكي بيانات '+esc(x.i.id)+' '+EXT+'</a></p>';
     sh.classList.add('on'); }); });
   sh.addEventListener('click',function(e){ if(e.target===sh||e.target.id==='sh-c') sh.classList.remove('on'); });
+  var shc=document.getElementById('shc');
+  if(shc) shc.addEventListener('click',function(){
+    var u=location.href, lab=shc.querySelector('span');
+    function done(){ shc.classList.add('done'); lab.textContent='اتنسخ'; setTimeout(function(){ shc.classList.remove('done'); lab.textContent='انسخ الرابط'; },1800); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(u).then(done,function(){ copyFallback(u); done(); });
+    } else { copyFallback(u); done(); }
+  });
+  var shw=document.getElementById('shw');
+  if(shw) shw.href='https://wa.me/?text='+encodeURIComponent(it.ar+' — '+(WNAME[W]||W)+'\n'+location.href);
   document.title=it.ar+' — '+me.c+' | موسوعة العوالم';
   window.ITEM_READY={id:it.id,ar:it.ar,imgs:imgs.length,nei:nei.length};
 }
@@ -347,11 +420,20 @@ function wireLightbox(){
     <a href="https://am66rbc3-create.github.io/">الرئيسية</a>
     <a href="https://am66rbc3-create.github.io/worlds-index.html">فهرس العوالم</a>
     <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة</a>
+    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
+    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
   </div>
   <div><h5>تصفح</h5>
-    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
     <a href="https://am66rbc3-create.github.io/films.html">أفلام وثائقية</a>
-    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
+    <a href="https://am66rbc3-create.github.io/w/space/">عالم الفضاء</a>
+    <a href="https://am66rbc3-create.github.io/w/egypt/">الحضارة المصرية</a>
+    <a href="https://am66rbc3-create.github.io/item.html?w=egypt&amp;id=Q635">عنصر مختار</a>
+  </div>
+  <div><h5>عن الموسوعة</h5>
+    <a href="https://am66rbc3-create.github.io/#about">عن الموسوعة</a>
+    <a href="https://am66rbc3-create.github.io/#method">منهجية المصادر</a>
+    <a href="https://am66rbc3-create.github.io/#images">سياسة الصور</a>
+    <a href="https://am66rbc3-create.github.io/sitemap.xml">خريطة الموقع</a>
   </div>
   <div><h5>المصادر</h5>
     <a href="https://www.wikidata.org" target="_blank" rel="noopener">ويكي بيانات</a>
