@@ -384,7 +384,7 @@ function renderItem(){
   var HERO = hu
     ? '<section class="hero" id="hero">'+imgTag(big(hu,960),0,'',it.ar,hu)+'<div class="veil"></div>'
       +'<div class="cap"><p class="kicker">'+esc(WNAME[W][0]||W)+'</p><h1>'+esc(it.ar)+'</h1>'
-      +'<p class="sub">'+esc(it.en)+' · '+esc(me.c)+'</p></div></section>'
+      +'<p class="sub">'+(it.en&&it.en!==it.ar?esc(it.en)+' · ':'')+esc(me.c)+'</p></div></section>'
     : '<section class="hero flat" id="hero"><div class="cap"><div class="hc">'+crumbs+'</div>'
       +'<h1>'+esc(it.ar)+(it.en&&it.en!==it.ar?' <span class="en">'+esc(it.en)+'</span>':'')+'</h1></div></section>';
   var gal=imgs.map(function(g){ return '<figure>'+imgTag(g.u,0,'',g.name,g.fb)+'<figcaption><b>'+esc(g.name)+'</b> — '+esc(g.why)
