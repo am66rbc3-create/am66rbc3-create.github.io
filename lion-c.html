@@ -268,8 +268,12 @@ body.lock{overflow:hidden}
   document.title=name+' — موسوعة العوالم';
   var hero=document.querySelector('.hero');
   var hi=hero?hero.querySelector('img'):null;
-  if(hi&&imgs.length){ hi.src=imgs[0]; hi.alt=name; hi.setAttribute('fetchpriority','high'); }
-  else if(hero){ hero.style.height='88px'; if(hi) hi.style.display='none'; }
+  if(hero&&imgs.length){
+    var _ni=document.createElement('img');
+    _ni.alt=name; _ni.loading='eager'; _ni.decoding='sync'; _ni.setAttribute('fetchpriority','high');
+    if(hi&&hi.parentNode){ hi.parentNode.replaceChild(_ni,hi); } else { hero.appendChild(_ni); }
+    _ni.src=imgs[0];
+  } else if(hero){ hero.style.height='88px'; if(hi) hi.style.display='none'; }
   var k1=document.getElementById('kick')||document.querySelector('.hero .kicker');
   if(k1) k1.textContent=(it.sci&&it.sci!==name)?it.sci:((it.en&&it.en!==name)?it.en:'');
   var h1=document.querySelector('.hero h1'); if(h1) h1.textContent=name;
@@ -280,7 +284,7 @@ body.lock{overflow:hidden}
     if(imgs.length>=2){
       for(var z=0;z<imgs.length;z++){
         var fg=document.createElement('figure'); fg.className='sl';
-        var im=document.createElement('img'); im.src=imgs[z]; im.alt=''; im.loading='eager'; im.decoding='async';
+        var im=document.createElement('img'); im.src=String(imgs[z]).replace('/1280px-','/500px-').replace('/960px-','/500px-'); im.alt=''; im.loading=(z<3?'eager':'lazy'); im.decoding='async';
         var cp=document.createElement('figcaption'); cp.textContent='';
         fg.appendChild(im); fg.appendChild(cp); tr.appendChild(fg);
       }
