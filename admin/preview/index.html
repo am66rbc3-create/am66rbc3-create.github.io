@@ -362,11 +362,11 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
   function renderKpis(d){
     var t=d.totals;
     var cards=[
-      {k:"WORLDS",v:t.worlds,u:"عالم منشور",a:"#00b4d8"},
-      {k:"CATEGORIES",v:t.categories,u:"فئة",a:"#a855f7"},
-      {k:"ITEMS",v:t.items,u:"عنصر ليه صفحة",a:"#00b4d8"},
-      {k:"ARABIC DESC",v:t.desc_pct+"٪",u:"العناصر بوصف عربي",a:"#e0b95a"},
-      {k:"PLANNED",v:t.planned_worlds,u:"عالم في الخطة",a:"#f43f5e"}
+      {k:"WORLDS",v:fmt(t.worlds),u:"عالم منشور",a:"#00b4d8"},
+      {k:"CATEGORIES",v:fmt(t.categories),u:"فئة",a:"#a855f7"},
+      {k:"ITEMS",v:fmt(t.items),u:"عنصر ليه صفحة",a:"#00b4d8"},
+      {k:"ARABIC DESC",v:pct(t.desc_pct),u:"العناصر بوصف عربي",a:"#e0b95a"},
+      {k:"PLANNED",v:fmt(t.planned_worlds),u:"عالم في الخطة",a:"#f43f5e"}
     ];
     $("kpis").innerHTML=cards.map(function(c){
       return '<div class="stat" style="--accent:'+c.a+'"><p class="k">'+c.k+'</p><div class="v">'+c.v+'</div><div class="u">'+c.u+'</div></div>';
