@@ -1,0 +1,297 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أفلام وثائقية — موسوعة العوالم</title>
+<style>
+:root{--bg:#FAF8F4;--card:#fff;--ink:#17140F;--muted:#5A544B;--line:#E3DCCB;--gold:#8A6A12;--olive:#4F5D28;--soft:#F1ECE0}
+*{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","SF Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.top{padding:26px 16px 10px;max-width:1080px;margin:0 auto}
+.top .kicker{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.06em;margin:0 0 6px}
+.top h1{font-size:clamp(24px,6.4vw,40px);margin:0 0 8px;line-height:1.2}
+.top p{color:var(--muted);margin:0;font-size:15px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;color:var(--muted)}
+.wsec{max-width:1080px;margin:0 auto;padding:22px 16px 4px}
+.wh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.wh h2{font-size:20px;margin:0}.wh span{font-size:12px;color:var(--muted);font-weight:800}
+.vgrid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:700px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.poster{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.poster:active img{transform:scale(1.03)}
+.play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;
+  text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.play::before{content:"";position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(10,8,4,.55);border:1px solid rgba(255,255,255,.5)}
+.play{z-index:2}
+.len{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(8,6,3,.78);color:#fff;font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;z-index:2}
+.vmeta{padding:11px 13px 14px}
+.vmeta h3{font-size:15px;margin:0 0 4px;line-height:1.35}
+.ch{font-size:12px;color:var(--olive);font-weight:800;margin:0 0 6px}
+.why{font-size:12px;color:var(--muted);margin:0;font-weight:700}
+iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+.foot{max-width:1080px;margin:26px auto 34px;padding:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.foot a{color:var(--olive);font-weight:800}
+</style></head><body>
+
+<style>
+.snav{position:sticky;top:0;z-index:80;background:rgba(246,241,228,.92);backdrop-filter:blur(10px);border-bottom:1px solid #D9CDB0}
+.snav .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.snav .logo{font-family:"Amiri",serif;font-size:19px;font-weight:700;color:#1E2A22;text-decoration:none;white-space:nowrap}
+.snav .logo:hover{color:#123A2E;text-decoration:underline}
+.snav .sp{flex:1}
+.snav .ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid #D9CDB0;background:#fff;display:grid;place-items:center;font-size:16px;color:#1E2A22;text-decoration:none;cursor:pointer}
+.snav .ic:active{transform:scale(.96)}
+.snav .desk{display:none;gap:2px}
+@media(min-width:900px){.snav .desk{display:flex}.snav .ic.menu{display:none}}
+.snav .desk a{padding:8px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#4A544C;text-decoration:none}
+.snav .desk a:hover{background:#EDE7D6;color:#1E2A22}
+#smenu{position:fixed;inset:0;background:rgba(18,26,22,.45);display:none;z-index:120}
+#smenu.on{display:block}
+#smenu .pane{position:absolute;inset:0 0 0 0;background:#F6F1E4;padding:16px;overflow:auto;animation:sl .25s ease both}
+@keyframes sl{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+#smenu h4{margin:0 0 12px;font-family:"Amiri",serif;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+#smenu .x{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #D9CDB0;background:#fff;font-size:16px;cursor:pointer}
+#smenu a{display:flex;align-items:center;justify-content:space-between;padding:15px 4px;border-bottom:1px solid #D9CDB0;font-size:16px;font-weight:700;color:#1E2A22;text-decoration:none}
+#smenu a i{font-style:normal;color:#B78B3C}
+.sfoot{background:#123A2E;color:#EFE9D8;margin-top:34px}
+.sfoot .in{max-width:1080px;margin:0 auto;padding:28px 16px 30px;display:grid;gap:22px;grid-template-columns:1fr 1fr}
+@media(min-width:800px){.sfoot .in{grid-template-columns:repeat(4,1fr)}}
+.sfoot h5{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:#B7C4B9;font-weight:800}
+.sfoot a{display:block;color:#EFE9D8;text-decoration:none;font-size:13px;font-weight:700;padding:4px 0}
+.sfoot a:hover{color:#F2D68A}
+.sfoot .cr{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;font-size:11.5px;color:#B7C4B9;font-weight:700}
+</style>
+<nav class="snav"><div class="in">
+  <a class="logo" href="https://am66rbc3-create.github.io/">موسوعة العوالم</a>
+  <span class="sp"></span>
+  <div class="desk">
+    <a href="https://am66rbc3-create.github.io/">الرئيسية</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">العوالم</a>
+    <a href="https://am66rbc3-create.github.io/search-lab.html">البحث</a>
+    <a href="https://am66rbc3-create.github.io/tree/">الشجرة</a>
+    <a href="https://am66rbc3-create.github.io/videos%20(2).html">أفلام</a>
+  </div>
+  <a class="ic" href="https://am66rbc3-create.github.io/search-lab.html" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  <button class="ic menu" id="smbtn" aria-label="القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+<div id="smenu"><div class="pane">
+  <h4>القائمة <button class="x" id="smx"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h4>
+  <a href="https://am66rbc3-create.github.io/">الرئيسية <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/worlds-index.html">فهرس العوالم <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/search-lab.html">البحث <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/videos%20(2).html">أفلام وثائقية <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/item-earth-v3.html">صفحة عنصر <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+</div></div>
+<script>
+(function(){
+  var b=document.getElementById('smbtn'),m=document.getElementById('smenu'),x=document.getElementById('smx');
+  if(b)b.addEventListener('click',function(){m.classList.add('on');document.body.style.overflow='hidden';});
+  if(x)x.addEventListener('click',function(){m.classList.remove('on');document.body.style.overflow='';});
+})();
+</script>
+
+<header class="top">
+  <p class="kicker">موسوعة العوالم · أفلام وثائقية</p>
+  <h1>لكل عالم فيلمه</h1>
+  <p>فيديوهات مضمّنة من يوتيوب الرسمي — كل واحد اتفحص إن تضمينه شغال فعلًا. مفيش تشغيل تلقائي.</p>
+  <div class="stats"><span class="pill">١٤ فيلم</span><span class="pill">٦ عوالم</span><span class="pill">كل التضمينات متفحّصة</span></div>
+</header>
+<section class="wsec"><div class="wh"><h2>الفضاء</h2><span>١٬٨٦٢ عنصر</span></div><div class="vgrid"><article class="vcard" data-id="wTNrwjhKNyw">
+  <button class="poster" aria-label="شغّل: رحلة في المجموعة الشمسية — وثائقي قصير">
+    <img loading="lazy" src="https://i.ytimg.com/vi/wTNrwjhKNyw/hqdefault.jpg" alt="رحلة في المجموعة الشمسية — وثائقي قصير">
+    <span class="play">▶</span>
+    <span class="len">١٥:٢١</span>
+  </button>
+  <div class="vmeta">
+    <h3>رحلة في المجموعة الشمسية — وثائقي قصير</h3>
+    <p class="ch">ما الفرق بين ؟</p>
+    <p class="why">عربي مبسّط · ١٥ دقيقة · مناسب للجوال</p>
+  </div>
+</article><article class="vcard" data-id="5z4Tl-g3OTY">
+  <button class="poster" aria-label="شغّل: A Journey around the Solar System">
+    <img loading="lazy" src="https://i.ytimg.com/vi/5z4Tl-g3OTY/hqdefault.jpg" alt="A Journey around the Solar System">
+    <span class="play">▶</span>
+    <span class="len">١:١٤:٤٢</span>
+  </button>
+  <div class="vmeta">
+    <h3>A Journey around the Solar System</h3>
+    <p class="ch">Kosmo</p>
+    <p class="why">قناة Kosmo · إنتاج بصري حديث · ساعة كاملة</p>
+  </div>
+</article><article class="vcard" data-id="YcmJP5p6kvA">
+  <button class="poster" aria-label="شغّل: A Journey to the Edge of the Solar System">
+    <img loading="lazy" src="https://i.ytimg.com/vi/YcmJP5p6kvA/hqdefault.jpg" alt="A Journey to the Edge of the Solar System">
+    <span class="play">▶</span>
+    <span class="len">٢:٣٦:٢٩</span>
+  </button>
+  <div class="vmeta">
+    <h3>A Journey to the Edge of the Solar System</h3>
+    <p class="ch">Kosmo</p>
+    <p class="why">الأشمل: من الأرض لحد حدود المنظومة</p>
+  </div>
+</article></div></section><section class="wsec"><div class="wh"><h2>الحضارة المصرية</h2><span>٧٨٣ عنصر</span></div><div class="vgrid"><article class="vcard" data-id="lXmlQqMn4Vs">
+  <button class="poster" aria-label="شغّل: الحضارة المصرية القديمة — التاريخ الكامل">
+    <img loading="lazy" src="https://i.ytimg.com/vi/lXmlQqMn4Vs/hqdefault.jpg" alt="الحضارة المصرية القديمة — التاريخ الكامل">
+    <span class="play">▶</span>
+    <span class="len">٥١:٠٦</span>
+  </button>
+  <div class="vmeta">
+    <h3>الحضارة المصرية القديمة — التاريخ الكامل</h3>
+    <p class="ch">وثائقي غمرة</p>
+    <p class="why">عربي · ٥١ دقيقة · يغطي المملكات الثلاث</p>
+  </div>
+</article><article class="vcard" data-id="7_gdEc1YVjI">
+  <button class="poster" aria-label="شغّل: مصر القديمة — حلقات مجمعة">
+    <img loading="lazy" src="https://i.ytimg.com/vi/7_gdEc1YVjI/hqdefault.jpg" alt="مصر القديمة — حلقات مجمعة">
+    <span class="play">▶</span>
+    <span class="len">١:٥٩:٥٢</span>
+  </button>
+  <div class="vmeta">
+    <h3>مصر القديمة — حلقات مجمعة</h3>
+    <p class="ch">عشوائيات</p>
+    <p class="why">أطول مرجع عربي متصل · ساعتين</p>
+  </div>
+</article><article class="vcard" data-id="CskfvgEItPA">
+  <button class="poster" aria-label="شغّل: The ENTIRE History of Egypt">
+    <img loading="lazy" src="https://i.ytimg.com/vi/CskfvgEItPA/hqdefault.jpg" alt="The ENTIRE History of Egypt">
+    <span class="play">▶</span>
+    <span class="len">١:٣٧:١٥</span>
+  </button>
+  <div class="vmeta">
+    <h3>The ENTIRE History of Egypt</h3>
+    <p class="ch">Beginning To Now</p>
+    <p class="why">إنتاج عالمي حديث · تسلسل زمني واضح</p>
+  </div>
+</article></div></section><section class="wsec"><div class="wh"><h2>الفن</h2><span>٧٢٦ عنصر</span></div><div class="vgrid"><article class="vcard" data-id="ElWG0_kjy_Y">
+  <button class="poster" aria-label="شغّل: Mona Lisa — Great Art Explained">
+    <img loading="lazy" src="https://i.ytimg.com/vi/ElWG0_kjy_Y/hqdefault.jpg" alt="Mona Lisa — Great Art Explained">
+    <span class="play">▶</span>
+    <span class="len">٣٢:٥٣</span>
+  </button>
+  <div class="vmeta">
+    <h3>Mona Lisa — Great Art Explained</h3>
+    <p class="ch">Great Art Explained</p>
+    <p class="why">شرح مركّز للوحة واحدة · نفس منهج صفحة العنصر</p>
+  </div>
+</article><article class="vcard" data-id="DtaVAml0WcQ">
+  <button class="poster" aria-label="شغّل: The Birth of Venus — Great Art Explained">
+    <img loading="lazy" src="https://i.ytimg.com/vi/DtaVAml0WcQ/hqdefault.jpg" alt="The Birth of Venus — Great Art Explained">
+    <span class="play">▶</span>
+    <span class="len">١٨:٣٢</span>
+  </button>
+  <div class="vmeta">
+    <h3>The Birth of Venus — Great Art Explained</h3>
+    <p class="ch">Great Art Explained</p>
+    <p class="why">نفس القناة على لوحة تانية · يثبت إن المنهج يتكرر</p>
+  </div>
+</article></div></section><section class="wsec"><div class="wh"><h2>الأسلحة</h2><span>١٬٤٧٠ عنصر</span></div><div class="vgrid"><article class="vcard" data-id="wrj-JztWjwo">
+  <button class="poster" aria-label="شغّل: Guns: The Evolution of Firearms">
+    <img loading="lazy" src="https://i.ytimg.com/vi/wrj-JztWjwo/hqdefault.jpg" alt="Guns: The Evolution of Firearms">
+    <span class="play">▶</span>
+    <span class="len">٤:١٧:٤٠</span>
+  </button>
+  <div class="vmeta">
+    <h3>Guns: The Evolution of Firearms</h3>
+    <p class="ch">LionHeart FilmWorks</p>
+    <p class="why">السلسلة الكاملة لتطور الأسلحة النارية</p>
+  </div>
+</article></div></section><section class="wsec"><div class="wh"><h2>المطبخ</h2><span>١٠٠٥ عنصر</span></div><div class="vgrid"><article class="vcard" data-id="Gjeogkc3clU">
+  <button class="poster" aria-label="شغّل: أكلات أصلها مصري">
+    <img loading="lazy" src="https://i.ytimg.com/vi/Gjeogkc3clU/hqdefault.jpg" alt="أكلات أصلها مصري">
+    <span class="play">▶</span>
+    <span class="len">٢٢:٤٢</span>
+  </button>
+  <div class="vmeta">
+    <h3>أكلات أصلها مصري</h3>
+    <p class="ch">القناة الأولى المصرية</p>
+    <p class="why">مصري مباشر · من مصر القديمة للنهارده</p>
+  </div>
+</article><article class="vcard" data-id="_xyb-0L9GyA">
+  <button class="poster" aria-label="شغّل: Cuisine and Culture in the Arab World">
+    <img loading="lazy" src="https://i.ytimg.com/vi/_xyb-0L9GyA/hqdefault.jpg" alt="Cuisine and Culture in the Arab World">
+    <span class="play">▶</span>
+    <span class="len">١:١١:١٤</span>
+  </button>
+  <div class="vmeta">
+    <h3>Cuisine and Culture in the Arab World</h3>
+    <p class="ch">Library of Congress</p>
+    <p class="why">سياق ثقافي أوسع للمطبخ العربي</p>
+  </div>
+</article></div></section><section class="wsec"><div class="wh"><h2>تحف المتاحف</h2><span>٦٠٠ عنصر</span></div><div class="vgrid"><article class="vcard" data-id="Cj00iZMQ4qk">
+  <button class="poster" aria-label="شغّل: جولة من داخل المتحف المصري قبل الافتتاح">
+    <img loading="lazy" src="https://i.ytimg.com/vi/Cj00iZMQ4qk/hqdefault.jpg" alt="جولة من داخل المتحف المصري قبل الافتتاح">
+    <span class="play">▶</span>
+    <span class="len">٢٥:١٧</span>
+  </button>
+  <div class="vmeta">
+    <h3>جولة من داخل المتحف المصري قبل الافتتاح</h3>
+    <p class="ch">Mohamed elhady محمد الهادي</p>
+    <p class="why">عربي · من جوّه القاعات</p>
+  </div>
+</article><article class="vcard" data-id="VHqlpwUSKCY">
+  <button class="poster" aria-label="شغّل: المتحف المصري الكبير — مصر بتكتب التاريخ">
+    <img loading="lazy" src="https://i.ytimg.com/vi/VHqlpwUSKCY/hqdefault.jpg" alt="المتحف المصري الكبير — مصر بتكتب التاريخ">
+    <span class="play">▶</span>
+    <span class="len">٢٥:٤٠</span>
+  </button>
+  <div class="vmeta">
+    <h3>المتحف المصري الكبير — مصر بتكتب التاريخ</h3>
+    <p class="ch">أحمد حمدي Ahmed Hamdy</p>
+    <p class="why">تغطية عربية · المتحف كحدث</p>
+  </div>
+</article><article class="vcard" data-id="M3g39UZpjnY">
+  <button class="poster" aria-label="شغّل: Inside The Grand Egyptian Museum">
+    <img loading="lazy" src="https://i.ytimg.com/vi/M3g39UZpjnY/hqdefault.jpg" alt="Inside The Grand Egyptian Museum">
+    <span class="play">▶</span>
+    <span class="len">٥٢:٠٥</span>
+  </button>
+  <div class="vmeta">
+    <h3>Inside The Grand Egyptian Museum</h3>
+    <p class="ch">Curtis Ryan Woodside</p>
+    <p class="why">الوثائقي الأشمل للمجموعة الكاملة</p>
+  </div>
+</article></div></section>
+
+<footer class="sfoot"><div class="in">
+  <div><h5>الموسوعة</h5>
+    <a href="https://am66rbc3-create.github.io/">الرئيسية</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">فهرس العوالم</a>
+    <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة</a>
+  </div>
+  <div><h5>تصفح</h5>
+    <a href="https://am66rbc3-create.github.io/search-lab.html">البحث</a>
+    <a href="https://am66rbc3-create.github.io/videos%20(2).html">أفلام وثائقية</a>
+    <a href="https://am66rbc3-create.github.io/item-earth-v3.html">صفحة عنصر</a>
+  </div>
+  <div><h5>المصادر</h5>
+    <a href="https://www.wikidata.org" target="_blank" rel="noopener">ويكي بيانات</a>
+    <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز</a>
+    <a href="https://ar.wikipedia.org" target="_blank" rel="noopener">ويكيبيديا العربية</a>
+  </div>
+  <div><h5>الأرقام</h5>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">٣٨ عالم</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">٢١٬٨٤٤ عنصر</a>
+    <a href="https://am66rbc3-create.github.io/item-earth-v3.html">٦ عائلات</a>
+  </div>
+  <div class="cr">موسوعة العوالم — بيانات من ويكي بيانات وويكيميديا كومنز. الصور برخص حرة، والمصوّر والرخصة تحت كل صورة.</div>
+</div></footer>
+
+<script>
+document.querySelectorAll('.vcard').forEach(function(c){
+  var b=c.querySelector('.poster'); if(!b) return;
+  b.addEventListener('click',function(){
+    var id=c.getAttribute('data-id');
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube.com/embed/'+id+'?rel=0';
+    f.title=b.getAttribute('aria-label')||'';
+    f.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    b.replaceWith(f);
+  });
+});
+</script>
+</body></html>
