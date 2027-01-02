@@ -358,7 +358,7 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
 
   function drawEnrTime(d){
     var e=d.enrichment||{}; var h=e.history||[];
-    var xs=h.map(function(p){ var q=String(p.t).split("T"); var hm=(q[1]||"00:00").split(":"); return fmt(hm[0])+":"+hm[1]; });
+    var xs=h.map(function(p){ var q=String(p.t).split("T"); var hm=(q[1]||"00:00").slice(0,5); return hm.replace(/[0-9]/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d];}); });
     var rates=h.map(function(p,i){
       if(i===0) return p.done||0;
       var a=new Date(h[i-1].t), b=new Date(p.t); var hrs=Math.max((b-a)/3600000,1/60);
