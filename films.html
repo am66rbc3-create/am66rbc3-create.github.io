@@ -20,6 +20,7 @@ a{color:inherit}
 @media(min-width:1000px){.vgrid{grid-template-columns:repeat(3,1fr)}}
 .vcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .poster{display:block;position:relative;width:100%;padding:0;border:0;background:#000;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
+@supports not (aspect-ratio:16/9){.poster{height:200px}}
 .poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
 .poster:active img{transform:scale(1.03)}
 .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:15px;
@@ -32,6 +33,7 @@ a{color:inherit}
 .ch{font-size:12px;color:var(--olive);font-weight:800;margin:0 0 6px}
 .why{font-size:12px;color:var(--muted);margin:0;font-weight:700}
 iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+@supports not (aspect-ratio:16/9){iframe{height:200px}}
 .foot{max-width:1080px;margin:26px auto 34px;padding:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 .foot a{color:var(--olive);font-weight:800}
 
@@ -107,7 +109,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
 </header>
 <section class="wsec"><div class="wh"><h2>الفضاء</h2><span>١٬٨٦٢ عنصر</span></div><div class="vgrid"><article class="vcard" data-id="wTNrwjhKNyw">
   <button class="poster" aria-label="شغّل: رحلة في المجموعة الشمسية — وثائقي قصير">
-    <img loading="lazy" src="https://i.ytimg.com/vi/wTNrwjhKNyw/hqdefault.jpg" alt="رحلة في المجموعة الشمسية — وثائقي قصير">
+    <img loading="eager" src="https://i.ytimg.com/vi/wTNrwjhKNyw/hqdefault.jpg" alt="رحلة في المجموعة الشمسية — وثائقي قصير">
     <span class="play">▶</span>
     <span class="len">١٥:٢١</span>
   </button>
@@ -118,7 +120,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
   </div>
 </article><article class="vcard" data-id="5z4Tl-g3OTY">
   <button class="poster" aria-label="شغّل: A Journey around the Solar System">
-    <img loading="lazy" src="https://i.ytimg.com/vi/5z4Tl-g3OTY/hqdefault.jpg" alt="A Journey around the Solar System">
+    <img loading="eager" src="https://i.ytimg.com/vi/5z4Tl-g3OTY/hqdefault.jpg" alt="A Journey around the Solar System">
     <span class="play">▶</span>
     <span class="len">١:١٤:٤٢</span>
   </button>
@@ -129,7 +131,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
   </div>
 </article><article class="vcard" data-id="YcmJP5p6kvA">
   <button class="poster" aria-label="شغّل: A Journey to the Edge of the Solar System">
-    <img loading="lazy" src="https://i.ytimg.com/vi/YcmJP5p6kvA/hqdefault.jpg" alt="A Journey to the Edge of the Solar System">
+    <img loading="eager" src="https://i.ytimg.com/vi/YcmJP5p6kvA/hqdefault.jpg" alt="A Journey to the Edge of the Solar System">
     <span class="play">▶</span>
     <span class="len">٢:٣٦:٢٩</span>
   </button>
@@ -140,7 +142,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
   </div>
 </article></div></section><section class="wsec"><div class="wh"><h2>الحضارة المصرية</h2><span>٧٨٣ عنصر</span></div><div class="vgrid"><article class="vcard" data-id="lXmlQqMn4Vs">
   <button class="poster" aria-label="شغّل: الحضارة المصرية القديمة — التاريخ الكامل">
-    <img loading="lazy" src="https://i.ytimg.com/vi/lXmlQqMn4Vs/hqdefault.jpg" alt="الحضارة المصرية القديمة — التاريخ الكامل">
+    <img loading="eager" src="https://i.ytimg.com/vi/lXmlQqMn4Vs/hqdefault.jpg" alt="الحضارة المصرية القديمة — التاريخ الكامل">
     <span class="play">▶</span>
     <span class="len">٥١:٠٦</span>
   </button>
@@ -151,7 +153,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
   </div>
 </article><article class="vcard" data-id="7_gdEc1YVjI">
   <button class="poster" aria-label="شغّل: مصر القديمة — حلقات مجمعة">
-    <img loading="lazy" src="https://i.ytimg.com/vi/7_gdEc1YVjI/hqdefault.jpg" alt="مصر القديمة — حلقات مجمعة">
+    <img loading="eager" src="https://i.ytimg.com/vi/7_gdEc1YVjI/hqdefault.jpg" alt="مصر القديمة — حلقات مجمعة">
     <span class="play">▶</span>
     <span class="len">١:٥٩:٥٢</span>
   </button>
@@ -162,7 +164,7 @@ iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
   </div>
 </article><article class="vcard" data-id="CskfvgEItPA">
   <button class="poster" aria-label="شغّل: The ENTIRE History of Egypt">
-    <img loading="lazy" src="https://i.ytimg.com/vi/CskfvgEItPA/hqdefault.jpg" alt="The ENTIRE History of Egypt">
+    <img loading="eager" src="https://i.ytimg.com/vi/CskfvgEItPA/hqdefault.jpg" alt="The ENTIRE History of Egypt">
     <span class="play">▶</span>
     <span class="len">١:٣٧:١٥</span>
   </button>
