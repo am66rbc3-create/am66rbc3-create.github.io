@@ -19,21 +19,23 @@ h1,h2{font-family:Amiri,serif}
 .hero .kicker{font-size:12px;font-weight:800;color:#F2D68A;margin:0 0 6px}
 .hero h1{font-size:clamp(28px,6vw,40px);margin:0 0 4px}
 .hero .sub{margin:0;font-size:14px;font-weight:700;color:rgba(255,255,255,.9)}
-.doc{position:absolute;left:24px;right:auto;bottom:24px;z-index:5;display:block;background:none;border:0;cursor:pointer;padding:0;width:150px}
-.doc .th{position:relative;display:block;width:150px;height:84px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(0,0,0,.45);background:#1b1b1b}
+.doc{position:absolute;left:24px;right:auto;bottom:24px;z-index:5;display:block;background:none;border:0;cursor:pointer;padding:0;width:120px}
+.doc .th{position:relative;display:block;width:120px;height:67px;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(0,0,0,.45);background:#1b1b1b}
 .doc .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .doc .th .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.5))}
 .doc .th .pl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:0;height:0;border-left:15px solid #fff;border-right:0;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:3px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.7))}
 .doc .lb{position:absolute;left:0;right:0;bottom:0;background:rgba(10,8,4,.62);color:#fff;font-size:10.5px;font-weight:800;text-align:center;padding:3px 0;letter-spacing:.2px}
 .doc:active .th{transform:scale(.96)}
-.gal{position:relative;overflow:hidden;background:transparent;margin:16px 0;padding:6px 0}
-.track{display:flex;gap:12px;direction:ltr;transition:transform .42s cubic-bezier(.22,.61,.36,1);will-change:transform;touch-action:pan-y}
-.sl{flex:0 0 auto;width:18%;height:clamp(200px,34vh,320px);min-width:0;margin:0;position:relative;border-radius:14px;overflow:hidden;opacity:.72;transform:scale(.94);transition:width .42s cubic-bezier(.22,.61,.36,1),opacity .42s ease,transform .42s cubic-bezier(.22,.61,.36,1);background:#0E1512}
-.sl.on{width:67%;opacity:1;transform:scale(1);box-shadow:0 10px 26px rgba(0,0,0,.18)}
-.sl img{width:100%;height:100%;object-fit:cover;display:block}
-.sl figcaption{position:absolute;bottom:0;left:0;right:0;padding:22px 12px 9px;color:#fff;font-size:12px;font-weight:700;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));opacity:0;transition:opacity .3s}
-.sl.on figcaption{opacity:1}
-.dots{display:none}
+.gal{margin:16px 0}
+.big{display:block;width:min(100%,520px);margin:0 auto;border-radius:16px;overflow:hidden;position:relative;background:#0E1512;transition:opacity .18s ease}
+.big img{width:100%;height:clamp(240px,42vh,420px);object-fit:cover;display:block}
+.big figcaption{position:absolute;bottom:0;left:0;right:0;padding:26px 14px 10px;color:#fff;font-size:12.5px;font-weight:700;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78))}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:12px 2px 4px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.th2{flex:0 0 auto;width:clamp(84px,15vw,190px);height:clamp(84px,15vw,190px);border:0;padding:0;border-radius:14px;overflow:hidden;cursor:pointer;background:#0E1512;opacity:.6;transition:transform .18s,box-shadow .18s,opacity .18s;scroll-snap-align:center}
+.th2 img{width:100%;height:100%;object-fit:cover;display:block}
+.th2.on{opacity:1;box-shadow:0 6px 18px rgba(0,0,0,.35);transform:scale(1.04)}
+.gal .nav{display:none}
 .gal .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:rgba(10,8,4,.5);color:#fff;font-size:18px;display:grid;place-items:center;z-index:4;cursor:pointer}
 .gal .nav.p{inset-inline-end:9px}.gal .nav.n{inset-inline-start:9px}
 h2.secs{font-size:22px;margin:18px 0 10px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -141,8 +143,8 @@ body.lock{overflow:hidden}
 <div class="cap"><p class="kicker">الثدييات · Panthera leo</p><h1>الأسد</h1><p class="sub">Lion · السنوريات · Q140</p></div>
 <button class="doc" type="button" id="doc" aria-label="شغّل الوثائقي"><span class="th"><img id="dth" alt="" src="https://i.ytimg.com/vi/rZNlrZp9s9g/hqdefault.jpg"><span class="sh"></span><span class="pl"></span><span class="lb">الوثائقي</span></span></button></section>
 <div class="wrap">
-  <div class="gal" id="gal"><div class="track" id="track"><figure class="sl"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/960px-Lion_in_masai_mara.jpg" alt="أسد ذكر في محمية ماساي مارا" loading="eager" decoding="async"><figcaption>أسد ذكر في محمية ماساي مارا</figcaption></figure><figure class="sl"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/960px-PZ_lion_pride.jpg" alt="زمرة أسود" loading="lazy" decoding="async"><figcaption>زمرة أسود</figcaption></figure><figure class="sl"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Okonjima_Lioness.jpg/960px-Okonjima_Lioness.jpg" alt="لبؤة في ناميبيا" loading="lazy" decoding="async"><figcaption>لبؤة في ناميبيا</figcaption></figure><figure class="sl"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/3M9A0210_result.jpg/960px-3M9A0210_result.jpg" alt="أسد يستريح" loading="lazy" decoding="async"><figcaption>أسد يستريح</figcaption></figure><figure class="sl"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/515A2522.jpg/960px-515A2522.jpg" alt="أسد في البرية" loading="lazy" decoding="async"><figcaption>أسد في البرية</figcaption></figure><figure class="sl"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg/960px-A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg" alt="زوج من الأسود الآسيوية" loading="lazy" decoding="async"><figcaption>زوج من الأسود الآسيوية</figcaption></figure><figure class="sl"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg/960px-African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg" alt="شبل أسد" loading="lazy" decoding="async"><figcaption>شبل أسد</figcaption></figure></div>
-    <button class="nav p" id="gp" aria-label="التالي">›</button><button class="nav n" id="gn" aria-label="السابق">‹</button></div>
+  <div class="gal" id="gal"><figure class="big" id="big"><img id="bigimg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/960px-Lion_in_masai_mara.jpg" alt=""><figcaption id="bigcap"></figcaption></figure><div class="strip" id="strip"><button class="th2" type="button" aria-label="أسد ذكر في محمية ماساي مارا"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/960px-Lion_in_masai_mara.jpg" alt="" loading="lazy"></button><button class="th2" type="button" aria-label="زمرة أسود"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/960px-PZ_lion_pride.jpg" alt="" loading="lazy"></button><button class="th2" type="button" aria-label="لبؤة في ناميبيا"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Okonjima_Lioness.jpg/960px-Okonjima_Lioness.jpg" alt="" loading="lazy"></button><button class="th2" type="button" aria-label="أسد يستريح"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/3M9A0210_result.jpg/960px-3M9A0210_result.jpg" alt="" loading="lazy"></button><button class="th2" type="button" aria-label="أسد في البرية"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/515A2522.jpg/960px-515A2522.jpg" alt="" loading="lazy"></button><button class="th2" type="button" aria-label="زوج من الأسود الآسيوية"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg/960px-A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg" alt="" loading="lazy"></button><button class="th2" type="button" aria-label="شبل أسد"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg/960px-African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg" alt="" loading="lazy"></button></div>
+    </div>
   <h2 class="secs">شرح الأسد<span>اضغط على أي قسم يفتح صفحة عائمة</span></h2>
   <button class="card" type="button" data-i="0"><span class="cth"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/960px-Lion_in_masai_mara.jpg" alt="أسد ذكر في محمية ماساي مارا" loading="lazy" decoding="async"></span><span class="ctx"><b>الوصف</b><i>الأسد أطول السنوريات جمعيها (عند الكتفين)، وثاني أثقل أعضاء الفصيلة بعد الببر. يمتلك الأسد فك و…</i></span><span class="cgo">›</span></button><button class="card" type="button" data-i="1"><span class="cth"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/960px-PZ_lion_pride.jpg" alt="زمرة أسود" loading="lazy" decoding="async"></span><span class="ctx"><b>التوزيع والموطن</b><i>تتواجد الأسود في إفريقيا بأراضي السفانا العشبيّة ذات أشجار السنط المتناثرة التي تلجأ إلى ظلالها…</i></span><span class="cgo">›</span></button><button class="card" type="button" data-i="2"><span class="cth"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Okonjima_Lioness.jpg/960px-Okonjima_Lioness.jpg" alt="لبؤة في ناميبيا" loading="lazy" decoding="async"></span><span class="ctx"><b>السلوك</b><i>الأسود لواحم مفترسة تُظهر شكلين من التنظيم الاجتماعي. فالبعض منها مقيم، يعيش في مجموعة عائلية ت…</i></span><span class="cgo">›</span></button><button class="card" type="button" data-i="3"><span class="cth"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/3M9A0210_result.jpg/960px-3M9A0210_result.jpg" alt="أسد يستريح" loading="lazy" decoding="async"></span><span class="ctx"><b>التغذية</b><i>الأسود حيوانات قويّة تصطاد عادةً في مجموعة منظمة وتختار فريسة واحدة محددة. إلا أنه لا يُعرف عنه…</i></span><span class="cgo">›</span></button><button class="card" type="button" data-i="4"><span class="cth"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg/960px-African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg" alt="شبل أسد" loading="lazy" decoding="async"></span><span class="ctx"><b>التكاثر</b><i>تكون معظم اللبؤات قد تناسلت وأنجبت قبل أن تبلغ أربع سنين من العمر، والأسود ليس لها موسم محدد لل…</i></span><span class="cgo">›</span></button><button class="card" type="button" data-i="5"><span class="cth"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg/960px-A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg" alt="زوج من الأسود الآسيوية" loading="lazy" decoding="async"></span><span class="ctx"><b>أرقامه</b><i>تعيش معظم الأسود اليوم في إفريقيا الشرقية والجنوبية، في جمهرات تتراجع أعدادها بشكل سريع، حيث يُ…</i></span><span class="cgo">›</span></button>
 </div>
@@ -229,50 +231,27 @@ body.lock{overflow:hidden}
     c.addEventListener('click',function(){ open(+c.getAttribute('data-i'),c); });
   });
   // معرض
-  var IMGS=[{"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/1920px-Lion_in_masai_mara.jpg", "a": "أسد ذكر في محمية ماساي مارا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/1920px-PZ_lion_pride.jpg", "a": "زمرة أسود"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Okonjima_Lioness.jpg/1920px-Okonjima_Lioness.jpg", "a": "لبؤة في ناميبيا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/3M9A0210_result.jpg/1920px-3M9A0210_result.jpg", "a": "أسد يستريح"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/515A2522.jpg/1920px-515A2522.jpg", "a": "أسد في البرية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg/1920px-A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg", "a": "زوج من الأسود الآسيوية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg/1920px-African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg", "a": "شبل أسد"}], gal=document.getElementById('gal'), track=document.getElementById('track');
-  var REAL=[].slice.call(track.children), N=REAL.length, i=0, idx=1;
-  var AUTO=3000, RESUME=6000, timer=null, resumeT=null, moving=false;
+  var IMGS=[{"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/960px-Lion_in_masai_mara.jpg", "a": "أسد ذكر في محمية ماساي مارا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/960px-PZ_lion_pride.jpg", "a": "زمرة أسود"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Okonjima_Lioness.jpg/960px-Okonjima_Lioness.jpg", "a": "لبؤة في ناميبيا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/3M9A0210_result.jpg/960px-3M9A0210_result.jpg", "a": "أسد يستريح"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/515A2522.jpg/960px-515A2522.jpg", "a": "أسد في البرية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg/960px-A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg", "a": "زوج من الأسود الآسيوية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg/960px-African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg", "a": "شبل أسد"}], i=0, big=document.getElementById('bigimg'), cap=document.getElementById('bigcap');
+  var strip=document.getElementById('strip'), ths=[].slice.call(strip.children);
+  var AUTO=3000, RESUME=6000, timer=null, resumeT=null;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // clones للّف المستمر
-  var cl1=REAL[N-1].cloneNode(true), cl2=REAL[0].cloneNode(true);
-  cl1.setAttribute('aria-hidden','true'); cl2.setAttribute('aria-hidden','true');
-  track.insertBefore(cl1,REAL[0]); track.appendChild(cl2);
-  var sls=[].slice.call(track.children);
-  function curX(){ var m=/translateX\((-?[\d.]+)px\)/.exec(track.style.transform); return m?parseFloat(m[1]):0; }
-  function slideW(){ return sls[1]?sls[1].getBoundingClientRect().width:0; }
-  function xFor(k){ var el=sls[k], cw=gal.clientWidth; return cw/2 - (el.offsetLeft + el.offsetWidth/2); }
-  function paint(){ sls.forEach(function(el,k){ el.classList.toggle('on',k===idx); }); }
-  function place(anim,k){
-    if(typeof k==='number') idx=k;
-    paint();
-    void track.offsetWidth;
-    var x=xFor(idx);
-    track.style.transition=anim?'':'none';
-    track.style.transform='translateX('+x+'px)';
-    if(!anim){ void track.offsetWidth; }
-    paint();
-    if(anim){
-      moving=true;
-      setTimeout(function(){
-        moving=false;
-        if(idx===0){ idx=N; place(false); }
-        else if(idx===N+1){ idx=1; place(false); }
-      },440);
-    }
+  function show(n,anim){
+    i=((n%IMGS.length)+IMGS.length)%IMGS.length;
+    if(anim){ big.style.opacity='0'; }
+    setTimeout(function(){
+      big.src=IMGS[i].u; big.alt=IMGS[i].a; cap.textContent=IMGS[i].a;
+      ths.forEach(function(t,k){ t.classList.toggle('on',k===i); });
+      big.style.opacity='1';
+    }, anim?150:0);
   }
-  function go(n,anim){ i=((n%N)+N)%N; place(anim!==false, i+1); }
-  function autoStart(){ if(reduce) return; autoStop(); timer=setInterval(function(){ if(!moving) go(i+1); },AUTO); }
+  function autoStart(){ if(reduce) return; autoStop(); timer=setInterval(function(){ show(i+1,true); },AUTO); }
   function autoStop(){ if(timer){ clearInterval(timer); timer=null; } }
   function touchStop(){ autoStop(); if(resumeT) clearTimeout(resumeT); resumeT=setTimeout(autoStart,RESUME); }
-  document.getElementById('gp').addEventListener('click',function(){ go(i+1); touchStop(); });
-  document.getElementById('gn').addEventListener('click',function(){ go(i-1); touchStop(); });
-  sls.forEach(function(el,k){ el.addEventListener('click',function(){ if(k!==idx){ var t=k-1; if(k===0) t=-1; if(k===N+1) t=N; go(t); touchStop(); } }); });
-  var sx=0, dx=0, drag=false, base=0, baseX=0;
-  track.addEventListener('touchstart',function(e){ drag=true; sx=e.touches[0].clientX; dx=0; base=i; autoStop(); baseX=curX(); },{passive:true});
-  track.addEventListener('touchmove',function(e){ if(!drag) return; dx=e.touches[0].clientX-sx; track.style.transition='none'; track.style.transform='translateX('+(baseX+dx)+'px)'; },{passive:true});
-  track.addEventListener('touchend',function(){ if(!drag) return; drag=false; if(Math.abs(dx)>slideW()*0.18){ go(base+(dx<0?1:-1)); } else { place(true); } touchStop(); });
-  window.addEventListener('resize',function(){ place(false); });
-  place(false); autoStart();
+  ths.forEach(function(t,k){ t.addEventListener('click',function(){ show(k,true); touchStop(); }); });
+  var sx=0;
+  strip.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; autoStop(); },{passive:true});
+  strip.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){ show(i+(dx<0?1:-1),true); } touchStop(); },{passive:true});
+  show(0,false); autoStart();
   // دخول المعرض مرة واحدة
   if(!reduce){
     sls.forEach(function(el,k){
