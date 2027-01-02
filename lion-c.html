@@ -234,6 +234,12 @@ body.lock{overflow:hidden}
     if(it.facts&&Object.keys(it.facts).length){ var f='<dl class="facts">'; for(var kk in it.facts){ f+='<div><dt>'+esc(kk)+'</dt><dd>'+esc(it.facts[kk])+'</dd></div>'; } f+='</dl>'; secs.push({t:'أرقامه',h:f}); }
     if((it.long||'').length>80) secs.push({t:'شرح موسّع',h:'<p>'+esc(it.long)+'</p>'});
   }
+  if(secs.length<3){
+    var have={}; for(var hh=0;hh<secs.length;hh++) have[secs[hh].t]=1;
+    if(!have['تعريف'] && (it.desc||'').length>40) secs.push({t:'تعريف',h:'<p>'+esc(it.desc)+'</p>'});
+    if(!have['أرقامه'] && it.facts && Object.keys(it.facts).length){ var f2='<dl class="facts">'; for(var kk2 in it.facts){ f2+='<div><dt>'+esc(kk2)+'</dt><dd>'+esc(it.facts[kk2])+'</dd></div>'; } f2+='</dl>'; secs.push({t:'أرقامه',h:f2}); }
+    if(!have['المزيد'] && (it.long||'').length>80) secs.push({t:'المزيد',h:'<p>'+esc(it.long)+'</p>'});
+  }
   var name=it.ar||it.en||it.id;
   window.__SECS=secs.map(function(s){ return {t:s.t,h:s.h,img:imgs[0]||'',alt:s.t}; });
   window.__IMGS=imgs.map(function(u){ return {u:u,a:''}; });
