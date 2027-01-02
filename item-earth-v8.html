@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صفحة العنصر — موسوعة العوالم</title>
+<style>
+:root{--bg:#FAF8F4;--card:#fff;--ink:#17140F;--muted:#5A544B;--line:#E3DCCB;--gold:#8A6A12;--olive:#4F5D28;--soft:#F1ECE0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);line-height:1.75;
+ font-family:"IBM Plex Sans Arabic","SF Arabic",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+.back{position:fixed;top:10px;inset-inline-start:10px;z-index:90;display:inline-flex;align-items:center;gap:7px;
+ padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.94);border:1px solid var(--line);
+ text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 2px 12px rgba(0,0,0,.14);backdrop-filter:blur(8px)}
+.back:active{transform:scale(.96)}
+/* hero — الصورة هي البطل */
+.hero{position:relative;height:min(78vh,640px);min-height:420px;background:#07090B;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background-image:var(--bg);background-size:cover;background-position:center;filter:blur(52px) brightness(.9) saturate(1.25);transform:scale(1.3);z-index:0;opacity:.9}
+.hero img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center 46%;transform:scale(1.08);transform-origin:center 46%}
+.hero .veil{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.78) 100%)}
+.hero .cap{position:absolute;z-index:3;inset-inline:0;bottom:0;padding:18px 18px 30px;color:#fff}
+.hero .kicker{font-size:12px;font-weight:800;letter-spacing:.05em;color:#F2D68A;margin:0 0 8px}
+.hero h1{font-size:clamp(26px,5.6vw,38px);line-height:1.18;margin:0 0 8px;letter-spacing:-.01em;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+.hero .sub{margin:0;color:rgba(255,255,255,.9);font-size:15px;font-weight:700}
+.sheet{margin:-24px 12px 0;position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;
+ padding:18px 16px;box-shadow:0 12px 34px rgba(30,24,10,.12);max-width:940px}
+@media(min-width:900px){.sheet{margin-inline:auto}}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 12px}
+.crumbs b{color:var(--ink)}
+.desc{color:var(--muted);font-size:16px;margin:0 0 14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:var(--soft);
+ border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--muted);text-decoration:none}
+.chip.gold{background:#FBF3DD;border-color:#E8D9AE;color:var(--gold)}
+.chip.olive{background:#EFF2E4;border-color:#D6DDC2;color:var(--olive)}
+.data{border-top:1px solid var(--line)}
+.data div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.data dt{color:var(--muted);font-weight:700;font-size:13px;margin:0}
+.data dd{margin:0;font-weight:800;font-size:13px;text-align:left}
+.wrap{max-width:940px;margin:0 auto;padding:0 12px}
+h2.sec{font-size:17px;margin:26px 0 10px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+h2.sec span{font-size:11px;color:var(--muted);font-weight:700}
+/* 3 صور — كل واحدة بسببها */
+.gal{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.gal figcaption{font-size:11.5px;color:var(--muted);font-weight:700;padding:8px 10px;line-height:1.5}
+.gal figcaption b{color:var(--ink)}
+/* جيران */
+.nei{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+@media(min-width:700px){.nei{grid-template-columns:repeat(3,1fr)}}
+.nei button{display:flex;align-items:center;gap:9px;text-align:right;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:8px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.nei button:active{transform:scale(.98)}
+.nei .th{width:52px;height:52px;flex:0 0 52px;border-radius:10px;overflow:hidden;background:var(--soft)}
+.nei .th img{width:100%;height:100%;object-fit:cover}
+.nei b{display:block;font-size:13px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nei span{font-size:11px;color:var(--muted);font-weight:700}
+.srcs{margin:28px 0 34px;padding-top:14px;border-top:1px solid var(--line)}
+.srcs a{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--olive);text-decoration:none;
+ padding:9px 0;border-bottom:1px dashed var(--line)}
+.srcs a:last-child{border:0}
+.srcs a i{font-style:normal;color:var(--muted);font-weight:700;font-size:11px;margin-inline-start:auto}
+.skel{padding:80px 16px;text-align:center;color:var(--muted);font-weight:800}
+#sheet{position:fixed;inset:0;background:rgba(20,16,8,.5);display:none;z-index:120;align-items:flex-end}
+#sheet.on{display:flex}
+#sheet .box{background:var(--bg);width:100%;max-height:84vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px 24px;animation:up .26s ease both}
+@keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+#sheet .xh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#sheet h3{margin:0;font-size:19px}
+#sheet .cl{background:#fff;border:1px solid var(--line);border-radius:99px;width:34px;height:34px;font-size:16px;cursor:pointer}
+#sheet img{width:100%;border-radius:12px;margin-bottom:10px}
+#sheet p{font-size:14px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#lb{position:fixed;inset:0;background:rgba(10,8,4,.94);display:none;z-index:200;align-items:center;justify-content:center;flex-direction:column}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:78vh;object-fit:contain;border-radius:8px}
+#lb .cap{color:#F6F1E4;font-size:13px;font-weight:700;margin-top:12px;text-align:center;padding:0 16px}
+#lb .cap a{color:#F2D68A}
+#lb .nav{position:absolute;inset-inline:0;top:50%;display:flex;justify-content:space-between;padding:0 12px;transform:translateY(-50%)}
+#lb .nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+#lb .x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.gal figure img{cursor:zoom-in}
+</style>
+</head>
+<body>
+<a class="back" href="https://am66rbc3-create.github.io/">→ رجوع</a>
+<main id="app"><div class="skel">بنجهّز الصفحة…</div></main>
+<div id="lb"><button class="x" id="lbx" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="nav"><button id="lbp" aria-label="السابق"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button id="lbn" aria-label="التالي"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+<img id="lbi" src="" alt=""><div class="cap" id="lbc"></div></div><div id="sheet"><div class="box"><div class="xh"><h3 id="sh-t"></h3><button class="cl" id="sh-c">✕</button></div><div id="sh-b"></div></div></div>
+<script>
+var ITEMDATA={"item": {"id": "Q2", "ar": "الأرض", "en": "Earth", "desc": "ثالث كواكب المجموعة الشمسية بُعدًا عن الشمس", "imgs": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Blue_Marble_%285052124705%29.jpg/330px-The_Blue_Marble_%285052124705%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "https://commons.wikimedia.org/wiki/Special:FilePath/Meteosat-12-fci-march-equinox-2025-noon.jpg?width=900", "https://upload.wikimedia.org/wikipedia/commons/2/25/645px-Tide_schematic.png", "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Banner-of-future%2Btomorrow-for-today.jpg/960px-Banner-of-future%2Btomorrow-for-today.jpg"], "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/The_Blue_Marble_%285052124705%29.jpg/330px-The_Blue_Marble_%285052124705%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}, "sec": "النظام الشمسي", "cat": "الكواكب", "w": "space", "wcount": 1862, "catcount": 9, "facts": [["القطر", "12,742 كم"], ["زمن الدوران", "365.26 يوم"], ["المسافة من الأرض", "0.0 كم"], ["يدور حول", "الشمس"], ["نوع الجسم", "كوكب داخلي"]], "long": "الأَرْض (رمزها: ) هي ثالث كواكب المجموعة الشمسية بعدًا عن الشمس بعد عطارد والزهرة، وتُعتبر من أكبر الكواكب الأرضية وخامس أكبر الكواكب في النظام الشمسي، وذلك من حيث قطرها وكتلتها، وهي أكثر كواكب النظام الشمسي كثافةً، ويُطلق على هذا الكوكب أيضًا اسم  العالم .\n\nتعتبر الأرض مسكنًا لملايين الأنواع  من الكائنات الحية، بما فيها الإنسان؛ وهي المكان الوحيد المعروف بوجود حياة عليه في الكون. تكونت الأرض منذ حوالي 4.54 مليار سنة، وقد ظهرت الحياة على سطحها بين حوالي 3,5 إلى 3,8 مليارات سنة مضت. ومنذ ذلك الحين أدى الغلاف الحيوي للأرض إلى تغير الغلاف الجوي والظروف غير الحيوية الموجودة على الكوكب، مما سمح بتكاثر الكائنات التي تعيش فقط في ظل وجود الأكسجين وتكوّن طبقة الأوزون، التي تعمل مع المجال المغناطيسي للأرض على حجب الإشعاعات الضارة، مما يسمح بوجود الحياة على سطح الأرض. تحجب طبقة الأوزون الأشعة فوق البنفسجية، ويعمل المجال المغناطيسي للأرض على إزاحة وإبعاد الجسيمات الأولية المشحونة القادمة من الشمس بس", "ref": "https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%A3%D8%B1%D8%B6", "nei": [{"ar": "المريخ", "en": "Mars", "desc": "كوكب ضمن المنظومة الشمسية وهو رابع الكواكب بُعدًا عن الشمس", "cat": "الكواكب", "sec": "النظام الشمسي", "id": "Q111", "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png/330px-Mars_-_August_30_2021_-_Flickr_-_Kevin_M._Gill.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}, {"ar": "الزهرة", "en": "Venus", "desc": "ثاني كواكب المجموعة الشمسية بُعدًا عن الشمس", "cat": "الكواكب", "sec": "النظام الشمسي", "id": "Q313", "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg/330px-PIA23791-Venus-RealAndEnhancedContrastViews-20200608_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}, {"ar": "عطارد", "en": "Mercury", "desc": "أصغر كواكب المجموعة الشمسية و أقربها إلى الشمس", "cat": "الكواكب", "sec": "النظام الشمسي", "id": "Q308", "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Mercury_in_color_-_Prockter07_centered.jpg/330px-Mercury_in_color_-_Prockter07_centered.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"}]};
+var W = (new URLSearchParams(location.search)).get('w') || 'space';
+var ID = (new URLSearchParams(location.search)).get('id') || 'Q2';
+var WNAME={space:'الفضاء',art:'الفن',egypt:'الحضارة المصرية',weapons:'الأسلحة',food:'المطبخ',museum:'تحف المتاحف',animal:'الحيوان',nature:'الطبيعة'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function nf(n){return (n||0).toLocaleString('en-US').replace(/,/g,'٬');}
+function qurl(id){return 'https://www.wikidata.org/wiki/'+id;}
+function big(u,px){
+  if(!u) return '';
+  if(u.indexOf('Special:FilePath')>=0){ return u.split('?')[0]+'?width='+px; }
+  if(u.indexOf('/thumb/')>=0){ return u.split('?')[0].replace(/\/\d+px-/,'/'+px+'px-'); }
+  return u.split('?')[0];
+}
+function filePage(u){
+  if(!u) return '';
+  try{
+    var name;
+    if(u.indexOf('Special:FilePath')>=0){ name=decodeURIComponent(u.split('Special:FilePath/')[1].split('?')[0]); }
+    else { var m=u.match(/\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//); name=m?decodeURIComponent(m[1]):decodeURIComponent(u.split('/').pop()); }
+    return 'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(name).replace(/%2F/g,'/');
+  }catch(e){ return 'https://commons.wikimedia.org'; }
+}
+function imgTag(u,px,cls,alt,fb){
+  var hi=big(u,px);
+  var fbUrl=(fb||u);
+  var onerr="if(this.dataset.st==='1'){this.style.visibility='hidden';var f=this.closest('figure');if(f){f.style.display='none';}}else{this.dataset.st='1';this.src='"+fbUrl+"';}";
+  return '<img'+(cls?' class="'+cls+'"':'')+' loading="lazy" src="'+hi+'" alt="'+esc(alt)+'" onerror="'+onerr+'">';
+}
+
+var app=document.getElementById('app');
+var D=ITEMDATA;
+(function(){
+  var it=D.item, me={s:D.sec,c:D.cat}, W=D.w, flat={length:D.wcount};
+  var nei=D.nei.map(function(x){return {i:x,c:x.cat,s:x.sec};});
+  var imgs=(it.imgs||[it.img]).map(function(u,k){return {u:big(u,500),fb:u,why:(k===0?'الصورة الرئيسية':'صورة إضافية للعنصر'),name:it.ar};});
+  /* الجيران ليهم ورقتهم، مش جوه جاليري العنصر */
+  var crumbs='<div class="crumbs"><span>'+esc(WNAME[W]||W)+'</span><span>›</span><span>'+esc(me.s)+'</span><span>›</span><b>'+esc(me.c)+'</b></div>';
+  var gal=imgs.map(function(g){ return '<figure>'+imgTag(g.u,0,'',g.name,g.fb)+'<figcaption><b>'+esc(g.name)+'</b> — '+esc(g.why)
+    +'<a href="'+filePage(g.fb)+'" target="_blank" rel="noopener" style="display:block;margin-top:4px;color:var(--olive);font-weight:800;text-decoration:none">المصوّر والرخصة ←</a></figcaption></figure>'; }).join('');
+  var neib=nei.map(function(x,k){ return '<button data-i="'+k+'"><span class="th">'+imgTag(x.i.img,0,'',x.i.ar)+'</span><span><b>'+esc(x.i.ar)+'</b><span>'+esc(x.c)+'</span></span></button>'; }).join('');
+  app.innerHTML =
+   '<section class="hero">'+imgTag(big(it.img,500),0,'',it.ar,it.img)+'<div class="veil"></div>'
+   +'<div class="cap"><p class="kicker">'+esc(WNAME[W]||W)+'</p><h1>'+esc(it.ar)+'</h1>'
+   +'<p class="sub">'+esc(it.en)+' · '+esc(me.c)+'</p></div></section>'
+   +'<div class="sheet">'+crumbs+'<p class="desc">'+esc(it.desc||'')+'</p>'
+   +'<div class="chips"><span class="chip gold">'+esc(me.s)+'</span><span class="chip">'+nf(D.wcount)+' عنصر في '+esc(WNAME[W]||W)+'</span>'
+   +'<a class="chip olive" href="'+qurl(it.id)+'" target="_blank" rel="noopener">المصدر '+esc(it.id)+'</a></div>'
+   +'<dl class="data" style="margin:14px 0 0">'
+   +(D.facts||[]).map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>';}).join('')
+   +'<div><dt>الفئة</dt><dd>'+esc(me.c)+'</dd></div>'
+   +'<div><dt>عدد عناصر الفئة</dt><dd>'+nf(D.catcount)+'</dd></div>'
+   +'<div><dt>عدد عناصر العالم</dt><dd>'+nf(D.wcount)+'</dd></div>'
+   +'</dl>'+(D.long?'<p class="desc" style="margin:14px 0 0;font-size:14px">'+esc(D.long)+'</p>':'')+'</div>'
+   +'<div class="wrap">'
+   +'<h2 class="sec">صور العنصر<span>'+imgs.length+' صور · كل واحدة ليها سبب</span></h2><div class="gal">'+gal+'</div>'
+   +'<h2 class="sec">عناصر جيران<span>اضغط على أي واحد</span></h2><div class="nei" id="nei">'+neib+'</div>'
+   +'<div class="srcs" id="srcs"><h2 class="sec" style="margin-top:0">المصادر</h2>'
+   +'<a href="'+qurl(it.id)+'" target="_blank" rel="noopener">ويكي بيانات — '+esc(it.id)+'<i>بيانات العنصر ↗</i></a>'
+   +'<a href="https://am66rbc3-create.github.io/data/'+W+'.json" target="_blank" rel="noopener">بيانات الموقع — data/'+W+'.json<i>'+nf(D.wcount)+' عنصر ↗</i></a>'
+   +'<a href="https://commons.wikimedia.org" target="_blank" rel="noopener">ويكيميديا كومنز<i>الصور والرخصة ↗</i></a>'
+   +(D.ref?'<a href="'+D.ref+'" target="_blank" rel="noopener">ويكيبيديا العربية<i>المقالة ↗</i></a>':'')
+   +'</div></div>';
+  var sh=document.getElementById('sheet');
+  document.querySelectorAll('#nei button').forEach(function(b){ b.addEventListener('click',function(){
+    var x=nei[+b.getAttribute('data-i')];
+    document.getElementById('sh-t').textContent=x.i.ar;
+    document.getElementById('sh-b').innerHTML=imgTag(big(x.i.img,330),0,'',x.i.ar,x.i.img)
+      +'<div class="chips"><span class="chip">'+esc(x.c)+'</span><span class="chip gold">'+esc(x.i.id)+'</span></div>'
+      +'<p>'+esc(x.i.desc||'—')+'</p>'
+      +'<p style="font-size:12px"><a href="'+qurl(x.i.id)+'" target="_blank" rel="noopener" style="color:var(--olive);font-weight:800">المصدر: ويكي بيانات '+esc(x.i.id)+' ↗</a></p>';
+    sh.classList.add('on'); }); });
+  sh.addEventListener('click',function(e){ if(e.target===sh||e.target.id==='sh-c') sh.classList.remove('on'); });
+  document.title=it.ar+' — '+me.c+' | موسوعة العوالم';
+  window.ITEM_READY={id:it.id,ar:it.ar,imgs:imgs.length,nei:nei.length};
+})();
+
+
+(function(){
+  var h=document.querySelector('.hero'), im=h&&h.querySelector('img');
+  if(!im) return;
+  function set(){ if(im.currentSrc||im.src){ h.style.setProperty('--bg','url("'+im.src+'")'); } }
+  set(); im.addEventListener('load',set);
+})();
+(function(){
+  var figs=[].slice.call(document.querySelectorAll('.gal figure'));
+  if(!figs.length) return;
+  var lb=document.getElementById('lb'), im=document.getElementById('lbi'), cap=document.getElementById('lbc'), i=0;
+  function show(k){
+    i=(k+figs.length)%figs.length;
+    var f=figs[i], s=f.querySelector('img'), c=f.querySelector('figcaption');
+    im.src=s.getAttribute('src'); im.alt=s.getAttribute('alt')||'';
+    cap.innerHTML=c?c.innerHTML:'';
+    lb.classList.add('on'); document.body.style.overflow='hidden';
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  figs.forEach(function(f,k){ f.querySelector('img').addEventListener('click',function(){ show(k); }); });
+  document.getElementById('lbx').addEventListener('click',close);
+  document.getElementById('lbp').addEventListener('click',function(e){ e.stopPropagation(); show(i-1); });
+  document.getElementById('lbn').addEventListener('click',function(e){ e.stopPropagation(); show(i+1); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(!lb.classList.contains('on'))return; if(e.key==='Escape')close(); if(e.key==='ArrowLeft')show(i+1); if(e.key==='ArrowRight')show(i-1); });
+})();
+</script>
+</body>
+</html>
