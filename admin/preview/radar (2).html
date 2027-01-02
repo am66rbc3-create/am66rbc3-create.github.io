@@ -193,7 +193,7 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
     </div>
     <div class="card wide">
       <h4>سرعة الإغناء عبر الوقت</h4>
-      <p class="tip">الخط = إجمالي المكتمل، والبار = كام عنصر خلص في الساعة. لو الخط واقف يبقى الشغل واقف</p>
+      <p class="tip">الأخضر = العناصر المكتملة، والسماوي = العناصر اللي عندها فيديو. لو الخطين واقفين يبقى الشغل واقف</p>
       <div class="chart" id="cEnrTime"></div>
     </div>
     <div class="card">
@@ -358,26 +358,26 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
 
   function drawEnrTime(d){
     var e=d.enrichment||{}; var h=e.history||[];
-    var xs=h.map(function(p){ var q=String(p.t).split("T"); var hm=(q[1]||"00:00").split(":"); return fmt(Number(hm[0]))+":"+fmt(Number(hm[1])); });
-    var rates=h.map(function(p,i){
-      if(i===0) return p.done||0;
-      var a=new Date(h[i-1].t), b=new Date(p.t); var hrs=Math.max((b-a)/3600000,1/60);
-      return Math.round((((p.done||0)-(h[i-1].done||0))/hrs)*10)/10;
-    });
+    function ar(x){ return String(x).replace(/[0-9]/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c];}); }
+    var xs=h.map(function(p){ var t=String(p.t).replace(/[+-]\d{2}:\d{2}$/,""); var hm=(t.split("T")[1]||"00:00").slice(0,5); return ar(hm); });
     chart("cEnrTime").setOption(Object.assign({},ANIM,{
       tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:CROSS,formatter:function(ps){
-        var i=ps[0].dataIndex; return "<b>"+xs[i]+"</b><br>إجمالي المكتمل: "+fmt(h[i].done)+"<br>السرعة: "+fmt(rates[i])+" عنصر/ساعة"; }}),
+        var i=ps[0].dataIndex; var r=h[i]||{};
+        return "<b>"+xs[i]+"</b><br>مكتمل: <b>"+fmt(r.done||0)+"</b><br>عندها فيديو: <b>"+fmt(r.vid||0)+"</b>"; }}),
       grid:{left:8,right:40,top:22,bottom:14,containLabel:true},
-      xAxis:Object.assign({type:"category",data:xs,boundaryGap:true,
+      xAxis:Object.assign({type:"category",data:xs,boundaryGap:false,
         axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,interval:0,hideOverlap:true}},AXIS),
-      yAxis:Object.assign({type:"value",minInterval:1,splitNumber:2,splitLine:GRIDL,
+      yAxis:Object.assign({type:"value",min:0,minInterval:1,splitNumber:3,splitLine:GRIDL,
         axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,margin:6,formatter:function(v){return fmt(Math.round(v));}}},AXIS),
-      series:[{name:"عناصر/ساعة",type:"bar",barWidth:10,
-        itemStyle:{borderRadius:[99,99,99,99],color:hexA(C.gold,.5)},
-        data:rates},
-        {name:"إجمالي المكتمل",type:"line",smooth:.3,symbol:"circle",symbolSize:6,showSymbol:true,
-         data:h.map(function(p){return p.done;}),
+      series:[
+        {name:"عناصر عندها فيديو",type:"line",smooth:.35,symbol:"circle",symbolSize:5,showSymbol:true,
+         data:h.map(function(p){return p.vid||0;}),
+         lineStyle:{width:2,color:C.cyan,shadowBlur:12,shadowColor:hexA(C.cyan,.5)},
+         itemStyle:{color:C.cyan,borderColor:C.panel,borderWidth:2}},
+        {name:"مكتمل",type:"line",smooth:.35,symbol:"circle",symbolSize:6,showSymbol:true,
+         data:h.map(function(p){return p.done||0;}),
          lineStyle:{width:2.5,color:C.mint,shadowBlur:16,shadowColor:hexA(C.mint,.55)},
+         itemStyle:{color:C.mint,borderColor:C.panel,borderWidth:2},
          areaStyle:{color:areaGrad(C.mint)},
          endLabel:{show:true,color:C.mint,fontFamily:"IBM Plex Mono",fontSize:11,formatter:function(p){return fmt(p.value);}}}]}));
   }
