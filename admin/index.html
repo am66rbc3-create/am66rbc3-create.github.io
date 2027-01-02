@@ -84,6 +84,16 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
   .chart{height:260px}.chart.tall{height:300px}
   .wrap{padding:14px 12px 50px}
 }
+.enrich{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.enrich h3{margin:0 0 2px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.enrich h3 em{font-style:normal;font-size:11px;font-weight:800;color:#1D7A6B;background:#F1EFE4;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.enrich .num{margin:10px 0 8px;font-family:"Amiri",serif;font-size:30px;line-height:1.2;color:#123A2E}
+.enrich .num span{font-family:"Cairo",sans-serif;font-size:14px;color:var(--muted);font-weight:800;margin:0 6px}
+.enrich .num i{font-style:normal;font-family:"Cairo",sans-serif;font-size:15px;font-weight:900;color:#B78B3C;margin-inline-start:10px}
+.bigbar{position:relative;height:18px;border-radius:99px;background:#EDE7D6;overflow:hidden;border:1px solid #E2D8BE}
+.bigbar i{position:absolute;inset-block:0;inset-inline-start:0;min-width:6px;border-radius:99px;background:linear-gradient(90deg,#1D7A6B,#123A2E)}
+.enrich .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:800;color:var(--muted)}
+.enrich .meta b{color:var(--ink)}
 #loaderr{background:#FBE9E7;border:1px solid #E9B4AC;color:#8C2F1E;border-radius:14px;padding:12px 14px;font-size:13px;font-weight:800;margin:0 0 14px}
 </style>
 </head>
@@ -120,6 +130,13 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
   <p class="lede">أرقام حقيقية متولّدة من ملفات بيانات الموقع نفسه، وبتتحدّث كل دقيقة.</p>
   <div class="kpis" id="kpis"></div>
 
+  <section class="enrich">
+    <h3>تقدّم الإغناء <em id="enrCrit">صور + أقسام + فيديو زي صفحة الأسد</em></h3>
+    <div class="num"><b id="enrDone">…</b><span>من</span><b id="enrTotal">…</b><i id="enrPct"></i></div>
+    <div class="bigbar"><i id="enrBar" style="width:1%"></i></div>
+    <div class="meta" id="enrMeta"></div>
+  </section>
+
   <div class="cols">
     <section class="panel" style="--pc:#1D7A6B">
       <h3>عملنا إيه <em>خلص</em></h3>
@@ -141,6 +158,16 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
   <h2 class="sec">المخططات</h2>
   <p class="lede">اضغط على أي عالم في الـtreemap يفتح صفحته. الـsunburst بيتزوّم لما تدوس على عالم.</p>
   <div class="charts">
+    <div class="card wide">
+      <h4>الإغناء لكل عالم</h4>
+      <p class="tip">كام عنصر خلص من كام في كل عالم. البار الغامق = اللي خلص، والفاتح = إجمالي العالم</p>
+      <div class="chart tall" id="cEnrWorld"></div>
+    </div>
+    <div class="card wide">
+      <h4>سرعة الإغناء عبر الوقت</h4>
+      <p class="tip">الخط = إجمالي المكتمل، والبار = كام عنصر خلص في الساعة. لو الخط واقف يبقى الشغل واقف</p>
+      <div class="chart" id="cEnrTime"></div>
+    </div>
     <div class="card">
       <h4>خريطة العوالم بالحجم (Treemap)</h4>
       <p class="tip">مساحة كل مستطيل = عدد عناصر العالم</p>
@@ -174,7 +201,12 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
   var PASS_HASH = "f68a48a9c71bc372e609614120de1687419e54974418fadeb37b8a0454ad5f68";
   var AR = "ar-EG";
   function fmt(n){ try { return Number(n).toLocaleString(AR); } catch(e){ return String(n); } }
-  function pct(n){ return (Math.round(Number(n)*10)/10).toLocaleString(AR) + "٪"; }
+  function pct(n){
+    var v = Number(n);
+    var d = (v > 0 && v < 0.1) ? 2 : 1;
+    var s = v.toFixed(d).replace(/\.0+$/,"");
+    return Number(s).toLocaleString(AR, {minimumFractionDigits:0, maximumFractionDigits:d}) + "٪";
+  }
   function $(id){ return document.getElementById(id); }
 
   /* ---------- password gate ---------- */
@@ -229,7 +261,7 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
   }
   window.addEventListener("resize", resizeAll);
   if(window.ResizeObserver){
-    ["cTreemap","cSunburst","cTime","cCover"].forEach(function(id){
+    ["cTreemap","cSunburst","cTime","cCover","cEnrWorld","cEnrTime"].forEach(function(id){
       var el = $(id);
       if(el) new ResizeObserver(function(){ requestAnimationFrame(function(){ if(charts[id]) charts[id].resize(); }); }).observe(el);
     });
@@ -357,8 +389,77 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
       return '<div class="item"><b>'+num+x.t+'</b><i>'+(x.d||"")+'</i>'+bar+'</div>';
     }).join("");
   }
+  function renderEnrich(d){
+    var e = d.enrichment; if(!e) return;
+    $("enrDone").textContent = fmt(e.done);
+    $("enrTotal").textContent = fmt(e.total);
+    $("enrPct").textContent = pct(e.pct);
+    $("enrBar").style.width = Math.max(0.4, Math.min(100, e.pct)) + "%";
+    if(e.criteria_ar) $("enrCrit").textContent = e.criteria_ar;
+    $("enrMeta").innerHTML =
+      '<span>عندهم ملف إغناء: <b>'+fmt(e.enriched_any||0)+'</b></span>'+
+      '<span>فيهم فيديو: <b>'+fmt(e.with_video||0)+'</b></span>'+
+      '<span>فاضل: <b>'+fmt(e.total-e.done)+'</b></span>'+
+      '<span>آخر قياس: <b>'+String(e.as_of||"").replace("T"," ")+'</b></span>';
+  }
+
+  function drawEnrWorld(d){
+    var e = d.enrichment || {}; var rows = (e.by_world||[]).slice();
+    rows.sort(function(a,b){ return (b.done-a.done) || (b.total-a.total); });
+    chart("cEnrWorld").setOption({
+      tooltip: Object.assign({}, TOOLTIP, {trigger:"axis", axisPointer:{type:"shadow"}, formatter:function(ps){
+        var r = rows[ps[0].dataIndex] || {};
+        var share = r.total ? (100*r.done/r.total) : 0;
+        return "<b>"+(r.ar||"")+"</b><br>خلص: "+fmt(r.done||0)+" من "+fmt(r.total||0)+"<br>النسبة: "+pct(share);
+      }}),
+      legend:{data:["الإجمالي","خلص"], textStyle:{fontFamily:"Cairo",fontSize:11.5,color:"#4A544C"}, top:0},
+      grid:{left:10,right:60,top:34,bottom:40,containLabel:true},
+      xAxis:{type:"value",axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return fmt(v);}},splitLine:{lineStyle:{color:"#EDE7D6"}}},
+      yAxis:{type:"category",data:rows.map(function(r){return r.ar;}),axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#4A544C"},axisLine:{lineStyle:{color:"#D9CDB0"}}},
+      dataZoom:[{type:"inside",yAxisIndex:0},{type:"slider",yAxisIndex:0,width:14,right:2,top:34,bottom:40,borderColor:"#D9CDB0",fillerColor:"rgba(29,122,107,.18)"}],
+      series:[
+        {name:"الإجمالي",type:"bar",barMaxWidth:15,itemStyle:{color:"#E7E0CC",borderRadius:[0,5,5,0]},data:rows.map(function(r){return r.total;}),silent:true,
+         label:{show:true,position:"right",fontFamily:"Cairo",fontSize:9.5,fontWeight:"800",color:"#6B7268",formatter:function(p){var r=rows[p.dataIndex];return r.done?fmt(r.done)+" من "+fmt(r.total):"";}}},
+        {name:"خلص",type:"bar",barMaxWidth:15,barGap:"-100%",itemStyle:{color:"#1D7A6B",borderRadius:[0,5,5,0]},data:rows.map(function(r){return r.done;})}
+      ]
+    }, true);
+  }
+
+  function drawEnrTime(d){
+    var e = d.enrichment || {}; var h = e.history || [];
+    var xs = h.map(function(p){ var q=String(p.t).split("T"); var dm=q[0].split("-"); return fmt(dm[2])+"/"+fmt(dm[1])+" "+q[1]; });
+    var rates = h.map(function(p,i){
+      if(i===0) return p.done;
+      var a = new Date(h[i-1].t), b = new Date(p.t);
+      var hrs = Math.max((b-a)/3600000, 1/60);
+      return Math.round(((p.done-h[i-1].done)/hrs)*10)/10;
+    });
+    chart("cEnrTime").setOption({
+      tooltip: Object.assign({}, TOOLTIP, {trigger:"axis", axisPointer:{type:"cross"}, formatter:function(ps){
+        var i = ps[0].dataIndex;
+        return "<b>"+xs[i]+"</b><br>إجمالي المكتمل: "+fmt(h[i].done)+"<br>السرعة: "+fmt(rates[i])+" عنصر/ساعة";
+      }}),
+      legend:{data:["إجمالي المكتمل","عناصر/ساعة"], textStyle:{fontFamily:"Cairo",fontSize:11.5,color:"#4A544C"}, top:0},
+      grid:{left:14,right:14,top:36,bottom:52,containLabel:true},
+      xAxis:{type:"category",data:xs,axisLabel:{fontFamily:"Cairo",fontSize:10,color:"#6B7268",interval:0,hideOverlap:true},axisLine:{lineStyle:{color:"#D9CDB0"}}},
+      yAxis:[
+        {type:"value",name:"مكتمل",minInterval:1,nameTextStyle:{fontFamily:"Cairo",color:"#6B7268",fontSize:11},axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return fmt(v);}},splitLine:{lineStyle:{color:"#EDE7D6"}}},
+        {type:"value",name:"/ساعة",nameTextStyle:{fontFamily:"Cairo",color:"#6B7268",fontSize:11},axisLabel:{fontFamily:"Cairo",fontSize:10.5,color:"#6B7268",formatter:function(v){return fmt(v);}},splitLine:{show:false}}
+      ],
+      dataZoom:[{type:"inside"},{type:"slider",height:16,bottom:10,borderColor:"#D9CDB0",fillerColor:"rgba(183,139,60,.18)",handleStyle:{color:"#B78B3C"}}],
+      series:[
+        {name:"عناصر/ساعة",type:"bar",yAxisIndex:1,barMaxWidth:26,itemStyle:{color:"#E2C98A",borderRadius:[5,5,0,0]},data:rates},
+        {name:"إجمالي المكتمل",type:"line",smooth:false,symbolSize:8,step:"end",data:h.map(function(p){return p.done;}),
+         lineStyle:{width:3,color:"#123A2E"},itemStyle:{color:"#123A2E"},
+         areaStyle:{color:"rgba(18,58,46,.12)"},
+         label:{show:true,position:"top",fontFamily:"Cairo",fontSize:10.5,fontWeight:"800",color:"#123A2E",formatter:function(p){return fmt(p.value);}}}
+      ]
+    }, true);
+  }
+
   function render(d){
     renderKpis(d);
+    renderEnrich(d);
     renderList($("doneList"), d.done||[], "done");
     renderList($("nextList"), d.next||[], "next");
     renderList($("headList"), d.heading||[], "head");
@@ -366,7 +467,7 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
     var stamp = "آخر تحديث: " + up.toLocaleString(AR, {day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
     $("stamp").textContent = stamp;
     requestAnimationFrame(function(){
-      drawTreemap(d); drawSunburst(d); drawTime(d); drawCover(d);
+      drawTreemap(d); drawSunburst(d); drawTime(d); drawCover(d); drawEnrWorld(d); drawEnrTime(d);
       requestAnimationFrame(resizeAll);
     });
   }
