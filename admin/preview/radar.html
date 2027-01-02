@@ -188,7 +188,7 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
   <div class="charts">
     <div class="card wide">
       <h4>الإغناء لكل عالم</h4>
-      <p class="tip">كل بار على قد العالم بالكامل، والجزء الغامق هو اللي خلص منه. اسحب الشريط تحت تشوف باقي العوالم</p>
+      <p class="tip">الشريط الفاضي = اللي لسه، والملوّن = اللي خلص. الرقم على اليمين = مكتمل من إجمالي</p>
       <div class="chart tall" id="cEnrWorld"></div>
     </div>
     <div class="card wide">
@@ -197,13 +197,8 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
       <div class="chart" id="cEnrTime"></div>
     </div>
     <div class="card">
-      <h4>خريطة العوالم بالحجم</h4>
-      <p class="tip">مساحة كل مستطيل = عدد عناصر العالم. دوس على عالم يفتح صفحته</p>
-      <div class="chart tall" id="cTreemap"></div>
-    </div>
-    <div class="card">
-      <h4>عالم ← فئة ← عناصر</h4>
-      <p class="tip">الحلقة الداخلية العوالم، والخارجية الفئات. دوس للزووم</p>
+      <h4>توزيع العناصر على العوالم</h4>
+      <p class="tip">كل قوس = عالم، ومساحته على قد عدد عناصره. الرقم في النص إجمالي العناصر</p>
       <div class="chart tall" id="cSunburst"></div>
     </div>
     <div class="card wide">
@@ -252,128 +247,139 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
 
   /* charts */
   var charts={};
-  function chart(id){ if(!charts[id]) charts[id]=echarts.init($(id),null,{renderer:"canvas"}); return charts[id]; }
+  function chart(id){ if(!$(id)) return {setOption:function(){},resize:function(){}}; if(!charts[id]) charts[id]=echarts.init($(id),null,{renderer:"canvas"}); return charts[id]; }
   function resizeAll(){ Object.keys(charts).forEach(function(k){ try{charts[k].resize();}catch(e){} }); }
   window.addEventListener("resize", resizeAll);
   if(window.ResizeObserver){ ["cTreemap","cSunburst","cTime","cCover","cEnrWorld","cEnrTime"].forEach(function(id){
     var el=$(id); if(el) new ResizeObserver(function(){ requestAnimationFrame(function(){ if(charts[id]) charts[id].resize(); }); }).observe(el);
   }); }
 
-  var AXIS = {axisLine:{lineStyle:{color:"rgba(38,51,45,.9)"}}, axisTick:{show:false},
-              splitLine:{lineStyle:{color:"rgba(38,51,45,.6)"}}};
-  var TT = {backgroundColor:"rgba(10,14,13,.95)",borderColor:"#26332d",borderWidth:1,
-            textStyle:{color:C.ink,fontFamily:"IBM Plex Sans Arabic",fontSize:12},extraCssText:"backdrop-filter:blur(8px);border-radius:10px;"};
-  var ANIM = {animationDuration:600, animationEasing:"cubicOut"};
-  function glow(color){ return {shadowBlur:12, shadowColor:color}; }
+  var AXIS = {axisLine:{show:false},axisTick:{show:false},splitLine:{show:false}};
+  var GRIDL = {show:true,lineStyle:{color:"rgba(255,255,255,.05)",width:1}};
+  var TT = {backgroundColor:"rgba(10,14,24,.94)",borderWidth:0,padding:[10,14],
+            textStyle:{color:C.ink,fontFamily:"IBM Plex Sans Arabic",fontSize:12,lineHeight:20},
+            extraCssText:"backdrop-filter:blur(14px);border-radius:14px;box-shadow:0 14px 44px rgba(0,0,0,.55);"};
+  var ANIM = {animationDuration:900, animationEasing:"cubicOut",
+              animationDurationUpdate:450, animationEasingUpdate:"cubicOut"};
+  var CROSS = {type:"line",lineStyle:{color:"rgba(53,224,138,.45)",width:1,type:"dashed"}};
+  function grad(color,a1,a2){ return {type:"linear",x:0,y:0,x2:0,y2:1,
+    colorStops:[{offset:0,color:color.replace(")",","+(a1||.35)+")").replace("rgb","rgba")},{offset:1,color:color.replace(")",","+(a2||0)+")").replace("rgb","rgba")}]}; }
+  function hexA(hex,a){ var h=hex.replace("#",""); var r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);
+    return "rgba("+r+","+g+","+b+","+a+")"; }
+  function areaGrad(hex){ return {type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[
+    {offset:0,color:hexA(hex,.34)},{offset:.55,color:hexA(hex,.10)},{offset:1,color:hexA(hex,0)}]}; }
 
   function drawTreemap(d){
     var data=d.worlds.map(function(w){ return {name:w.ar,value:w.items,id:w.id,cats:w.cats.length,itemStyle:{color:w.color}}; });
     chart("cTreemap").setOption(Object.assign({},ANIM,{
       tooltip:Object.assign({},TT,{formatter:function(p){ return "<b>"+p.name+"</b><br>"+fmt(p.value)+" عنصر · "+fmt(p.data.cats||0)+" فئة"; }}),
       series:[{type:"treemap",roam:false,nodeClick:"zoomToNode",
-        breadcrumb:{show:true,height:18,bottom:0,textStyle:{fontFamily:"IBM Plex Mono",fontSize:10,color:C.dim},itemStyle:{color:"#0d1311",borderColor:"#26332d"}},
-        top:4,bottom:22,left:0,right:0,width:"100%",
-        itemStyle:{borderColor:"#0a0e0d",borderWidth:2,gapWidth:2},
-        label:{show:true,color:"#eafff2",fontFamily:"IBM Plex Sans Arabic",fontSize:10.5,lineHeight:14,
+        breadcrumb:{show:false},
+        top:2,bottom:2,left:2,right:2,width:"100%",
+        itemStyle:{borderColor:C.panel,borderWidth:3,borderRadius:8,gapWidth:3},
+        label:{show:true,color:"#eafff2",fontFamily:"IBM Plex Sans Arabic",fontSize:11,lineHeight:15,
                formatter:function(p){ return (p.value/d.totals.items*100)>=1.1 ? (p.name+"\n"+fmt(p.value)) : ""; }},
-        levels:[{itemStyle:{borderWidth:0,gapWidth:3}},{itemStyle:{borderWidth:2,gapWidth:2},colorSaturation:[.4,.7]}],
+        levels:[{itemStyle:{borderWidth:0,gapWidth:3,borderRadius:10}},{itemStyle:{borderWidth:3,gapWidth:3,borderRadius:8},colorSaturation:[.35,.62]}],
         data:data}]}));
   }
 
   function drawSunburst(d){
-    var kids=d.worlds.map(function(w){ return {name:w.ar,value:w.items,itemStyle:{color:w.color},
-      children:w.cats.map(function(c){ return {name:c.n,value:c.v}; })}; });
+    var all=d.worlds.slice().sort(function(a,b){return b.items-a.items;});
+    var top=all.slice(0,8), rest=all.slice(8);
+    var data=top.map(function(w){ return {name:w.ar,value:w.items,itemStyle:{color:w.color}}; });
+    if(rest.length){ data.push({name:"أخرى ("+fmt(rest.length)+" عالم)",value:rest.reduce(function(s,w){return s+w.items;},0),
+      itemStyle:{color:"rgba(148,163,184,.45)"}}); }
     chart("cSunburst").setOption(Object.assign({},ANIM,{
-      tooltip:Object.assign({},TT,{formatter:function(p){
-        var path=(p.treePathInfo||[]).slice(1).map(function(x){return x.name;}).join(" ← ");
-        return "<b>"+path+"</b><br>"+fmt(p.value)+" عنصر"; }}),
-      series:[{type:"sunburst",data:kids,radius:["12%","96%"],nodeClick:"rootToNode",
-        sort:function(a,b){return b.getValue()-a.getValue();}, emphasis:{focus:"ancestor"},
-        itemStyle:{borderColor:"#0a0e0d",borderWidth:1.5},
-        levels:[{},{r0:"12%",r:"44%",label:{rotate:0,fontFamily:"IBM Plex Sans Arabic",fontSize:10.5,fontWeight:"600",color:"#ffffff",minAngle:20}},
-                {r0:"44%",r:"82%",label:{rotate:"tangential",fontFamily:"IBM Plex Sans Arabic",fontSize:9,color:"#e8efe9",minAngle:34}},
-                {r0:"82%",r:"96%",label:{show:false}}],
-        label:{overflow:"truncate"}}]}));
+      tooltip:Object.assign({},TT,{formatter:function(p){ return "<b>"+p.name+"</b><br>"+fmt(p.value)+" عنصر · "+pct(p.value/d.totals.items*100); }}),
+      series:[{type:"pie",radius:["58%","84%"],center:["50%","50%"],padAngle:1.6,minAngle:2,
+        itemStyle:{borderRadius:8,borderColor:C.panel,borderWidth:2},
+        label:{show:false},labelLine:{show:false},
+        emphasis:{scale:true,scaleSize:5,itemStyle:{shadowBlur:20,shadowColor:hexA("#000000",.6)}},
+        data:data}],
+      graphic:[
+        {type:"text",left:"center",top:"41%",silent:true,style:{text:fmt(d.totals.items),fill:C.ink,font:"600 26px 'IBM Plex Sans Arabic'",textAlign:"center"}},
+        {type:"text",left:"center",top:"53%",silent:true,style:{text:"عنصر",fill:C.dim,font:"12px 'IBM Plex Sans Arabic'",textAlign:"center"}}]}));
   }
 
   function drawTime(d){
     var tl=d.timeline||[];
     var xs=tl.map(function(p){ var q=p.d.split("-"); return fmt(q[2])+"/"+fmt(q[1]); });
     chart("cTime").setOption(Object.assign({},ANIM,{
-      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"line",lineStyle:{color:"rgba(53,224,138,.5)"}}}),
-      legend:{data:["العناصر المنشورة","العوالم المفتوحة"],textStyle:{color:C.dim,fontFamily:"IBM Plex Sans Arabic",fontSize:11},top:0},
-      grid:{left:14,right:14,top:34,bottom:50,containLabel:true},
-      xAxis:Object.assign({type:"category",data:xs,axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10}},AXIS),
-      yAxis:[Object.assign({type:"value",name:"عناصر",nameTextStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10},
-        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return v>=1000?fmt(Math.round(v/1000))+" ألف":fmt(v);}},splitNumber:4,scale:true},AXIS),
-        Object.assign({type:"value",name:"عوالم",nameTextStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10},
-        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return fmt(v);}},splitLine:{show:false}},AXIS)],
-      dataZoom:[{type:"inside"},{type:"slider",height:14,bottom:8,borderColor:"#26332d",fillerColor:"rgba(53,224,138,.12)",handleStyle:{color:C.cyan},textStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9}}],
-      series:[
-        {name:"العناصر المنشورة",type:"line",smooth:true,symbolSize:7,data:tl.map(function(p){return p.i;}),
-         lineStyle:Object.assign({width:2.6,color:C.cyan},glow("rgba(53,224,138,.6)")),itemStyle:{color:C.cyan,borderColor:"#0a0e0d",borderWidth:2},
-         areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(53,224,138,.34)"},{offset:1,color:"rgba(53,224,138,0)"}]}},
-         label:{show:true,position:"top",color:"#9df5c6",fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(p){return fmt(p.value);}}},
-        {name:"العوالم المفتوحة",type:"line",yAxisIndex:1,smooth:true,symbolSize:6,data:tl.map(function(p){return p.w;}),
-         lineStyle:Object.assign({width:2,color:C.violet,type:"dashed"},glow("rgba(0,194,168,.55)")),itemStyle:{color:C.violet}}]}));
+      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:CROSS,formatter:function(ps){
+        var r="<b>"+ps[0].name+"</b>";
+        ps.forEach(function(p){ r+="<br>"+p.marker+p.seriesName+": <b>"+fmt(p.value)+"</b>"; }); return r; }}),
+      grid:{left:10,right:34,top:22,bottom:14,containLabel:true},
+      xAxis:Object.assign({type:"category",data:xs,boundaryGap:false,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,interval:Math.max(0,Math.ceil(xs.length/4)-1),hideOverlap:true}},AXIS),
+      yAxis:Object.assign({type:"value",splitNumber:3,splitLine:GRIDL,min:function(v){return Math.max(0,Math.floor(v.min*0.92/500)*500);},
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,margin:6,formatter:function(v){return v>=1000?fmt(Math.round(v/1000))+" ألف":fmt(Math.round(v));}}},AXIS),
+      series:[{name:"العناصر المنشورة",type:"line",smooth:.42,symbol:"none",showSymbol:false,
+        data:tl.map(function(p){return p.i;}),
+        lineStyle:{width:2.5,color:C.cyan,shadowBlur:16,shadowColor:hexA(C.cyan,.55)},
+        areaStyle:{color:areaGrad(C.cyan)},
+        emphasis:{focus:"series"},
+        endLabel:{show:true,color:C.cyan,fontFamily:"IBM Plex Mono",fontSize:11,formatter:function(p){return fmt(p.value);}}}]}));
   }
 
   function drawCover(d){
     var ws=d.worlds.slice().sort(function(a,b){return a.desc_pct-b.desc_pct;});
     chart("cCover").setOption(Object.assign({},ANIM,{
-      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){ return "<b>"+ps[0].name+"</b><br>تغطية الوصف: "+pct(ps[0].value); }}),
-      grid:{left:10,right:40,top:14,bottom:40,containLabel:true},
-      xAxis:Object.assign({type:"value",min:40,max:100,axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return pct(v);}}},AXIS),
-      yAxis:Object.assign({type:"category",data:ws.map(function(w){return w.ar;}),axisLabel:{color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:10.5}},AXIS),
-      dataZoom:[{type:"inside",yAxisIndex:0},{type:"slider",yAxisIndex:0,width:12,right:2,top:14,bottom:40,borderColor:"#26332d",fillerColor:"rgba(53,224,138,.12)",handleStyle:{color:C.cyan},textStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9}}],
-      series:[{type:"bar",barMaxWidth:12,
-        itemStyle:{borderRadius:[0,6,6,0],color:function(p){ return p.value>=99?C.mint:(p.value>=70?C.cyan:C.gold); }},
+      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"shadow",shadowStyle:{color:"rgba(255,255,255,.03)"}},formatter:function(ps){ return "<b>"+ps[0].name+"</b><br>تغطية الوصف: "+pct(ps[0].value); }}),
+      grid:{left:10,right:14,top:10,bottom:10,containLabel:true},
+      xAxis:Object.assign({type:"value",min:40,max:100,show:false},AXIS),
+      yAxis:Object.assign({type:"category",data:ws.map(function(w){return w.ar;}),axisLabel:{interval:0,hideOverlap:true,
+        color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:10}},AXIS),
+      series:[{type:"bar",barWidth:9,barMinHeight:6,showBackground:true,
+        backgroundStyle:{color:"rgba(255,255,255,.045)",borderRadius:99},
+        itemStyle:{borderRadius:99,color:function(p){ return p.value>=99?C.mint:(p.value>=70?C.cyan:C.gold); }},
         data:ws.map(function(w){return w.desc_pct;}),
-        label:{show:true,position:"right",color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9.5,formatter:function(p){return pct(p.value);}}}]}));
+        label:{show:true,position:"insideLeft",distance:10,color:"#04121a",fontWeight:600,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(p){return pct(p.value);}}}]}));
   }
 
   function drawEnrWorld(d){
     var e=d.enrichment||{}; var rows=(e.by_world||[]).slice();
     rows.sort(function(a,b){ var pa=a.total?a.done/a.total:0, pb=b.total?b.done/b.total:0; return (pb-pa)||(b.done-a.done)||(b.total-a.total); });
     chart("cEnrWorld").setOption(Object.assign({},ANIM,{
-      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){
+      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"shadow",shadowStyle:{color:"rgba(255,255,255,.03)"}},formatter:function(ps){
         var r=rows[ps[0].dataIndex]||{}; var share=r.total?(100*r.done/r.total):0;
         return "<b>"+(r.ar||"")+"</b><br>مكتمل: "+fmt(r.done||0)+" من "+fmt(r.total||0)+"<br>فيديو: "+fmt(r.vid||0)+"<br>النسبة: "+pct(share); }}),
-      legend:{data:["باقي العالم","خلص"],textStyle:{color:C.dim,fontFamily:"IBM Plex Sans Arabic",fontSize:11},top:0},
-      grid:{left:10,right:16,top:34,bottom:40,containLabel:true},
-      xAxis:Object.assign({type:"value",max:100,axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return pct(v);}}},AXIS),
-      yAxis:Object.assign({type:"category",inverse:true,data:rows.map(function(r){return r.ar;}),axisLabel:{color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:10.5}},AXIS),
-      dataZoom:[{type:"inside",yAxisIndex:0,startValue:0,endValue:8},{type:"slider",yAxisIndex:0,width:12,right:2,top:34,bottom:40,start:0,end:25,borderColor:"#26332d",fillerColor:"rgba(53,224,138,.12)",handleStyle:{color:C.cyan},textStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9}}],
-      series:[
-        {name:"باقي العالم",type:"bar",barMaxWidth:14,itemStyle:{color:"#1a2420",borderRadius:[0,6,6,0]},data:rows.map(function(){return 100;}),silent:true},
-        {name:"خلص",type:"bar",barMaxWidth:14,barGap:"-100%",
-         itemStyle:{borderRadius:[0,6,6,0],color:{type:"linear",x:0,y:0,x2:1,y2:0,colorStops:[{offset:0,color:C.cyan},{offset:1,color:C.mint}]},shadowBlur:10,shadowColor:"rgba(53,224,138,.5)"},
-         data:rows.map(function(r){return r.total?(100*r.done/r.total):0;})}]}));
+      grid:{left:10,right:52,top:10,bottom:10,containLabel:true},
+      xAxis:Object.assign({type:"value",max:100,show:false},AXIS),
+      yAxis:Object.assign({type:"category",inverse:true,data:rows.map(function(r){return r.ar;}),
+        axisLabel:{color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:11}},AXIS),
+      series:[{name:"خلص",type:"bar",barWidth:10,barMinHeight:6,showBackground:true,
+        backgroundStyle:{color:"rgba(255,255,255,.045)",borderRadius:99},
+        itemStyle:{borderRadius:99,color:{type:"linear",x:0,y:0,x2:1,y2:0,colorStops:[{offset:0,color:C.cyan},{offset:1,color:C.mint}]},
+                   shadowBlur:14,shadowColor:hexA(C.cyan,.45)},
+        data:rows.map(function(r){return r.total?(100*r.done/r.total):0;}),
+        label:{show:true,position:"insideLeft",distance:8,color:C.muted,fontFamily:"IBM Plex Mono",fontSize:10,
+               formatter:function(p){ var r=rows[p.dataIndex]||{}; return fmt(r.done||0)+" / "+fmt(r.total||0); }}}]}));
   }
 
   function drawEnrTime(d){
     var e=d.enrichment||{}; var h=e.history||[];
-    var xs=h.map(function(p){ var q=String(p.t).split("T"); var dm=q[0].split("-"); return fmt(dm[2])+"/"+fmt(dm[1])+" "+q[1]; });
+    var xs=h.map(function(p){ var q=String(p.t).split("T"); var hm=(q[1]||"00:00").split(":"); return fmt(hm[0])+":"+hm[1]; });
     var rates=h.map(function(p,i){
       if(i===0) return p.done||0;
       var a=new Date(h[i-1].t), b=new Date(p.t); var hrs=Math.max((b-a)/3600000,1/60);
       return Math.round((((p.done||0)-(h[i-1].done||0))/hrs)*10)/10;
     });
     chart("cEnrTime").setOption(Object.assign({},ANIM,{
-      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"line",lineStyle:{color:"rgba(53,224,138,.5)"}},formatter:function(ps){
+      tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:CROSS,formatter:function(ps){
         var i=ps[0].dataIndex; return "<b>"+xs[i]+"</b><br>إجمالي المكتمل: "+fmt(h[i].done)+"<br>السرعة: "+fmt(rates[i])+" عنصر/ساعة"; }}),
-      legend:{data:["إجمالي المكتمل","عناصر/ساعة"],textStyle:{color:C.dim,fontFamily:"IBM Plex Sans Arabic",fontSize:11},top:0},
-      grid:{left:14,right:14,top:34,bottom:50,containLabel:true},
-      xAxis:Object.assign({type:"category",data:xs,axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9.5,interval:0,hideOverlap:true}},AXIS),
-      yAxis:[Object.assign({type:"value",name:"مكتمل",minInterval:1,nameTextStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10},axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return fmt(v);}}},AXIS),
-        Object.assign({type:"value",name:"/ساعة",nameTextStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10},axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return fmt(v);}},splitLine:{show:false}},AXIS)],
-      dataZoom:[{type:"inside"},{type:"slider",height:14,bottom:8,borderColor:"#26332d",fillerColor:"rgba(53,224,138,.12)",handleStyle:{color:C.cyan},textStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9}}],
-      series:[
-        {name:"عناصر/ساعة",type:"bar",yAxisIndex:1,barMaxWidth:22,itemStyle:{color:"rgba(216,196,138,.55)",borderRadius:[5,5,0,0],shadowBlur:8,shadowColor:"rgba(216,196,138,.4)"},data:rates},
-        {name:"إجمالي المكتمل",type:"line",step:"end",symbolSize:8,data:h.map(function(p){return p.done;}),
-         lineStyle:Object.assign({width:2.6,color:C.mint},glow("rgba(126,240,176,.6)")),itemStyle:{color:C.mint,borderColor:"#0a0e0d",borderWidth:2},
-         areaStyle:{color:{type:"linear",x:0,y:0,x2:0,y2:1,colorStops:[{offset:0,color:"rgba(126,240,176,.28)"},{offset:1,color:"rgba(126,240,176,0)"}]}},
-         label:{show:true,position:"top",color:"#b6f7d4",fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(p){return fmt(p.value);}}}]}));
+      grid:{left:8,right:40,top:22,bottom:14,containLabel:true},
+      xAxis:Object.assign({type:"category",data:xs,boundaryGap:true,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,interval:0,hideOverlap:true}},AXIS),
+      yAxis:Object.assign({type:"value",minInterval:1,splitNumber:2,splitLine:GRIDL,
+        axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,margin:6,formatter:function(v){return fmt(Math.round(v));}}},AXIS),
+      series:[{name:"عناصر/ساعة",type:"bar",barWidth:10,
+        itemStyle:{borderRadius:[99,99,99,99],color:hexA(C.gold,.5)},
+        data:rates},
+        {name:"إجمالي المكتمل",type:"line",smooth:.3,symbol:"circle",symbolSize:6,showSymbol:true,
+         data:h.map(function(p){return p.done;}),
+         lineStyle:{width:2.5,color:C.mint,shadowBlur:16,shadowColor:hexA(C.mint,.55)},
+         areaStyle:{color:areaGrad(C.mint)},
+         endLabel:{show:true,color:C.mint,fontFamily:"IBM Plex Mono",fontSize:11,formatter:function(p){return fmt(p.value);}}}]}));
   }
 
   function renderKpis(d){
