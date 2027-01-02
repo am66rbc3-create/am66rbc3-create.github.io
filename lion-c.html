@@ -359,11 +359,16 @@ body.lock{overflow:hidden}
   function autoStop(){ if(timer){ clearInterval(timer); timer=null; } }
   function touchStop(){ autoStop(); if(resumeT) clearTimeout(resumeT); resumeT=setTimeout(autoStart,RESUME); }
   sls.forEach(function(el,k){ el.addEventListener('click',function(){ if(k!==idx){ var t=k-1; if(k===0) t=-1; if(k===N+1) t=N; go(t); touchStop(); } }); });
-  var sx=0, sy=0, dx=0, dy=0, drag=false, base=0, baseX=0;
+  var sx=0, sy=0, dx=0, dy=0, drag=false, base=0, baseX=0, lastX=0, lastT=0, vel=0, vbuf=[];
   function curX(){ var m=/translateX\((-?[\d.]+)px\)/.exec(track.style.transform); return m?parseFloat(m[1]):0; }
-  track.addEventListener('touchstart',function(e){ drag=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; dy=0; base=i; autoStop(); baseX=curX(); gal.classList.add('dragging'); track.style.transition='none'; },{passive:true});
-  track.addEventListener('touchmove',function(e){ if(!drag) return; dx=e.touches[0].clientX-sx; dy=e.touches[0].clientY-sy; if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){ e.preventDefault(); } track.style.transition='none'; track.style.transform='translateX('+(baseX+dx)+'px)'; },{passive:false});
-  track.addEventListener('touchend',function(){ if(!drag) return; drag=false; gal.classList.remove('dragging'); track.style.transition='none'; if(Math.abs(dx)>gal.clientWidth*0.12){ go(base+(dx<0?1:-1),false); } else { place(false); } autoStart(); });
+  track.addEventListener('touchstart',function(e){ drag=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; dy=0; base=i; autoStop(); baseX=curX(); lastX=e.touches[0].clientX; lastT=Date.now(); vel=0; vbuf=[]; gal.classList.add('dragging'); track.style.transition='none'; },{passive:true});
+  track.addEventListener('touchmove',function(e){ if(!drag) return; var cx=e.touches[0].clientX; dx=cx-sx; dy=e.touches[0].clientY-sy; if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){ e.preventDefault(); } var now=Date.now(); var v=(cx-lastX)/Math.max(now-lastT,1); vbuf.push(v); if(vbuf.length>3) vbuf.shift(); vel=vbuf.reduce(function(a,b){return a+b;},0)/vbuf.length; lastX=cx; lastT=now; track.style.transition='none'; track.style.transform='translateX('+(baseX+dx)+'px)'; },{passive:false});
+  track.addEventListener('touchend',function(){ if(!drag) return; drag=false; gal.classList.remove('dragging'); track.style.transition='none';
+    var speed=Math.abs(vel), dir=dx<0?1:-1, steps=1;
+    if(speed>0.35) steps=2; if(speed>0.75) steps=3; if(speed>1.2) steps=4; if(speed>1.8) steps=5;
+    if(speed<=0.12 && Math.abs(dx)<gal.clientWidth*0.12) steps=0;
+    if(steps) go(base+dir*steps); else place(false);
+    if(resumeT){ clearTimeout(resumeT); resumeT=null; } autoStart(); });
   track.addEventListener('touchcancel',function(){ if(!drag) return; drag=false; gal.classList.remove('dragging'); place(false); autoStart(); });
   var zb=document.getElementById('zbig'), zimg=zb.querySelector('img');
   function zclose(){ zb.classList.remove('on'); document.body.classList.remove('lock'); }
