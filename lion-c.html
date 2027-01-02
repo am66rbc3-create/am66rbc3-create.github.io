@@ -342,6 +342,7 @@ body.lock{overflow:hidden}
   var IMGS=(window.__IMGS&&window.__IMGS.length)?window.__IMGS:IMGS0, gal=document.getElementById('gal'), track=document.getElementById('track');
   var REAL=[].slice.call(track.children), N=REAL.length, i=0, idx=1;
   var AUTO=3000, RESUME=6000, timer=null, resumeT=null, moving=false;
+  var autoDir=1;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cl1=REAL[N-1].cloneNode(true), cl2=REAL[0].cloneNode(true);
   cl1.setAttribute('aria-hidden','true'); cl2.setAttribute('aria-hidden','true');
@@ -366,10 +367,10 @@ body.lock{overflow:hidden}
     if(anim){ moving=true; setTimeout(function(){ moving=false; if(idx===0){ idx=N; place(false); } else if(idx===N+1){ idx=1; place(false); } },440); }
   }
   function go(n,anim){ if(n<-1) n=-1; if(n>N) n=N; var target; if(n<0) target=0; else if(n>N-1) target=N+1; else target=n+1; place(anim!==false,target); i=((n%N)+N)%N; }
-  function autoStart(){ if(reduce) return; autoStop(); timer=setInterval(function(){ if(!moving) go(i+1); },AUTO); }
+  function autoStart(){ if(reduce) return; autoStop(); timer=setInterval(function(){ if(!moving) go(i+autoDir); },AUTO); }
   function autoStop(){ if(timer){ clearInterval(timer); timer=null; } }
   function touchStop(){ autoStop(); if(resumeT) clearTimeout(resumeT); resumeT=setTimeout(autoStart,RESUME); }
-  sls.forEach(function(el,k){ el.addEventListener('click',function(){ if(k!==idx){ var t=k-1; if(k===0) t=-1; if(k===N+1) t=N; go(t); touchStop(); } }); });
+  sls.forEach(function(el,k){ el.addEventListener('click',function(){ if(k!==idx){ var t=k-1; if(k===0) t=-1; if(k===N+1) t=N; autoDir=(k>idx)?1:-1; go(t); touchStop(); } }); });
   var sx=0, sy=0, dx=0, dy=0, drag=false, base=0, baseX=0, lastX=0, lastT=0, vel=0, vbuf=[];
   function curX(){ var m=/translateX\((-?[\d.]+)px\)/.exec(track.style.transform); return m?parseFloat(m[1]):0; }
   track.addEventListener('touchstart',function(e){ drag=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; dy=0; base=i; autoStop(); baseX=curX(); lastX=e.touches[0].clientX; lastT=Date.now(); vel=0; vbuf=[]; gal.classList.add('dragging'); track.style.transition='none'; },{passive:true});
@@ -378,7 +379,7 @@ body.lock{overflow:hidden}
     var speed=Math.abs(vel), dir=dx<0?1:-1, steps=1;
     if(speed>0.35) steps=2; if(speed>0.75) steps=3; if(speed>1.2) steps=4; if(speed>1.8) steps=5;
     if(speed<=0.12 && Math.abs(dx)<gal.clientWidth*0.12) steps=0;
-    if(steps) go(base+dir*steps); else place(false);
+    if(steps){ autoDir=dir; go(base+dir*steps); } else { autoDir=dir; place(false); }
     if(resumeT){ clearTimeout(resumeT); resumeT=null; } autoStart(); });
   track.addEventListener('touchcancel',function(){ if(!drag) return; drag=false; gal.classList.remove('dragging'); place(false); autoStart(); });
   var zb=document.getElementById('zbig'), zimg=zb.querySelector('img');
