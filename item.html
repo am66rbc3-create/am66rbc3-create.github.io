@@ -385,7 +385,7 @@ function renderItem(){
       +'<div class="cap"><p class="kicker">'+esc(WNAME[W][0]||W)+'</p><h1>'+esc(it.ar)+'</h1>'
       +'<p class="sub">'+esc(it.en)+' · '+esc(me.c)+'</p></div></section>'
     : '<section class="hero flat" id="hero"><div class="cap"><div class="hc">'+crumbs+'</div>'
-      +'<h1>'+esc(it.ar)+' <span class="en">'+esc(it.en)+'</span></h1></div></section>';
+      +'<h1>'+esc(it.ar)+(it.en&&it.en!==it.ar?' <span class="en">'+esc(it.en)+'</span>':'')+'</h1></div></section>';
   var gal=imgs.map(function(g){ return '<figure>'+imgTag(g.u,0,'',g.name,g.fb)+'<figcaption><b>'+esc(g.name)+'</b> — '+esc(g.why)
     +'<a href="'+filePage(g.fb)+'" target="_blank" rel="noopener" style="display:block;margin-top:4px;color:var(--olive);font-weight:800;text-decoration:none">المصوّر والرخصة ←</a></figcaption></figure>'; }).join('');
   var neib=nei.map(function(x,k){ return '<button data-i="'+k+'"><span class="th">'+imgTag(x.i.img,0,'',x.i.ar)+'</span><span><b>'+esc(x.i.ar)+'</b><span>'+esc(x.c)+'</span></span></button>'; }).join('');
@@ -433,7 +433,8 @@ function renderItem(){
       var sb=hp.querySelector('.sub');
       if(sb){
         var hh=hp.querySelector('h1');
-        if(hh){ var en=document.createElement('span'); en.className='en'; en.textContent=(sb.textContent||'').split(' · ')[0];
+        var enTxt=(sb.textContent||'').split(' · ')[0];
+        if(hh&&enTxt&&enTxt!==(hh.textContent||'').trim()){ var en=document.createElement('span'); en.className='en'; en.textContent=enTxt;
                 hh.appendChild(document.createTextNode(' ')); hh.appendChild(en); }
         sb.parentNode.removeChild(sb);
       }
