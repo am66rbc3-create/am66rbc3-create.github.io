@@ -330,8 +330,10 @@ body.lock{overflow:hidden}
       _bi.setAttribute('fetchpriority','high');
       var _hi=_bi.getAttribute('src')||'';
       if(_hi.indexOf('/1280px-')>-1){
-        _bi.src=_hi.replace('/1280px-','/640px-');
-        var _pre=new Image(); _pre.src=_hi; _pre.onload=function(){ _bi.src=_hi; };
+        _bi.src=_hi.replace('/1280px-','/500px-');
+        var _pre=new Image();
+        _pre.onload=function(){ var go=function(){ if(ovb.contains(_bi)) _bi.src=_hi; }; if(_pre.decode){ _pre.decode().then(go).catch(go); } else { go(); } };
+        _pre.src=_hi;
       }
       var _done=false;
       function _reveal(){ if(_done) return; if(_bi.naturalWidth>0){ _done=true; _bi.classList.add('rdy'); _ic.style.animation='none'; _ic.style.opacity='0'; } }
