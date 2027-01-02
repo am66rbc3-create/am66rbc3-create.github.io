@@ -179,6 +179,7 @@ h2.sec span{font-size:11px;color:var(--muted);font-weight:700}
 var WNAME={"animal": ["الحيوان", 54], "plants": ["النبات", 1243], "space": ["الفضاء", 1862], "earth": ["الأرض والجيولوجيا", 1198], "body": ["جسم الإنسان", 346], "tech": ["الإلكترونيات", 433], "water": ["الماء والأنهار", 682], "climate": ["المناخ والطقس", 327], "energy": ["الطاقة", 188], "transport": ["النقل والمركبات", 1379], "weapons": ["الأسلحة والتاريخ العسكري", 1470], "food": ["المطبخ والأكل", 1005], "sport": ["الرياضة", 398], "egypt": ["الحضارة المصرية", 783], "buildings": ["العمارة والمباني", 543], "art": ["الفن", 726], "music": ["الموسيقى", 460], "literature": ["الأدب", 53], "history": ["التاريخ", 713], "religion": ["الأديان والمقدسات", 574], "philosophy": ["الفلسفة", 655], "math": ["الرياضيات", 460], "physics": ["الفيزياء", 660], "chemistry": ["الكيمياء", 89], "medicine": ["الطب", 203], "money": ["الاقتصاد", 149], "computing": ["الحوسبة", 222], "ai": ["الذكاء الاصطناعي", 223], "military": ["الجيوش والوحدات", 222], "fashion": ["الأزياء", 264], "home": ["البيت والحياة اليومية", 601], "islamic": ["الحضارة الإسلامية", 1128], "software": ["البرمجيات والذكاء الاصطناعي", 257], "venues": ["الملاعب والمنشآت الرياضية", 294], "museum": ["تحف المتاحف", 600], "books": ["الكتب", 527], "lakes": ["البحيرات", 579], "sport2": ["رياضة ٢ — الأبطال", 274]};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function nf(n){return (n||0).toLocaleString('en-US').replace(/,/g,'٬');}
+function imgWord(n){ if(n===1) return 'صورة واحدة'; if(n===2) return 'صورتين'; if(n>=3&&n<=10) return nf(n)+' صور'; return nf(n)+' صورة'; }
 function qurl(id){return 'https://www.wikidata.org/wiki/'+id;}
 function big(u,px){
   if(!u) return '';
@@ -204,7 +205,7 @@ function imgTag(u,px,cls,alt,fb){
 
 var app=document.getElementById('app');
 /* صورة الهيرو: صورة واحدة full-bleed. المونتاج والكولاج والأعلام والخرايط مش صورة بطل. */
-var HERO_SKIP=/montage|collage|panorama|banner|logo|wordmark|flag|map|diagram|chart|graph|poster|sheet/i;
+var HERO_SKIP=/(^|[^a-z])(montage|collage|panorama|banner|logo|wordmark|flag|map|diagram|chart|graph|poster|sheet)([^a-z]|$)/i;
 function heroPick(it){
   var c=(it.imgs&&it.imgs.length?it.imgs.slice(0):[]);
   if(it.img&&c.indexOf(it.img)<0) c.unshift(it.img);
@@ -403,7 +404,7 @@ function renderItem(){
    +'<div><dt>عدد عناصر العالم</dt><dd>'+nf(D.wcount)+'</dd></div>'
    +'</dl>'+(D.long?'<p class="desc" style="margin:14px 0 0;font-size:14px">'+esc(D.long)+'</p>':'')+'</div>'
    +'<div class="wrap">'
-   +(imgs.length?'<h2 class="sec">صور العنصر<span>'+imgs.length+' صور · كل واحدة ليها سبب</span></h2><div class="gal">'+gal+'</div>':'<div class="noimg">مفيش صور متاحة للعنصر ده.</div>')
+   +(imgs.length?'<h2 class="sec">صور العنصر<span>'+imgWord(imgs.length)+' · كل واحدة ليها سبب</span></h2><div class="gal">'+gal+'</div>':'<div class="noimg">مفيش صور متاحة للعنصر ده.</div>')
    +'<h2 class="sec">عناصر جيران<span>اضغط على أي واحد</span></h2><div class="nei" id="nei">'+neib+'</div>'
    +'<div class="srcs" id="srcs"><h2 class="sec" style="margin-top:0">المصادر</h2>'
    +'<a href="'+qurl(it.id)+'" target="_blank" rel="noopener">ويكي بيانات — '+esc(it.id)+'<i>بيانات العنصر '+EXT+'</i></a>'
@@ -426,7 +427,7 @@ function renderItem(){
   if(him){
     var toFlat=function(){
       var r=(him.naturalWidth&&him.naturalHeight)?(him.naturalWidth/him.naturalHeight):1;
-      if(!(r>2.4||r<0.45)) return;
+      if(!(r>=3.5||r<=0.3)) return;
       var hp=document.getElementById('hero'); if(!hp) return;
       hp.classList.add('flat');
       var cc=hp.querySelector('.cap');
