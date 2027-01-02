@@ -1,0 +1,487 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استكشف — موسوعة العوالم</title>
+<meta name="description" content="منصتنا للمشاهدة: أفلام وثائقية وفيديوهات مختارة من عوالم الموسوعة، من غير تشتيت.">
+<meta name="theme-color" content="#123A2E">
+<link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+<style>
+:root{--bg:#FAF8F4;--card:#fff;--ink:#17140F;--muted:#5A544B;--line:#E3DCCB;--gold:#8A6A12;--olive:#4F5D28;--soft:#F1ECE0;--deep:#123A2E;--deep2:#0B241B}
+*{box-sizing:border-box}html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","SF Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit}
+img{display:block}
+
+/* ---------- nav (same as films.html) ---------- */
+.snav{position:sticky;top:0;z-index:80;background:rgba(246,241,228,.92);backdrop-filter:blur(10px);border-bottom:1px solid #D9CDB0}
+.snav .in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.snav .logo{font-family:"Amiri",serif;font-size:19px;font-weight:700;color:#1E2A22;text-decoration:none;white-space:nowrap}
+.snav .logo:hover{color:#123A2E;text-decoration:underline}
+.snav .sp{flex:1}
+.snav .ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;border:1px solid #D9CDB0;background:#fff;font-size:16px;color:#1E2A22;text-decoration:none;cursor:pointer}
+.snav .ic:active{transform:scale(.96)}
+.snav .desk{display:none;gap:2px}
+@media(min-width:900px){.snav .desk{display:flex}.snav .ic.menu{display:none}}
+.snav .desk a{padding:8px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#4A544C;text-decoration:none}
+.snav .desk a:hover{background:#EDE7D6;color:#1E2A22}
+#smenu{position:fixed;inset:0;background:rgba(18,26,22,.45);display:none;z-index:120}
+#smenu.on{display:block}
+#smenu .pane{position:absolute;inset:0 0 0 0;background:#F6F1E4;padding:16px;overflow:auto;animation:sl .25s ease both}
+@keyframes sl{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+#smenu h4{margin:0 0 12px;font-family:"Amiri",serif;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+#smenu .x{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #D9CDB0;background:#fff;font-size:16px;cursor:pointer}
+#smenu a{display:flex;align-items:center;justify-content:space-between;padding:15px 4px;border-bottom:1px solid #D9CDB0;font-size:16px;font-weight:700;color:#1E2A22;text-decoration:none}
+#smenu a i{font-style:normal;color:#B78B3C}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--deep2);isolation:isolate}
+.hero .himg{position:absolute;inset:0;z-index:0}
+.hero .himg img{width:100%;height:100%;object-fit:cover;object-position:center 35%;opacity:.92;animation:kb 14s ease-out both}
+.hero .htint{position:absolute;inset:0;z-index:0;background:linear-gradient(160deg,rgba(18,58,46,.34),rgba(7,20,15,.18));mix-blend-mode:multiply}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero .hv{position:absolute;inset:0;z-index:1;background:
+  linear-gradient(to top,rgba(7,20,15,.97) 0%,rgba(7,20,15,.86) 24%,rgba(7,20,15,.22) 58%,rgba(7,20,15,.62) 100%)}
+.hero .hin{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 16px 22px;
+  height:clamp(380px,60vh,540px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+@media(min-width:900px){.hero .hin{height:430px;justify-content:center;padding-bottom:0}}
+.hero .hk{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#F2D68A;margin:0}
+.hero .hk::before{content:"";width:22px;height:2px;background:#F2D68A;border-radius:2px}
+.hero h1{color:#fff;margin:0;font-size:clamp(23px,6.6vw,40px);line-height:1.25;font-weight:800;max-width:19ch;text-wrap:balance}
+.hero .hm{color:#D9D2C2;margin:0;font-size:13px;font-weight:700}
+.hero .hact{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.hero .hplay{display:inline-flex;align-items:center;gap:9px;background:#F2D68A;color:#14261C;border:0;border-radius:999px;
+  padding:12px 22px;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.hero .hplay:active{transform:scale(.97)}
+.hero .hplay svg{width:15px;height:15px}
+.hero .hdots{display:flex;gap:6px;margin-inline-start:6px}
+.hero .hdots button{width:7px;height:7px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.35);cursor:pointer}
+.hero .hdots button.on{background:#F2D68A;width:18px;border-radius:99px}
+
+/* ---------- search ---------- */
+.bar{background:var(--bg);padding:14px 16px 4px}
+.bar .bin{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:4px 12px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.bar svg{width:18px;height:18px;flex:0 0 auto;color:var(--muted)}
+.bar input{flex:1;border:0;outline:0;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:11px 2px}
+.bar input::placeholder{color:#8C8577;font-weight:600}
+.bar .qclr{border:0;background:var(--soft);color:var(--muted);border-radius:9px;font-family:inherit;font-size:12px;font-weight:800;padding:6px 10px;cursor:pointer}
+.chips{max-width:1080px;margin:0 auto;padding:10px 16px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:#4A544C;border-radius:999px;
+  padding:7px 13px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--deep);border-color:var(--deep);color:#F2D68A}
+
+/* ---------- rails ---------- */
+.rail{max-width:1180px;margin:0 auto;padding:22px 0 2px}
+.rh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 16px;margin-bottom:10px}
+.rh h2{font-size:19px;margin:0;line-height:1.3}
+.rh span{font-size:11.5px;color:var(--muted);font-weight:800;white-space:nowrap}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 16px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.grid{display:grid;gap:12px;grid-template-columns:1fr;padding:2px 16px 6px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+.sec{max-width:1180px;margin:0 auto;padding:26px 0 0}
+.sec .rh h2{font-size:20px}
+
+/* ---------- card ---------- */
+.vc{position:relative;display:block;flex:0 0 auto;width:clamp(228px,72vw,300px);aspect-ratio:16/9;padding:0;border:0;
+  border-radius:14px;overflow:hidden;background:var(--deep);scroll-snap-align:start;cursor:pointer;font-family:inherit;text-align:start;
+  transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 2px 10px rgba(18,26,22,.10)}
+.grid .vc{width:100%}
+.vc img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.vc:active{transform:scale(.985)}
+@media(hover:hover){.vc:hover img{transform:scale(1.06)}.vc:hover{box-shadow:0 10px 26px rgba(18,26,22,.22)}}
+.vc .sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,18,13,.94) 0%,rgba(6,18,13,.55) 38%,rgba(6,18,13,0) 72%)}
+.vc .vt{position:absolute;inset-inline:11px;bottom:24px;color:#fff;font-size:13.5px;font-weight:800;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.vc .vm{position:absolute;inset-inline:11px;bottom:8px;color:#D7CFBD;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc .vd{position:absolute;top:8px;inset-inline-start:8px;background:rgba(6,16,12,.82);color:#fff;font-size:10.5px;font-weight:800;
+  padding:2px 7px;border-radius:6px;backdrop-filter:blur(4px)}
+.vc .vb{position:absolute;top:8px;inset-inline-end:8px;width:30px;height:30px;border-radius:50%;background:rgba(242,214,138,.94);
+  display:grid;place-items:center;opacity:0;transform:scale(.85);transition:.25s ease}
+.vc .vb svg{width:11px;height:11px;color:#14261C;margin-inline-start:1px}
+@media(hover:hover){.vc:hover .vb{opacity:1;transform:none}}
+@media(hover:none){.vc .vb{opacity:1;transform:none;width:26px;height:26px}}
+.vc.cont .pg{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+.vc.cont .pg i{display:block;height:100%;background:#F2D68A}
+
+/* ---------- empty / results ---------- */
+.empty{max-width:1080px;margin:0 auto;padding:40px 16px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.note{max-width:1080px;margin:0 auto;padding:0 16px;color:var(--muted);font-size:12px;font-weight:700}
+
+/* ---------- footer (same as films.html) ---------- */
+.sfoot{background:#123A2E;color:#EFE9D8;margin-top:34px}
+.sfoot .in{max-width:1080px;margin:0 auto;padding:28px 16px 30px;display:grid;gap:22px;grid-template-columns:1fr 1fr}
+@media(min-width:800px){.sfoot .in{grid-template-columns:repeat(4,1fr)}}
+.sfoot h5{margin:0 0 8px;font-size:12px;letter-spacing:.06em;color:#B7C4B9;font-weight:800}
+.sfoot a{display:block;color:#EFE9D8;text-decoration:none;font-size:13px;font-weight:700;padding:4px 0}
+.sfoot a:hover{color:#F2D68A}
+.sfoot .cr{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.16);padding-top:14px;font-size:11.5px;color:#B7C4B9;font-weight:700}
+
+/* ---------- player ---------- */
+.pl{position:fixed;inset:0;z-index:200;background:rgba(6,14,11,.97);display:flex;align-items:center;justify-content:center;padding:14px;
+  opacity:0;pointer-events:none;transition:opacity .22s ease}
+.pl.on{opacity:1;pointer-events:auto}
+.pl .box{width:100%;max-width:1000px}
+.pl .fr{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.pl .fr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl .m{color:#EFE9D8;padding:12px 4px 0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pl .m h3{margin:0;font-size:15px;font-weight:800;line-height:1.4}
+.pl .m p{margin:2px 0 0;font-size:12px;color:#B7C4B9;font-weight:700}
+.pl .x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);
+  color:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+.pl .x:hover{background:rgba(255,255,255,.16)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}.hero .himg img{animation:none}}
+</style></head><body>
+
+<nav class="snav"><div class="in">
+  <a class="logo" href="https://am66rbc3-create.github.io/">موسوعة العوالم</a>
+  <span class="sp"></span>
+  <div class="desk">
+    <a href="https://am66rbc3-create.github.io/">الرئيسية</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">العوالم</a>
+    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
+    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
+    <a href="https://am66rbc3-create.github.io/tree/">الشجرة</a>
+    <a href="https://am66rbc3-create.github.io/films.html">أفلام</a>
+    <a href="https://am66rbc3-create.github.io/explore/">استكشف</a>
+  </div>
+  <a class="ic" href="#q" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  <button class="ic menu" id="smbtn" aria-label="القائمة"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></nav>
+<div id="smenu"><div class="pane">
+  <h4>القائمة <button class="x" id="smx"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h4>
+  <a href="https://am66rbc3-create.github.io/">الرئيسية <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/worlds-index.html">فهرس العوالم <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/explore/">استكشف <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/films.html">أفلام وثائقية <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/search.html">البحث <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+  <a href="https://am66rbc3-create.github.io/admin/">لوحة الإدارة <i><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></i></a>
+</div></div>
+
+<header class="hero" id="hero">
+  <div class="himg"><img id="himg" alt="" src=""></div>
+  <div class="htint"></div>
+  <div class="hv"></div>
+  <div class="hin">
+    <p class="hk">مختار النهاردة</p>
+    <h1 id="htitle">…</h1>
+    <p class="hm" id="hmeta"></p>
+    <div class="hact">
+      <button class="hplay" id="hplay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> اتفرج</button>
+      <span class="hdots" id="hdots"></span>
+    </div>
+  </div>
+</header>
+
+<div class="bar"><div class="bin">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+  <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="دوّر على فيلم أو موضوع أو عالم" aria-label="بحث في استكشف">
+  <button class="qclr" id="qclr" hidden>مسح</button>
+</div></div>
+<div class="chips" id="chips"></div>
+
+<main id="main"></main>
+<p class="note" id="note"></p>
+
+<footer class="sfoot"><div class="in">
+  <div><h5>الموسوعة</h5>
+    <a href="https://am66rbc3-create.github.io/">الرئيسية</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">فهرس العوالم</a>
+    <a href="https://am66rbc3-create.github.io/tree/">شجرة الموسوعة</a>
+    <a href="https://am66rbc3-create.github.io/atlas.html">الخريطة</a>
+  </div>
+  <div><h5>اتفرج</h5>
+    <a href="https://am66rbc3-create.github.io/explore/">استكشف</a>
+    <a href="https://am66rbc3-create.github.io/films.html">أفلام وثائقية</a>
+    <a href="https://am66rbc3-create.github.io/search.html">البحث</a>
+  </div>
+  <div><h5>عن المشاهدة</h5>
+    <a href="#hero">مختار النهاردة</a>
+    <a href="#q">دوّر على حاجة</a>
+  </div>
+  <div><h5>الأرقام</h5>
+    <a href="#all">١٤٦ فيديو</a>
+    <a href="#all">٢٥ عالم</a>
+    <a href="https://am66rbc3-create.github.io/worlds-index.html">٢١٬٨٤٤ عنصر</a>
+  </div>
+  <div class="cr">موسوعة العوالم — الفيديوهات مضمّنة من يوتيوب الرسمي، من غير تشغيل تلقائي.</div>
+</div></footer>
+
+<div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="المشغّل">
+  <div class="box">
+    <div class="fr" id="plfr"></div>
+    <div class="m"><div><h3 id="plt"></h3><p id="pls"></p></div><button class="x" id="plx" aria-label="إغلاق">✕</button></div>
+  </div>
+</div>
+
+<script>
+const V = [{"i":"koO0vYPSuLM","t":"كارثة انفيديا","k":"topic","w":"computing","wn":"الحوسبة","l":"الحوسبة","d":"١١:٠٢"},{"i":"ng9o0b2LZAM","t":"معركة اوكيناوا","k":"topic","w":"history","wn":"التاريخ","l":"المعارك","d":"١٣:٤٨"},{"i":"vgHDr6jF5jo","t":"غرير العسل | بلط.جي الحياة البرية","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"١٢:٠٢"},{"i":"m4R-MhokfkE","t":"معركة جزيرة شدوان","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٠:٠٥"},{"i":"pNVVyBDkYN0","t":"ليه الزلازل بتحصل؟","k":"topic","w":"earth","wn":"الأرض","l":"الأرض والجيولوجيا","d":"٩:٤١"},{"i":"YqWkx0LEHQ8","t":"تاريخ الكعبة المشرفة","k":"topic","w":"buildings","wn":"العمارة والمعالم","l":"معالم أساسية","d":"٩:٤٩"},{"i":"IiHDLcxlzZA","t":"فيروس هانتا","k":"topic","w":"medicine","wn":"الطب والصحة","l":"الطب","d":"٧:٢٠"},{"i":"_LvqOcLDQcQ","t":"الحياة البرية مسئولية","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"١١:١٣"},{"i":"ZCV76DWY3G0","t":"ترشيد استهلاك الطاقة","k":"topic","w":"energy","wn":"الطاقة","l":"الطاقة","d":"٥:٠٦"},{"i":"I1AUOMfd-1s","t":"الحرب الإيرانية","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٨:٥١"},{"i":"s6I1lMTP2aU","t":"أغرب الأكلات المصرية","k":"topic","w":"food","wn":"المطبخ","l":"المطبخ والأكل","d":"٩:٠٧"},{"i":"7k6_LkP_0p0","t":"كيف بدأ المتحف المصري الكبير","k":"topic","w":"egypt","wn":"الحضارة المصرية","l":"معالم مشهورة","d":"٩:٠٤"},{"i":"uVsw2TMh8R0","t":"معركة أجنادين | المعركة التي كسرت شوكة الروم","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٠:٣٧"},{"i":"243RRXfAG4o","t":"مشروع ايران النووي","k":"topic","w":"energy","wn":"الطاقة","l":"الطاقة","d":"٧:٥٠"},{"i":"5-rdSBya9Xk","t":"الحرب الإيرانية الصهيو.نية","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٩:٢٣"},{"i":"GGfyMsVHiew","t":"الاحتباس الحراري العالمي","k":"topic","w":"climate","wn":"المناخ","l":"المناخ والطقس","d":"٧:٣١"},{"i":"tMLZ01dNixU","t":"تاريخ قناة السويس","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"١٢:٣٣"},{"i":"L6LC1ypsHmc","t":"الصراع النووي بين الهند وباكستان","k":"topic","w":"energy","wn":"الطاقة","l":"الطاقة","d":"١٠:١٧"},{"i":"6axPGKHz1BU","t":"كيف سيتم اختيار بابا الفاتيكان القادم؟","k":"topic","w":"religion","wn":"الأديان","l":"الأديان والمقدسات","d":"٥:٤٦"},{"i":"QR-MO2Hyvws","t":"ChatGPT vs DeepSeek","k":"topic","w":"ai","wn":"الذكاء الاصطناعي","l":"نماذج لغوية","d":"٧:٠٥"},{"i":"tr2Z82liaZQ","t":"ليه بنكتئب في الشتاء؟","k":"topic","w":"medicine","wn":"الطب والصحة","l":"الطب","d":"٦:٢٦"},{"i":"dqlgJ6V0JWY","t":"مصر وتوطين السيارات","k":"topic","w":"transport","wn":"النقل","l":"النقل والمركبات","d":"٤:١٩"},{"i":"dZ_a1l-HGgA","t":"وباء صيني جديد","k":"topic","w":"medicine","wn":"الطب والصحة","l":"الطب","d":"٥:٥٦"},{"i":"BjHDFDuG41U","t":"معركة حطين","k":"topic","w":"history","wn":"التاريخ","l":"المعارك","d":"١٢:١٢"},{"i":"Sm_L-XBLMVw","t":"التعاون في مملكة الحيوانات","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"٨:١٩"},{"i":"nCRlxwGkm08","t":"أشهر الكلاب في التاريخ","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"٦:٥١"},{"i":"zcO6lTPn5-k","t":"معركة المنصورة الجوية","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٩:٥٠"},{"i":"rov_UVHt5sY","t":"أغرب الحروب في التاريخ","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"٩:٣٤"},{"i":"tLCGfGFBQ6U","t":"حقيقة الحوت القاتل","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"١١:٢٥"},{"i":"ogUydNNIl6w","t":"غزوة خيبر","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٩:٠٤"},{"i":"t1pXT6b5FOA","t":"أخطر العاب في العالم","k":"topic","w":"sport","wn":"الرياضة","l":"الرياضة","d":"٩:١٤"},{"i":"l3TgffRKeOY","t":"كيف بدأ الديناميت","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٧:٣٦"},{"i":"7k-lCbGfNs8","t":"السر وراء صعود شاومي السريع","k":"topic","w":"computing","wn":"الحوسبة","l":"الحوسبة","d":"١٠:١٨"},{"i":"6pMXhi39zP4","t":"المتحكم الحقيقي بالعالم","k":"topic","w":"money","wn":"الاقتصاد","l":"الاقتصاد","d":"٦:٥٣"},{"i":"9lYD25c4oK8","t":"أشهر القناصين في العالم","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٨:٠١"},{"i":"qmEh1b4xbKo","t":"سم العقارب | الذهب السائل | الجرام الواحد بقيمة 10000 دولار","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"٧:٣٨"},{"i":"FZGKl91H4xA","t":"الفضائيين سكان جوف الأرض | حقيقة المنطقة 51","k":"topic","w":"religion","wn":"الأديان","l":"الأديان والمقدسات","d":"١٣:٣١"},{"i":"WNklgh7LVtw","t":"أمريكا والحرب بالوكالة","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٠:٣٩"},{"i":"JzWFx9_NzGs","t":"حرب أكتوبر | خطة النصر المصرية","k":"topic","w":"history","wn":"التاريخ","l":"الحروب","d":"١٠:٠٢"},{"i":"3exHyjMlfWo","t":"إعصار دانيال المدمر | ماذا حدث في ليبيا؟","k":"topic","w":"climate","wn":"المناخ","l":"المناخ والطقس","d":"٦:٠٠"},{"i":"6qbHDjSw-to","t":"ظهور سمكة يوم القيامة","k":"topic","w":"religion","wn":"الأديان","l":"الأديان والمقدسات","d":"٦:٣٢"},{"i":"lWbYUhUgAdM","t":"هجوم الأبقار المقدسة | الكار.ثة التي هددت الانتخابات الهندية","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٦:٣٤"},{"i":"eBxKe1fahso","t":"تجارة الأعضاء | ياترى جسم الإنسان يعمل كام؟","k":"topic","w":"body","wn":"جسم الإنسان","l":"جسم الإنسان","d":"٩:٠٨"},{"i":"oxbOVFa54gg","t":"نيكولا تسلا | هل استخدم المصريين القدماء الأهرامات لتوليد الكهرباء؟","k":"topic","w":"egypt","wn":"الحضارة المصرية","l":"الحضارة المصرية","d":"٨:٤٤"},{"i":"5WwBxXOBszo","t":"أشرس الكائنات البحرية | إزاي تتعامل مع القروش؟","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"٨:٠٧"},{"i":"_euBhluWYd4","t":"صواريخ كوبا النووية","k":"topic","w":"energy","wn":"الطاقة","l":"الطاقة","d":"٨:٠٤"},{"i":"mwIBBFAF5NQ","t":"تاريخ القمار وتطبيقات الرهانات الإلكترونية","k":"topic","w":"money","wn":"الاقتصاد","l":"الاقتصاد","d":"٨:١٢"},{"i":"LiPPGyo2608","t":"الافروسنتريك (سرقة الحضارة المصرية)","k":"topic","w":"egypt","wn":"الحضارة المصرية","l":"الحضارة المصرية","d":"١١:٤٢"},{"i":"zEbcrg3INwk","t":"أقذر الاكلات في العالم","k":"topic","w":"food","wn":"المطبخ","l":"المطبخ والأكل","d":"٧:٢٧"},{"i":"4M0F1_cz7nU","t":"الحقيقة وراء حدوث الزلازل","k":"topic","w":"earth","wn":"الأرض","l":"الأرض والجيولوجيا","d":"٨:٢٢"},{"i":"3i9gVVlKwNo","t":"معركة نهاوند | نهاية دولة الفرس الساسانية","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٠:١٣"},{"i":"vWsNUJDYZpY","t":"الشيخ محمد متولي الشعراوي","k":"topic","w":"islamic","wn":"الحضارة الإسلامية","l":"العلماء","d":"٨:٣٣"},{"i":"jjIFjI9iRuo","t":"سيبيريا | أبرد مدينة في العالم","k":"topic","w":"climate","wn":"المناخ","l":"المناخ والطقس","d":"٦:٣٥"},{"i":"l4_V7KqfkkE","t":"الدولار والجنيه | الحقيقة وراء الدولار","k":"topic","w":"money","wn":"الاقتصاد","l":"الاقتصاد","d":"١٨:٥٨"},{"i":"bTt9I1Te2AU","t":"الكون 25 | التجربة الأكثر رعبًا","k":"topic","w":"space","wn":"الفضاء","l":"الفضاء","d":"٦:٤١"},{"i":"BBiHOAAhhbY","t":"معركة العلمين | نقطة تحول الحرب العالمية الثانية","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٠:٣٢"},{"i":"Upluc5e7MTk","t":"كوكب إيجار جديد","k":"topic","w":"space","wn":"الفضاء","l":"الفضاء","d":"٨:٤٩"},{"i":"ta3GWygUcCc","t":"ديربي المناخ","k":"topic","w":"climate","wn":"المناخ","l":"المناخ والطقس","d":"٦:٣٥"},{"i":"WYQf1kqNt7M","t":"الحرب العالمية الثالثة | الصراع النووي العالمي","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٩:٤٩"},{"i":"GHtPjhU6DM0","t":"أبطال الظل في حرب أكتوبر | الطيار المجنــون وصائد الدبابات","k":"topic","w":"history","wn":"التاريخ","l":"الحروب","d":"١١:١٢"},{"i":"ekPvEpwP_kk","t":"أغرب المخلوقات في أعماق المحيط","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"٧:٣٣"},{"i":"_122qITqVCM","t":"الملكة اليزابيث الثانية","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"٧:٣٢"},{"i":"YZg8sOk3RDk","t":"معركة عين جالوت","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٨:٥١"},{"i":"0IaRohvPtqw","t":"الحرب العالمية التالتة برو ماكس | الصين وتايوان","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٠:٢٤"},{"i":"9XYYbpgSVUc","t":"دراكولا مصاص الدماء","k":"topic","w":"religion","wn":"الأديان","l":"الأديان والمقدسات","d":"٧:٣٨"},{"i":"5DDKdCyeZe8","t":"تاريخ السيارات | صناعة أول سيارة فالتاريخ","k":"topic","w":"transport","wn":"النقل","l":"النقل والمركبات","d":"٩:٠٦"},{"i":"KBalxGjs8yU","t":"جدري القرود","k":"topic","w":"medicine","wn":"الطب والصحة","l":"الطب","d":"٦:٠٨"},{"i":"CMYtdHYLhBs","t":"كيف بدأ الراوتر | ياترى شركات النت بتدفع اشتراك النت لمين؟","k":"topic","w":"computing","wn":"الحوسبة","l":"الحوسبة","d":"٥:٥٠"},{"i":"k9k2GYreJfg","t":"روسيا وأوكرانيا | انهيار الاقتصاد العالمي","k":"topic","w":"money","wn":"الاقتصاد","l":"الاقتصاد","d":"٩:١١"},{"i":"Eyy2CsIsS1c","t":"راسبوتين .. الرجل الأخطر في تاريخ روسيا","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"٧:٣٥"},{"i":"ZTEoJd9TsGE","t":"أغرب الأمراض النفسية","k":"topic","w":"medicine","wn":"الطب والصحة","l":"الطب","d":"٨:٤٣"},{"i":"ywYDxR6-qco","t":"المدينة النائمة","k":"topic","w":"islamic","wn":"الحضارة الإسلامية","l":"الحضارة الإسلامية","d":"٦:٤٥"},{"i":"XFsklNUzwTs","t":"روسيا والحرب النووية | تعمل إيه لو اضرب عليك نووي؟","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٨:٤٨"},{"i":"mpFeZ2hMfFk","t":"الحرب العالمية الثالثة | روسيا وأوكرانيا","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٨:٠٨"},{"i":"zty57eAfU2E","t":"لغة الحيوانات | تفتكر الحيوانات بتتكلم مع بعضها؟","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"٦:٢٨"},{"i":"fxT9nK_rKqk","t":"سيف الله المسلول خالد بن الوليد","k":"topic","w":"history","wn":"التاريخ","l":"شخصيات أساسية","d":"١٨:٣٠"},{"i":"PAm_j-4XIF8","t":"الجينوم المصري | ياترى الجدعنة في جينات المصريين ولا دي جدعنة منهم؟","k":"topic","w":"body","wn":"جسم الإنسان","l":"جسم الإنسان","d":"٨:٢٩"},{"i":"clAcuYDaZ1g","t":"هل يستطيع الإنسان القضاء على العفن البني في البطاطس؟","k":"topic","w":"plants","wn":"النبات","l":"النبات","d":"٧:٢٧"},{"i":"HAX42bQ0tYE","t":"بلازما الدم","k":"topic","w":"body","wn":"جسم الإنسان","l":"جسم الإنسان","d":"٤:٤٦"},{"i":"AMUwg80mHzw","t":"البلاتفورم: حياة النحل","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"١٠:٣٨"},{"i":"g_x356-r2G0","t":"سمكة التونة العنيدة | إنها عنيدة حقًا يا جون","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"٦:٢٩"},{"i":"JUZtFL3OFSE","t":"المزرعة الصينية | أشرس معركة دبابات في حرب أكتوبر","k":"topic","w":"history","wn":"التاريخ","l":"الحروب","d":"١١:٣٨"},{"i":"3nz0UTZkqzs","t":"بشر خارقين للطبيعة","k":"topic","w":"body","wn":"جسم الإنسان","l":"جسم الإنسان","d":"٩:٠١"},{"i":"54SyMbtuq8k","t":"صدام حسين المجيد:  مهيب الركن أم ديكتاتور القرن؟","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"٢٣:١٨"},{"i":"E6UWGWRL19M","t":"أكثر النباتات سمية","k":"topic","w":"plants","wn":"النبات","l":"النبات","d":"٦:٣٩"},{"i":"KGZBHEiDoSM","t":"مناسك الحج","k":"topic","w":"religion","wn":"الأديان","l":"الأديان والمقدسات","d":"٩:٥٦"},{"i":"fzBciPgo2yU","t":"ضمور العضلات الشوكي - حكاية الطفل رشيد","k":"topic","w":"body","wn":"جسم الإنسان","l":"جسم الإنسان","d":"٦:٠٤"},{"i":"2ysc_Fkbd7M","t":"إزاي الدواء بيشتغل؟","k":"topic","w":"medicine","wn":"الطب والصحة","l":"الطب","d":"٦:٤٢"},{"i":"dKjKacoMvaE","t":"حيوانات مهددة بالانقراض","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"١٢:٠٨"},{"i":"2Xv0DJYcc7w","t":"أصل الإشاعة - الكركدية وضغط الدم","k":"topic","w":"food","wn":"المطبخ","l":"المطبخ والأكل","d":"٣:٠٩"},{"i":"5HzcpbDwMR4","t":"أقصر الحروب في التاريخ","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"١٠:٠٣"},{"i":"ro-4a3bznUA","t":"مسحراتي المحروسة - مخاطر الإنترنت","k":"topic","w":"computing","wn":"الحوسبة","l":"الحوسبة","d":"٤:٢٥"},{"i":"Jd0aYnDN9xo","t":"أكثر الحيوانات سُمية","k":"topic","w":"animal","wn":"الحيوان","l":"الحيوان","d":"٧:٥٤"},{"i":"qONQu_s4V2s","t":"\"إيفر جرين\" الحقيقة وراء السفينة الجانحة","k":"topic","w":"transport","wn":"النقل","l":"النقل والمركبات","d":"١٢:١٣"},{"i":"7RjMnzuo5HQ","t":"يهود الفلاشا وسر علاقتهم بأزمة سد النهضة","k":"topic","w":"water","wn":"الماء","l":"الماء والأنهار","d":"١٦:٢٧"},{"i":"jdV3bxziz4c","t":"الحقيقة وراء برج فيصل","k":"topic","w":"buildings","wn":"العمارة والمعالم","l":"العمارة والمباني","d":"٦:١٨"},{"i":"_sT1xSsSgC4","t":"عمر المختار  اسد الصحراء","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"١٣:٠٦"},{"i":"JrzzIcHuqWk","t":"ليه بنحب الأكل السريع","k":"topic","w":"food","wn":"المطبخ","l":"المطبخ والأكل","d":"٩:٥٧"},{"i":"AcW_aJQiiM4","t":"أغلى واغرب الاكلات","k":"topic","w":"food","wn":"المطبخ","l":"المطبخ والأكل","d":"٨:٣٠"},{"i":"evsb-WwUskM","t":"بابلو إسكوبار - أخطر مجرم في العالم","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"١٤:٤٢"},{"i":"Wgyq1V1334o","t":"حكم قراقوش","k":"topic","w":"history","wn":"التاريخ","l":"التاريخ","d":"٧:٠٣"},{"i":"Es_F1ipF0Jg","t":"إزاي بتسمع صوتك؟","k":"topic","w":"physics","wn":"الفيزياء","l":"الفيزياء","d":"٥:٥٠"},{"i":"r6_X8skI5G0","t":"تاريخ السينما","k":"topic","w":"art","wn":"الفن","l":"الفن","d":"١٢:١٩"},{"i":"h7r3-HN6-q4","t":"الجهاز الهضمي","k":"topic","w":"body","wn":"جسم الإنسان","l":"جسم الإنسان","d":"١٠:٠٦"},{"i":"_sYjstQ8TwI","t":"النباتية","k":"topic","w":"plants","wn":"النبات","l":"النبات","d":"١٠:٣١"},{"i":"fI3ainLCjg4","t":"النمرود - أعظم جبابرة الأرض","k":"topic","w":"islamic","wn":"الحضارة الإسلامية","l":"الحضارة الإسلامية","d":"٨:٤٥"},{"i":"1COK5oMfdms","t":"حرق السعرات الحرارية","k":"topic","w":"medicine","wn":"الطب والصحة","l":"الصحة","d":"٧:١١"},{"i":"_zvUYjckAfM","t":"حرب أكتوبر 1973","k":"topic","w":"history","wn":"التاريخ","l":"الحروب","d":"٢٤:١٨"},{"i":"KSHbwz5NBSY","t":"\" البلاتفورم - الإبادة النووية \" هيروشيما و نجازاكي","k":"topic","w":"energy","wn":"الطاقة","l":"الطاقة","d":"١٠:١١"},{"i":"ky0m2s-CPNE","t":"أصل الإشاعة - هل اللانشون لحم فئران؟","k":"topic","w":"food","wn":"المطبخ","l":"المطبخ والأكل","d":"٦:٢١"},{"i":"6KhgD4ERZ-c","t":"حصار مكة","k":"topic","w":"islamic","wn":"الحضارة الإسلامية","l":"الحضارة الإسلامية","d":"٨:١٩"},{"i":"paHcM0q0RLU","t":"كوبري قصر النيل","k":"topic","w":"buildings","wn":"العمارة والمعالم","l":"العمارة والمباني","d":"٥:٤٣"},{"i":"Jg58QPjyYTs","t":"ألمانيا بعد الحرب","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٢:١٢"},{"i":"6HKzevncR-U","t":"معركة القادسية","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"١٠:٢٥"},{"i":"uRzR1wf9g2c","t":"الأهرامات","k":"topic","w":"egypt","wn":"الحضارة المصرية","l":"الحضارة المصرية","d":"٩:٣٢"},{"i":"mlt_qoa4NjI","t":"أصل الجبنة","k":"topic","w":"food","wn":"المطبخ","l":"المطبخ والأكل","d":"٦:٤١"},{"i":"KBMTl-Abk74","t":"غزوة مؤتة","k":"topic","w":"weapons","wn":"الأسلحة","l":"الأسلحة والتاريخ العسكري","d":"٨:٢١"},{"i":"GTX_fIHeaR4","t":"معركة اليرموك","k":"topic","w":"history","wn":"التاريخ","l":"المعارك","d":"١٠:٥١"},{"i":"M9ELNlpv2kA","t":"دافنشي و الموناليزا","k":"topic","w":"art","wn":"الفن","l":"أعمال وعباقرة أساسيون","d":"٦:٣٥"},{"i":"v2PsRcbyOTg","t":"الشاي","k":"topic","w":"food","wn":"المطبخ","l":"المطبخ والأكل","d":"٤:٤٨"},{"i":"X-LgC9Dsp30","t":"التوهم المرضي","k":"topic","w":"medicine","wn":"الطب والصحة","l":"الطب","d":"٥:٢١"},{"i":"rZeZNBG8Z5c","t":"مدينة أطلانتس","k":"topic","w":"religion","wn":"الأديان","l":"الأديان والمقدسات","d":"٦:٢٦"},{"i":"PRfi_aOxPqY","t":"لعنة الفراعنة","k":"topic","w":"egypt","wn":"الحضارة المصرية","l":"الحضارة المصرية","d":"٥:٤٨"},{"i":"1WUYYEZzdRE","t":"نقل معبد أبوسمبل","k":"topic","w":"egypt","wn":"الحضارة المصرية","l":"الحضارة المصرية","d":"٧:٠٥"},{"i":"GEcQK2X5dbE","t":"تمثال الحرية","k":"topic","w":"buildings","wn":"العمارة والمعالم","l":"معالم أساسية","d":"٦:٢٤"},{"i":"MwyoBb7aIXU","t":"كيف بدأ الموبايل","k":"topic","w":"computing","wn":"الحوسبة","l":"الحوسبة","d":"٥:٥٥"},{"i":"kvNdMFM3eBM","t":"حكاية الإنترنت","k":"topic","w":"computing","wn":"الحوسبة","l":"الحوسبة","d":"٣:١٠"},{"i":"S17mcfzFUmY","t":"الحقيقة وراء مناخير أبوالهول","k":"topic","w":"egypt","wn":"الحضارة المصرية","l":"الحضارة المصرية","d":"٢:٣٦"},{"i":"wTNrwjhKNyw","t":"رحلة في المجموعة الشمسية — وثائقي قصير","k":"film","w":"film","wn":"أفلام وثائقية","l":"ما الفرق بين ؟","d":"١٥:٢١"},{"i":"5z4Tl-g3OTY","t":"A Journey around the Solar System","k":"film","w":"film","wn":"أفلام وثائقية","l":"Kosmo","d":"١:١٤:٤٢"},{"i":"YcmJP5p6kvA","t":"A Journey to the Edge of the Solar System","k":"film","w":"film","wn":"أفلام وثائقية","l":"Kosmo","d":"٢:٣٦:٢٩"},{"i":"lXmlQqMn4Vs","t":"الحضارة المصرية القديمة — التاريخ الكامل","k":"film","w":"film","wn":"أفلام وثائقية","l":"وثائقي غمرة","d":"٥١:٠٦"},{"i":"7_gdEc1YVjI","t":"مصر القديمة — حلقات مجمعة","k":"film","w":"film","wn":"أفلام وثائقية","l":"عشوائيات","d":"١:٥٩:٥٢"},{"i":"CskfvgEItPA","t":"The ENTIRE History of Egypt","k":"film","w":"film","wn":"أفلام وثائقية","l":"Beginning To Now","d":"١:٣٧:١٥"},{"i":"ElWG0_kjy_Y","t":"Mona Lisa — Great Art Explained","k":"film","w":"film","wn":"أفلام وثائقية","l":"Great Art Explained","d":"٣٢:٥٣"},{"i":"DtaVAml0WcQ","t":"The Birth of Venus — Great Art Explained","k":"film","w":"film","wn":"أفلام وثائقية","l":"Great Art Explained","d":"١٨:٣٢"},{"i":"wrj-JztWjwo","t":"Guns: The Evolution of Firearms","k":"film","w":"film","wn":"أفلام وثائقية","l":"LionHeart FilmWorks","d":"٤:١٧:٤٠"},{"i":"Gjeogkc3clU","t":"أكلات أصلها مصري","k":"film","w":"film","wn":"أفلام وثائقية","l":"القناة الأولى المصرية","d":"٢٢:٤٢"},{"i":"_xyb-0L9GyA","t":"Cuisine and Culture in the Arab World","k":"film","w":"film","wn":"أفلام وثائقية","l":"Library of Congress","d":"١:١١:١٤"},{"i":"Cj00iZMQ4qk","t":"جولة من داخل المتحف المصري قبل الافتتاح","k":"film","w":"film","wn":"أفلام وثائقية","l":"Mohamed elhady محمد الهادي","d":"٢٥:١٧"},{"i":"VHqlpwUSKCY","t":"المتحف المصري الكبير — مصر بتكتب التاريخ","k":"film","w":"film","wn":"أفلام وثائقية","l":"أحمد حمدي Ahmed Hamdy","d":"٢٥:٤٠"},{"i":"M3g39UZpjnY","t":"Inside The Grand Egyptian Museum","k":"film","w":"film","wn":"أفلام وثائقية","l":"Curtis Ryan Woodside","d":"٥٢:٠٥"},{"i":"MNkByVm4vTw","t":"القانون البحري — المنهج كامل | 18 عنصرًا في فيديو واحد","k":"ours","w":"ours","wn":"فيديوهاتنا","l":"حقوق القاهرة — سنة رابعة","d":"١:٢٧:٤٠"},{"i":"kMrdHTS7zlA","t":"القانون الجوي — المنهج كامل | 14 عنصرًا في فيديو واحد","k":"ours","w":"ours","wn":"فيديوهاتنا","l":"حقوق القاهرة — سنة رابعة","d":null},{"i":"GCJRVbWFRDk","t":"العقود الإدارية — المنهج كامل | 24 عنصرًا في فيديو واحد","k":"ours","w":"ours","wn":"فيديوهاتنا","l":"حقوق القاهرة — سنة رابعة","d":null},{"i":"JI_x_dm-JQg","t":"التأمينات الاجتماعية — المنهج كامل | 26 عنصرًا في فيديو واحد","k":"ours","w":"ours","wn":"فيديوهاتنا","l":"حقوق القاهرة — سنة رابعة","d":null}];
+const HERO_IDS = ["7k6_LkP_0p0", "fxT9nK_rKqk", "ng9o0b2LZAM", "vgHDr6jF5jo", "koO0vYPSuLM"];
+</script>
+<script>
+(function(){
+  "use strict";
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var AR="٠١٢٣٤٥٦٧٨٩";
+  function ar(x){return String(x).replace(/[0-9]/g,function(c){return AR[+c]})}
+  function arn(n){return ar(String(n)).replace(/,/g,"٬")}
+  function thumb(id,big){
+    return "https://i.ytimg.com/vi/"+id+"/"+(big?"hq720":"mqdefault")+".jpg";
+  }
+  var KIND_LABEL={topic:"",film:"فيلم وثائقي",ours:"فيديوهاتنا"};
+
+  /* ---------- normalize for search ---------- */
+  function norm(s){
+    return (s||"").toString().toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
+      .replace(/[^\w\u0600-\u06FF ]/g," ").replace(/\s+/g," ").trim();
+  }
+  V.forEach(function(v){ v._s=norm(v.t+" "+(v.l||"")+" "+(v.wn||"")+" "+(KIND_LABEL[v.k]||"")); });
+
+  /* ---------- card ---------- */
+  function card(v){
+    var b=document.createElement("button");
+    b.className="vc"; b.type="button";
+    b.setAttribute("data-id",v.i);
+    b.setAttribute("aria-label","اتفرج: "+v.t);
+    var meta=[v.wn,v.l&&v.l!==v.wn?v.l:"",v.d?v.d:""].filter(Boolean).join(" · ");
+    b.innerHTML='<img loading="lazy" decoding="async" alt="" src="'+thumb(v.i,false)+'">'+
+      '<span class="sh"></span>'+
+      '<span class="vb"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>'+
+      (v.d?'<span class="vd">'+v.d+'</span>':'')+
+      '<span class="vt">'+esc(v.t)+'</span>'+
+      '<span class="vm">'+esc(meta)+'</span>';
+    var im=b.querySelector("img");
+    im.addEventListener("error",function(){
+      if(im.dataset.f)return; im.dataset.f="1";
+      im.src="https://i.ytimg.com/vi/"+v.i+"/hqdefault.jpg";
+    });
+    b.addEventListener("click",function(){ open(v); });
+    return b;
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+  /* ---------- rails ---------- */
+  var byWorld={}, order=[];
+  V.forEach(function(v){
+    if(!byWorld[v.w]){byWorld[v.w]=[];order.push(v.w)}
+    byWorld[v.w].push(v);
+  });
+  var WORLD_ORDER=["film","ours"].concat(order.filter(function(k){return k!=="film"&&k!=="ours"})
+    .sort(function(a,b){return byWorld[b].length-byWorld[a].length}));
+  var BIG=4;
+  var main=$("#main");
+
+  function railEl(title,list,opts){
+    opts=opts||{};
+    var sec=document.createElement("section");
+    sec.className="rail rv";
+    if(opts.id)sec.id=opts.id;
+    var h=document.createElement("div"); h.className="rh";
+    h.innerHTML="<h2>"+esc(title)+"</h2><span>"+arn(list.length)+(list.length===1?" فيديو":" فيديو")+"</span>";
+    var tr=document.createElement("div"); tr.className="track";
+    list.forEach(function(v){tr.appendChild(card(v))});
+    sec.appendChild(h); sec.appendChild(tr);
+    return sec;
+  }
+
+  function buildAll(){
+    main.innerHTML="";
+    /* continue watching */
+    var cw=readCW();
+    if(cw.length){
+      var sec=document.createElement("section");
+      sec.className="rail rv"; sec.id="cont";
+      var h=document.createElement("div"); h.className="rh";
+      h.innerHTML="<h2>كمّل اللي بدأته</h2><span>"+arn(cw.length)+" فيديو</span>";
+      var tr=document.createElement("div"); tr.className="track";
+      cw.forEach(function(c){
+        var v=V.filter(function(x){return x.i===c.i})[0];
+        if(!v)return;
+        var el=card(v); el.classList.add("cont");
+        var pg=document.createElement("span"); pg.className="pg"; pg.innerHTML="<i style='width:"+Math.min(92,Math.max(6,c.p||8))+"%'></i>";
+        el.appendChild(pg);
+        tr.appendChild(el);
+      });
+      sec.appendChild(h); sec.appendChild(tr);
+      if(tr.children.length)main.appendChild(sec);
+    }
+    /* per world */
+    WORLD_ORDER.forEach(function(k){
+      var list=byWorld[k];
+      if(k!=="film"&&k!=="ours"&&list.length<BIG)return;
+      var title=k==="film"?"أفلام وثائقية":(k==="ours"?"فيديوهاتنا":list[0].wn);
+      main.appendChild(railEl(title,list));
+    });
+    /* small worlds together */
+    var small=[];
+    order.forEach(function(k){ if(k!=="film"&&k!=="ours"&&byWorld[k].length<BIG) small=small.concat(byWorld[k]); });
+    if(small.length)main.appendChild(railEl("عوالم متنوعة",small));
+
+    /* all */
+    var all=document.createElement("section");
+    all.className="sec rv"; all.id="all";
+    all.innerHTML='<div class="rh"><h2>كل الفيديوهات</h2><span>'+arn(V.length)+' فيديو</span></div>';
+    var g=document.createElement("div"); g.className="grid";
+    V.forEach(function(v){g.appendChild(card(v))});
+    all.appendChild(g);
+    main.appendChild(all);
+    reveal();
+  }
+
+  /* ---------- chips ---------- */
+  function buildChips(){
+    var box=$("#chips"); box.innerHTML="";
+    var all=document.createElement("button");
+    all.textContent="الكل"; all.className="on"; all.dataset.k="";
+    all.addEventListener("click",function(){ setChip(""); });
+    box.appendChild(all);
+    WORLD_ORDER.forEach(function(k){
+      if(k!=="film"&&k!=="ours"&&byWorld[k].length<BIG)return;
+      var b=document.createElement("button");
+      b.textContent=k==="film"?"أفلام":(k==="ours"?"فيديوهاتنا":byWorld[k][0].wn);
+      b.dataset.k=k;
+      b.addEventListener("click",function(){ setChip(k); });
+      box.appendChild(b);
+    });
+  }
+  var curChip="";
+  function setChip(k){
+    curChip=k;
+    $$("#chips button").forEach(function(b){b.classList.toggle("on",b.dataset.k===k)});
+    if(k){
+      var list=byWorld[k]||[];
+      main.innerHTML="";
+      var sec=document.createElement("section");
+      sec.className="sec";
+      var t=k==="film"?"أفلام وثائقية":(k==="ours"?"فيديوهاتنا":list[0].wn);
+      sec.innerHTML='<div class="rh"><h2>'+esc(t)+'</h2><span>'+arn(list.length)+' فيديو</span></div>';
+      var g=document.createElement("div"); g.className="grid";
+      list.forEach(function(v){g.appendChild(card(v))});
+      sec.appendChild(g); main.appendChild(sec);
+      window.scrollTo({top:$(".bar").offsetTop-60,behavior:"smooth"});
+    }else{
+      buildAll();
+    }
+  }
+
+  /* ---------- search ---------- */
+  var q=$("#q"), qclr=$("#qclr");
+  q.addEventListener("input",function(){
+    var s=norm(q.value);
+    qclr.hidden=!q.value;
+    if(!s){ setChip(curChip); return; }
+    var res=V.filter(function(v){return s.split(" ").every(function(w){return v._s.indexOf(w)>-1})});
+    main.innerHTML="";
+    var sec=document.createElement("section");
+    sec.className="sec";
+    sec.innerHTML='<div class="rh"><h2>نتايج البحث</h2><span>'+arn(res.length)+' فيديو</span></div>';
+    if(!res.length){
+      var e=document.createElement("div"); e.className="empty";
+      e.innerHTML="<b>مفيش حاجة بالاسم ده</b>جرّب كلمة تانية، أو اسم عالم زي «الأسلحة» أو «الطب».";
+      sec.appendChild(e);
+    }else{
+      var g=document.createElement("div"); g.className="grid";
+      res.forEach(function(v){g.appendChild(card(v))});
+      sec.appendChild(g);
+    }
+    main.appendChild(sec);
+  });
+  qclr.addEventListener("click",function(){q.value="";qclr.hidden=true;setChip("");q.focus()});
+
+  /* ---------- player ---------- */
+  var pl=$("#pl"), plfr=$("#plfr"), plt=$("#plt"), pls=$("#pls");
+  var lastFocus=null;
+  function open(v){
+    lastFocus=document.activeElement;
+    plfr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.i+'?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="'+esc(v.t)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    plt.textContent=v.t;
+    pls.textContent=[v.wn,v.l&&v.l!==v.wn?v.l:"",v.d?v.d:""].filter(Boolean).join(" · ");
+    pl.classList.add("on");
+    document.body.style.overflow="hidden";
+    saveCW(v);
+    setTimeout(function(){ $("#plx").focus(); },60);
+  }
+  function close(){
+    pl.classList.remove("on");
+    document.body.style.overflow="";
+    setTimeout(function(){plfr.innerHTML="";},200);
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  $("#plx").addEventListener("click",close);
+  pl.addEventListener("click",function(e){ if(e.target===pl) close(); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&pl.classList.contains("on")) close(); });
+
+  /* ---------- continue watching ---------- */
+  var KEY="explore_continue_v1";
+  function readCW(){
+    try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(a)?a.slice(0,12):[] }catch(e){ return [] }
+  }
+  function saveCW(v){
+    try{
+      var a=readCW().filter(function(x){return x.i!==v.i});
+      a.unshift({i:v.i,t:v.t,w:v.wn,at:Date.now(),p:8});
+      localStorage.setItem(KEY,JSON.stringify(a.slice(0,12)));
+    }catch(e){}
+  }
+
+  /* ---------- hero ---------- */
+  var hIdx=0, hList=HERO_IDS.map(function(id){return V.filter(function(v){return v.i===id})[0]}).filter(Boolean);
+  function paintHero(k){
+    var v=hList[k]; if(!v)return;
+    hIdx=k;
+    var img=$("#himg");
+    img.src="https://i.ytimg.com/vi/"+v.i+"/maxresdefault.jpg";
+    img.onerror=function(){
+      if(!img.dataset.f){img.dataset.f="1";img.src="https://i.ytimg.com/vi/"+v.i+"/hq720.jpg";}
+      else if(img.dataset.f==="1"){img.dataset.f="2";img.src="https://i.ytimg.com/vi/"+v.i+"/hqdefault.jpg";}
+    };
+    img.alt="";
+    $("#htitle").textContent=v.t;
+    $("#hmeta").textContent=[v.wn,v.l,v.d].filter(Boolean).join(" · ");
+    $$("#hdots button").forEach(function(b,i){b.classList.toggle("on",i===k)});
+    $("#hplay").onclick=function(){open(v)};
+  }
+  function buildHero(){
+    var box=$("#hdots"); box.innerHTML="";
+    hList.forEach(function(v,i){
+      var b=document.createElement("button");
+      b.type="button"; b.setAttribute("aria-label","اختيار "+(i+1));
+      b.addEventListener("click",function(){paintHero(i)});
+      box.appendChild(b);
+    });
+    var d=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);
+    paintHero(hList.length?d%hList.length:0);
+  }
+
+  /* ---------- reveal ---------- */
+  function reveal(){
+    var els=$$(".rv");
+    if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("on")});return}
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}});
+    },{rootMargin:"0px 0px -40px 0px",threshold:.03});
+    els.forEach(function(e){io.observe(e)});
+    setTimeout(function(){els.forEach(function(e){e.classList.add("on")})},2200);
+  }
+
+  /* ---------- drawer ---------- */
+  (function(){
+    var b=$("#smbtn"),m=$("#smenu"),x=$("#smx");
+    if(b)b.addEventListener("click",function(){m.classList.add("on");document.body.style.overflow="hidden"});
+    if(x)x.addEventListener("click",function(){m.classList.remove("on");document.body.style.overflow=""});
+  })();
+
+  buildHero(); buildChips(); buildAll();
+})();
+</script>
+</body></html>
