@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حدّد مكان الوجع</title>
+<meta name="theme-color" content="#faf9f6">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0 auto;padding:16px 14px 34px;background:#faf9f6;color:#1f2933;max-width:520px;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.6;font-size:16px}
+  h1{font-size:20px;margin:0 0 2px;font-weight:700;letter-spacing:-.2px}
+  .sub{color:#6b7785;font-size:13.5px;margin-bottom:10px}
+  .stage{position:relative;background:#fff;border:1px solid #e6e3dc;border-radius:18px;
+    padding:6px 0 0;overflow:hidden}
+  svg{display:block;width:100%;height:auto;touch-action:manipulation}
+  .body-line{fill:#fdfdfb;stroke:#2b3a45;stroke-width:1.6;stroke-linejoin:round}
+  .thin{fill:none;stroke:#8d9aa6;stroke-width:1;stroke-linecap:round}
+  .spine{fill:none;stroke:#b3bdc7;stroke-width:1.2}
+  .tick{stroke:#c9d1d9;stroke-width:1}
+  .hit{fill:transparent;cursor:crosshair}
+  .mark{pointer-events:none}
+  .mark circle.dot{fill:#d61f2b;stroke:#fff;stroke-width:2.5}
+  .mark circle.halo{fill:#d61f2b;opacity:.16}
+  .mark line{stroke:#d61f2b;stroke-width:1.2;opacity:.5}
+  .legend{display:flex;justify-content:space-between;align-items:center;gap:8px;
+    font-size:11.5px;color:#8b96a1;padding:6px 12px 9px}
+  .result{margin-top:12px;background:#fff;border:1px solid #e6e3dc;border-radius:16px;padding:14px}
+  .empty{color:#8b96a1;font-size:14px;text-align:center;padding:8px 0}
+  .code{font-size:28px;font-weight:800;letter-spacing:-.3px;color:#1f2933;line-height:1.15;
+    direction:rtl;text-align:right}
+  .code b{font-family:ui-monospace,Menlo,monospace;color:#d61f2b;direction:ltr;unicode-bidi:isolate;
+    font-size:30px;margin-inline-end:2px}
+  .code .sep{color:#c3ccd4;font-weight:600;margin:0 4px}
+  .code span.side{font-size:17px;font-weight:700;color:#1f2933}
+  .rows{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .kv{background:#f6f4ef;border-radius:11px;padding:8px 10px}
+  .kv .k{font-size:11.5px;color:#8b96a1}
+  .kv .v{font-size:14.5px;font-weight:700;margin-top:1px}
+  .btns{display:flex;gap:8px;margin-top:12px}
+  button{flex:1;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+  button:active{transform:scale(.99)}
+  .copy{background:#1f2933;color:#fff}
+  .clear{background:#f0ede6;color:#3d4b57;border:1px solid #e2ded5}
+  .hint{margin-top:9px;font-size:11.5px;color:#98a2ac;text-align:center}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(70px);
+    background:#1f2933;color:#fff;padding:10px 16px;border-radius:11px;font-size:13.5px;
+    transition:.25s;opacity:0;pointer-events:none}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+
+<h1>حدّد مكان الوجع</h1>
+<div class="sub">دوس على مكان الوجع في الرسمة بالظبط.</div>
+
+<div class="stage">
+  <svg id="back" viewBox="0 0 320 340" role="img" aria-label="رسمة ظهر بشري من الخلف">
+    <path id="torso" class="body-line" d="M148 42
+      C136 44 122 47 110 50
+      L84 58
+      C76 60 72 66 71 74
+      C69 104 74 146 78 188
+      C81 222 85 254 87 276
+      C88 290 92 297 101 300
+      C123 304 141 305 160 305
+      C179 305 197 304 219 300
+      C228 297 232 290 233 276
+      C235 254 239 222 242 188
+      C246 146 251 104 249 74
+      C248 66 244 60 236 58
+      L210 50
+      C198 47 184 44 172 42
+      C167 36 153 36 148 42
+      Z"/>
+
+    <!-- لوح الكتف -->
+    <path class="thin" d="M184 72 L183 114"/>
+    <path class="thin" d="M184 82 L206 89"/>
+    <path class="thin" d="M136 72 L137 114"/>
+    <path class="thin" d="M136 82 L114 89"/>
+
+    <!-- العمود الفقري -->
+    <path class="spine" d="M160 46 L160 290"/>
+    <g id="ticks"></g>
+
+    <!-- الحوض -->
+    <path class="thin" d="M138 252 C149 262 156 270 160 280 C164 270 171 262 182 252" opacity=".7"/>
+
+    <path id="hitarea" class="hit" d="M148 42
+      C136 44 122 47 110 50
+      L84 58
+      C76 60 72 66 71 74
+      C69 104 74 146 78 188
+      C81 222 85 254 87 276
+      C88 290 92 297 101 300
+      C123 304 141 305 160 305
+      C179 305 197 304 219 300
+      C228 297 232 290 233 276
+      C235 254 239 222 242 188
+      C246 146 251 104 249 74
+      C248 66 244 60 236 58
+      L210 50
+      C198 47 184 44 172 42
+      C167 36 153 36 148 42
+      Z"/>
+
+    <g id="marker" class="mark hidden">
+      <circle class="halo" r="15"/>
+      <circle class="dot" r="6.5"/>
+      <line x1="-24" y1="0" x2="-11" y2="0"/>
+      <line x1="11" y1="0" x2="24" y2="0"/>
+      <line x1="0" y1="-24" x2="0" y2="-11"/>
+      <line x1="0" y1="11" x2="0" y2="24"/>
+    </g>
+  </svg>
+
+  <div class="legend">
+    <span>الرسمة من ورا — يمينك على يمين الصورة</span>
+    <span>من الرقبة للحوض</span>
+  </div>
+</div>
+
+<div class="result" id="result">
+  <div class="empty" id="empty">لسه محددتش مكان — دوس على الرسمة.</div>
+  <div class="hidden" id="picked">
+    <div class="code"><b id="code">—</b><span class="sep">·</span><span class="side" id="sideTxt"></span></div>
+    <div class="rows">
+      <div class="kv"><div class="k">المستوى</div><div class="v" id="levelTxt">—</div></div>
+      <div class="kv"><div class="k">بالنسبة للعمود</div><div class="v" id="side2">—</div></div>
+    </div>
+    <div class="btns">
+      <button class="copy" id="copyBtn">انسخ</button>
+      <button class="clear" id="clearBtn">امسح</button>
+    </div>
+  </div>
+</div>
+
+<div class="hint">ده تحديد مكان بس — مش تشخيص طبي.</div>
+<div class="toast" id="toast">اتنسخ ✓</div>
+
+<script>
+(function(){
+  var svg = document.getElementById("back");
+  var hit = document.getElementById("hitarea");
+  var marker = document.getElementById("marker");
+  var SPINE_X = 160, CENTER_TOL = 15;
+  var state = null;
+
+  // علامات صغيرة على العمود الفقري
+  var ticks = document.getElementById("ticks");
+  var ns = "http://www.w3.org/2000/svg";
+  for (var y = 72; y <= 284; y += 12) {
+    var ln = document.createElementNS(ns, "line");
+    ln.setAttribute("x1", SPINE_X - 5); ln.setAttribute("x2", SPINE_X + 5);
+    ln.setAttribute("y1", y); ln.setAttribute("y2", y);
+    ln.setAttribute("class", "tick");
+    ticks.appendChild(ln);
+  }
+
+  // المستويات: من الرقبة للحوض
+  var BANDS = [
+    {max: 68,  name: "رقبة",        codes: ["C7"],                                  label: "الرقبة"},
+    {max: 124, name: "أعلى الظهر",  codes: ["T1","T2","T3","T4"],                   label: "أعلى الظهر"},
+    {max: 192, name: "منتصف الظهر", codes: ["T5","T6","T7","T8"],                   label: "منتصف الظهر"},
+    {max: 264, name: "أسفل الظهر",  codes: ["T9","T10","T11","T12","L1","L2","L3","L4","L5"], label: "أسفل الظهر"},
+    {max: 308, name: "الحوض",       codes: ["S1"],                                  label: "الحوض"}
+  ];
+
+  function levelFor(y){
+    var top = 44;
+    for (var i = 0; i < BANDS.length; i++){
+      var b = BANDS[i];
+      if (y < b.max || i === BANDS.length - 1){
+        var span = (b.max - top) / b.codes.length;
+        var idx = Math.floor((y - top) / span);
+        if (idx < 0) idx = 0;
+        if (idx >= b.codes.length) idx = b.codes.length - 1;
+        return {code: b.codes[idx], name: b.name, label: b.label};
+      }
+      top = b.max;
+    }
+  }
+
+  function sideFor(x){
+    var d = x - SPINE_X;
+    if (Math.abs(d) <= CENTER_TOL) return {key: "center", text: "على العمود"};
+    return {key: d > 0 ? "right" : "left", text: d > 0 ? "يمين العمود" : "شمال العمود"};
+  }
+
+  function toSvg(evt){
+    var pt = svg.createSVGPoint();
+    var src = evt.touches && evt.touches[0] ? evt.touches[0] : evt;
+    pt.x = src.clientX; pt.y = src.clientY;
+    var m = svg.getScreenCTM();
+    if (!m) return null;
+    return pt.matrixTransform(m.inverse());
+  }
+
+  function inside(p){
+    try { return hit.isPointInFill(p); } catch(e){ return true; }
+  }
+
+  function place(p){
+    if (!p) return;
+    if (!inside(p)){
+      toast("دوس جوه الضهر");
+      return;
+    }
+    var lvl = levelFor(p.y), side = sideFor(p.x);
+    state = {code: lvl.code, level: lvl.name, side: side.text, x: p.x, y: p.y};
+    marker.setAttribute("transform", "translate(" + p.x + "," + p.y + ")");
+    marker.classList.remove("hidden");
+    document.getElementById("empty").classList.add("hidden");
+    document.getElementById("picked").classList.remove("hidden");
+    document.getElementById("code").textContent = lvl.code;
+    document.getElementById("sideTxt").textContent = side.text;
+    document.getElementById("levelTxt").textContent = lvl.name;
+    document.getElementById("side2").textContent = side.text;
+  }
+
+  svg.addEventListener("click", function(e){ place(toSvg(e)); });
+  svg.addEventListener("touchend", function(e){
+    if (e.changedTouches && e.changedTouches.length){
+      e.preventDefault();
+      place(toSvg({clientX: e.changedTouches[0].clientX, clientY: e.changedTouches[0].clientY}));
+    }
+  }, {passive:false});
+
+  function fullText(){
+    if (!state) return "";
+    return state.code + " · " + state.side + " — " + state.level;
+  }
+
+  function toast(msg){
+    var t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(t._h);
+    t._h = setTimeout(function(){ t.classList.remove("show"); }, 1800);
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var text = fullText();
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("اتنسخ ✓"); },
+        function(){ legacy(text); });
+    } else { legacy(text); }
+  });
+
+  function legacy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("اتنسخ ✓"); } catch(e){ toast("مش قادر أنسخ"); }
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById("clearBtn").addEventListener("click", function(){
+    state = null;
+    marker.classList.add("hidden");
+    document.getElementById("picked").classList.add("hidden");
+    document.getElementById("empty").classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>
