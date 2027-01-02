@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T15:26:52+02:00",
+ "updated": "2027-01-02T15:48:32+02:00",
  "site": {
   "url": "https://am66rbc3-create.github.io/",
   "repo": "am66rbc3-create/am66rbc3-create.github.io",
@@ -73,7 +73,7 @@
  "next": [
   {
    "t": "إغناء باقي ٢١٬٨٣٩ عنصر",
-   "d": "صور إضافية + فيديو + بطاقات مصادر لكل عنصر — 4 مكتملين، و5 عندهم ملف إغناء",
+   "d": "صور إضافية + فيديو + بطاقات مصادر — 4 مكتملين، 12 عندهم فيديو، 16 عندهم ملف إغناء",
    "pct": 0.0183,
    "now": 4,
    "goal": 21844
@@ -1697,8 +1697,8 @@
   "done": 4,
   "total": 21844,
   "pct": 0.0183,
-  "enriched_any": 5,
-  "with_video": 1,
+  "enriched_any": 16,
+  "with_video": 12,
   "criteria": "imgs>=4 && secs>=3",
   "criteria_ar": "٤ صور على الأقل + ٣ أقسام على الأقل (زي صفحة الأسد)",
   "by_world": [
@@ -1706,229 +1706,267 @@
     "w": "space",
     "ar": "الفضاء",
     "done": 1,
-    "total": 1862
+    "total": 1862,
+    "vid": 0
    },
    {
     "w": "weapons",
     "ar": "الأسلحة والتاريخ العسكري",
     "done": 0,
-    "total": 1470
+    "total": 1470,
+    "vid": 0
    },
    {
     "w": "transport",
     "ar": "النقل والمركبات",
     "done": 0,
-    "total": 1379
+    "total": 1379,
+    "vid": 0
    },
    {
     "w": "plants",
     "ar": "النبات",
     "done": 1,
-    "total": 1243
+    "total": 1243,
+    "vid": 0
    },
    {
     "w": "earth",
     "ar": "الأرض والجيولوجيا",
     "done": 0,
-    "total": 1198
+    "total": 1198,
+    "vid": 0
    },
    {
     "w": "islamic",
     "ar": "الحضارة الإسلامية",
     "done": 0,
-    "total": 1128
+    "total": 1128,
+    "vid": 1
    },
    {
     "w": "food",
     "ar": "المطبخ والأكل",
     "done": 0,
-    "total": 1005
+    "total": 1005,
+    "vid": 0
    },
    {
     "w": "egypt",
     "ar": "الحضارة المصرية",
     "done": 0,
-    "total": 783
+    "total": 783,
+    "vid": 1
    },
    {
     "w": "art",
     "ar": "الفن",
     "done": 0,
-    "total": 726
+    "total": 726,
+    "vid": 1
    },
    {
     "w": "history",
     "ar": "التاريخ",
     "done": 1,
-    "total": 713
+    "total": 713,
+    "vid": 5
    },
    {
     "w": "water",
     "ar": "الماء والأنهار",
     "done": 0,
-    "total": 682
+    "total": 682,
+    "vid": 0
    },
    {
     "w": "physics",
     "ar": "الفيزياء",
     "done": 0,
-    "total": 660
+    "total": 660,
+    "vid": 0
    },
    {
     "w": "philosophy",
     "ar": "الفلسفة",
     "done": 0,
-    "total": 655
+    "total": 655,
+    "vid": 0
    },
    {
     "w": "home",
     "ar": "البيت والحياة اليومية",
     "done": 0,
-    "total": 601
+    "total": 601,
+    "vid": 0
    },
    {
     "w": "museum",
     "ar": "تحف المتاحف",
     "done": 0,
-    "total": 600
+    "total": 600,
+    "vid": 0
    },
    {
     "w": "lakes",
     "ar": "البحيرات",
     "done": 0,
-    "total": 579
+    "total": 579,
+    "vid": 0
    },
    {
     "w": "religion",
     "ar": "الأديان والمقدسات",
     "done": 0,
-    "total": 574
+    "total": 574,
+    "vid": 0
    },
    {
     "w": "buildings",
     "ar": "العمارة والمباني",
     "done": 0,
-    "total": 543
+    "total": 543,
+    "vid": 2
    },
    {
     "w": "books",
     "ar": "الكتب",
     "done": 0,
-    "total": 527
+    "total": 527,
+    "vid": 0
    },
    {
     "w": "music",
     "ar": "الموسيقى",
     "done": 0,
-    "total": 460
+    "total": 460,
+    "vid": 0
    },
    {
     "w": "math",
     "ar": "الرياضيات",
     "done": 0,
-    "total": 460
+    "total": 460,
+    "vid": 0
    },
    {
     "w": "tech",
     "ar": "الإلكترونيات",
     "done": 0,
-    "total": 433
+    "total": 433,
+    "vid": 0
    },
    {
     "w": "sport",
     "ar": "الرياضة",
     "done": 0,
-    "total": 398
+    "total": 398,
+    "vid": 0
    },
    {
     "w": "body",
     "ar": "جسم الإنسان",
     "done": 0,
-    "total": 346
+    "total": 346,
+    "vid": 0
    },
    {
     "w": "climate",
     "ar": "المناخ والطقس",
     "done": 0,
-    "total": 327
+    "total": 327,
+    "vid": 0
    },
    {
     "w": "venues",
     "ar": "الملاعب والمنشآت الرياضية",
     "done": 0,
-    "total": 294
+    "total": 294,
+    "vid": 0
    },
    {
     "w": "sport2",
     "ar": "رياضة ٢ — الأبطال",
     "done": 0,
-    "total": 274
+    "total": 274,
+    "vid": 0
    },
    {
     "w": "fashion",
     "ar": "الأزياء",
     "done": 0,
-    "total": 264
+    "total": 264,
+    "vid": 0
    },
    {
     "w": "software",
     "ar": "البرمجيات والذكاء الاصطناعي",
     "done": 0,
-    "total": 257
+    "total": 257,
+    "vid": 0
    },
    {
     "w": "ai",
     "ar": "الذكاء الاصطناعي",
     "done": 0,
-    "total": 223
+    "total": 223,
+    "vid": 1
    },
    {
     "w": "computing",
     "ar": "الحوسبة",
     "done": 0,
-    "total": 222
+    "total": 222,
+    "vid": 0
    },
    {
     "w": "military",
     "ar": "الجيوش والوحدات",
     "done": 0,
-    "total": 222
+    "total": 222,
+    "vid": 0
    },
    {
     "w": "medicine",
     "ar": "الطب",
     "done": 0,
-    "total": 203
+    "total": 203,
+    "vid": 0
    },
    {
     "w": "energy",
     "ar": "الطاقة",
     "done": 0,
-    "total": 188
+    "total": 188,
+    "vid": 0
    },
    {
     "w": "money",
     "ar": "الاقتصاد",
     "done": 0,
-    "total": 149
+    "total": 149,
+    "vid": 0
    },
    {
     "w": "chemistry",
     "ar": "الكيمياء",
     "done": 0,
-    "total": 89
+    "total": 89,
+    "vid": 0
    },
    {
     "w": "animal",
     "ar": "الحيوان",
     "done": 1,
-    "total": 54
+    "total": 54,
+    "vid": 1
    },
    {
     "w": "literature",
     "ar": "الأدب",
     "done": 0,
-    "total": 53
+    "total": 53,
+    "vid": 0
    }
   ],
   "history": [
@@ -1961,8 +1999,28 @@
     "done": 4,
     "any": 5,
     "vid": 1
+   },
+   {
+    "t": "2027-01-02T15:47+02:00",
+    "done": 4,
+    "vid": 6
+   },
+   {
+    "t": "2027-01-02T15:48+02:00",
+    "done": 4,
+    "vid": 12
    }
   ],
-  "as_of": "2027-01-02T15:26+02:00"
+  "as_of": "2027-01-02T15:48+02:00",
+  "video_by_world": {
+   "ai": 1,
+   "animal": 1,
+   "art": 1,
+   "buildings": 2,
+   "egypt": 1,
+   "history": 5,
+   "islamic": 1
+  },
+  "video_pct": 0.0549
  }
 }
