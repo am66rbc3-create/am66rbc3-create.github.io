@@ -28,9 +28,9 @@ h1,h2{font-family:Amiri,serif}
 .doc:active .th{transform:scale(.96)}
 .gal{position:relative;overflow:hidden;background:transparent;margin:16px 0;padding:6px 0}
 .track{display:flex;gap:12px;direction:ltr;transition:transform .42s cubic-bezier(.22,.61,.36,1);will-change:transform;touch-action:pan-y}
-.sl{flex:0 0 67%;min-width:0;margin:0;position:relative;border-radius:14px;overflow:hidden;transition:transform .42s cubic-bezier(.22,.61,.36,1),opacity .42s ease;transform:scale(.82);opacity:.72;box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.sl.on{transform:scale(1);opacity:1;box-shadow:0 10px 26px rgba(0,0,0,.18)}
-.sl img{width:100%;height:clamp(200px,34vh,320px);object-fit:cover;display:block}
+.sl{flex:0 0 auto;width:18%;height:clamp(200px,34vh,320px);min-width:0;margin:0;position:relative;border-radius:14px;overflow:hidden;opacity:.72;transform:scale(.94);transition:width .42s cubic-bezier(.22,.61,.36,1),opacity .42s ease,transform .42s cubic-bezier(.22,.61,.36,1);background:#0E1512}
+.sl.on{width:67%;opacity:1;transform:scale(1);box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.sl img{width:100%;height:100%;object-fit:cover;display:block}
 .sl figcaption{position:absolute;bottom:0;left:0;right:0;padding:22px 12px 9px;color:#fff;font-size:12px;font-weight:700;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));opacity:0;transition:opacity .3s}
 .sl.on figcaption{opacity:1}
 .dots{display:none}
@@ -240,10 +240,12 @@ body.lock{overflow:hidden}
   var sls=[].slice.call(track.children);
   function curX(){ var m=/translateX\((-?[\d.]+)px\)/.exec(track.style.transform); return m?parseFloat(m[1]):0; }
   function slideW(){ return sls[1]?sls[1].getBoundingClientRect().width:0; }
-  function xFor(k){ var w=slideW(), cw=gal.getBoundingClientRect().width, gap=12; return (cw-w)/2 - k*(w+gap); }
+  function xFor(k){ var el=sls[k], cw=gal.clientWidth; return cw/2 - (el.offsetLeft + el.offsetWidth/2); }
   function paint(){ sls.forEach(function(el,k){ el.classList.toggle('on',k===idx); }); }
   function place(anim,k){
     if(typeof k==='number') idx=k;
+    paint();
+    void track.offsetWidth;
     var x=xFor(idx);
     track.style.transition=anim?'':'none';
     track.style.transform='translateX('+x+'px)';
