@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة تحكم الواي فاي — Huawei B636</title>
+<meta name="description" content="صفحة واحدة للتحكم في راوتر هواوي B636: الأجهزة المتصلة، حجب جهاز، مواعيد لكل جهاز، باسورد الواي فاي، وعدّاد الباقة.">
+<meta name="theme-color" content="#0a101c">
+<style>
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:hidden}
+  body{margin:0 auto;padding:20px 16px 60px;background:#0a101c;color:#e8eefc;max-width:640px;
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.75;font-size:15.5px}
+  h1{font-size:24px;margin:0 0 6px;line-height:1.3}
+  h2{font-size:16px;margin:0 0 10px;color:#7cf0cf}
+  .sub{color:#8fa3c4;font-size:13.5px;margin-bottom:18px}
+  .card{background:#121c2e;border:1px solid #22304a;border-radius:16px;padding:15px;margin-bottom:12px}
+  .hero{background:linear-gradient(160deg,#12283a,#121c2e 60%);border-color:#1f4a5c}
+  .dl{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px;
+    background:linear-gradient(135deg,#22d3a6,#38bdf8);color:#04121c;font-weight:800;font-size:17px;
+    margin:14px 0 10px}
+  .dl small{display:block;font-weight:600;font-size:12px;opacity:.75;margin-top:2px}
+  .sha{font-family:ui-monospace,Menlo,monospace;font-size:11px;direction:ltr;text-align:left;
+    background:#0c1524;border:1px solid #22304a;border-radius:10px;padding:9px;word-break:break-all;color:#9fb3d1}
+  .lbl{font-size:12px;color:#8fa3c4;margin:12px 0 5px}
+  .direct{font-size:12.5px;word-break:break-all}
+  a{color:#7cc7ff}
+  .step{display:flex;gap:11px;align-items:flex-start;margin-bottom:14px}
+  .n{flex:none;width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,#22d3a6,#38bdf8);
+    color:#04121c;font-weight:800;display:grid;place-items:center;font-size:14px}
+  .step>div:last-child{min-width:0;flex:1}
+  code,pre{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;direction:ltr;text-align:left}
+  pre{background:#0c1524;border:1px solid #22304a;border-radius:11px;padding:11px;margin:8px 0;
+    white-space:pre-wrap;word-break:break-all;max-width:100%}
+  code{word-break:break-all}
+  .copy{width:100%;border:1px solid #2c6f8f;background:#12303d;color:#a7e9ff;border-radius:10px;
+    padding:9px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:6px}
+  .copy:active{transform:scale(.99)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+  th,td{text-align:right;padding:9px 6px;border-bottom:1px solid #22304a;vertical-align:top;
+    word-break:break-word}
+  th{color:#8fa3c4;font-weight:500;font-size:12px}
+  .ok{color:#7cf0cf;font-weight:700} .warn{color:#fbbf24;font-weight:700} .bad{color:#ff9d9d;font-weight:700}
+  .note{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);border-radius:12px;
+    padding:12px;font-size:13.5px;color:#cfe6ff}
+  .warnbox{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:12px;
+    padding:12px;font-size:13.5px;color:#ffe3b0}
+  .foot{color:#66799a;font-size:12px;text-align:center;margin-top:22px;line-height:1.9}
+</style>
+</head>
+<body>
+
+<div class="card hero">
+  <h1>لوحة تحكم الواي فاي</h1>
+  <div class="sub">راوتر HUAWEI B636-336 · الأجهزة المتصلة · حجب جهاز · مواعيد لكل جهاز · باسورد الواي فاي · عدّاد الباقة</div>
+
+  <a class="dl" href="/wifi.py" download="wifi.py">نزّل wifi.py<small>ملف واحد · 93 كيلوبايت · بايثون بس، مفيش أي تثبيت زيادة</small></a>
+
+  <div class="lbl">بصمة الملف (SHA-256) — اتأكد إنها زي ما هي بعد التنزيل:</div>
+  <div class="sha">50ceff348c604927f8c5a8c53a1f1173fc960191ce9b4273660e3d7d528aa8bd</div>
+
+  <div class="lbl">لو الزرار مش بينزّل على الموبايل، افتح اللينك ده مباشرة:</div>
+  <div class="direct"><a href="/wifi.py">https://am66rbc3-create.github.io/wifi.py</a></div>
+</div>
+
+<div class="note">
+  <b>البديل الرسمي الأول:</b> هواوي عندها تطبيق رسمي للراوتر ده اسمه <b>HUAWEI AI Life</b>
+  (موجود في AppGallery، وورقة مواصفات B636-336 بتقول إنه مدعوم). بيعرض الأجهزة، ويوقف أي جهاز،
+  ويوريك استهلاك النت، وبتغيّر منه باسورد الواي فاي — من غير Termux ولا أي إعداد.
+  الصفحة دي بتزيد عليه: <b>مواعيد تلقائية لكل جهاز</b> + عدّاد الباقة بالتفصيل (فاضل كام ومتوقع يخلص امتى)
+  + كل حاجة في صفحة عربية واحدة.
+</div>
+
+<div class="card">
+  <h2>٣ خطوات</h2>
+  <div class="step"><div class="n">١</div><div>
+    نزّل <b>Termux</b> من F-Droid:
+    <a href="https://f-droid.org/packages/com.termux/" target="_blank" rel="noreferrer">f-droid.org/packages/com.termux</a>
+    <div class="sub" style="margin:4px 0 0">النسخة اللي في Google Play قديمة ومش بتنزّل بايثون صح.</div>
+  </div></div>
+
+  <div class="step"><div class="n">٢</div><div>
+    نزّل <b>wifi.py</b> من الزرار اللي فوق (بيروح في مجلد التنزيلات)، افتح Termux، والصق الأمر:
+    <pre id="cmd">pkg install python -y && termux-setup-storage && cp ~/storage/downloads/wifi.py ~ && cd ~ && python wifi.py</pre>
+    <button class="copy" onclick="copyCmd('cmd', this)">انسخ الأمر</button>
+    <div class="sub" style="margin:0">Termux هيسألك صلاحية الملفات — اضغط <b>Allow</b>. أول مرة بتاخد دقيقة أو اتنين.</div>
+  </div></div>
+
+  <div class="step"><div class="n">٣</div><div>
+    افتح المتصفح على: <code>http://127.0.0.1:8080</code>
+    <div class="sub" style="margin:4px 0 0">الصفحة بتفتح على الموبايل نفسه — مفيش IP ولا شبكة خارجية.</div>
+  </div></div>
+</div>
+
+<div class="card">
+  <h2>لو قال «No such file»</h2>
+  الملف نزل في مكان تاني. الصق ده بدل الأمر اللي فوق، وهو بيدوّر عليه لوحده:
+  <pre id="cmd2">F=$(find ~/storage/shared -name "wifi.py" 2>/dev/null | head -1); echo "لقيت: $F"; cp "$F" ~/wifi.py && cd ~ && python wifi.py</pre>
+  <button class="copy" onclick="copyCmd('cmd2', this)">انسخ الأمر البديل</button>
+  لو لسه مش لاقيه: افتح تطبيق الملفات، انقل <b>wifi.py</b> لمجلد <b>Download</b>، وجرب تاني.
+</div>
+
+<div class="card">
+  <h2>إيه اللي مضمون · إيه اللي بيعتمد على النسخة · إيه المستحيل</h2>
+  <table>
+    <tr><th style="width:38%">الحاجة</th><th style="width:28%">الحالة</th><th>التفاصيل</th></tr>
+    <tr><td>قائمة الأجهزة (اسم · IP · MAC · متصل)</td><td class="ok">مضمون</td>
+        <td>من <code>wlan/host-list</code>، موجود على كل نسخ HiLink</td></tr>
+    <tr><td>حجب / فك جهاز</td><td class="warn">بيعتمد على النسخة</td>
+        <td>بيشتغل بقائمة MAC. اللوحة بتكتشفها لوحدها، ولو مش موجودة بتقولك في «التشخيص»</td></tr>
+    <tr><td>مواعيد لكل جهاز</td><td class="warn">من اللوحة مش من الراوتر</td>
+        <td>الراوتر مفيهوش جدولة لكل جهاز؛ اللوحة بتحجب وتفك في المواعيد. لازم تفضل شغالة</td></tr>
+    <tr><td>تغيير باسورد الواي فاي</td><td class="warn">بيعتمد على النسخة</td>
+        <td>بيجرب ٣ مسارات لحد ما واحدة تنجح، والراوتر بيعيد تشغيل الواي فاي بعدها</td></tr>
+    <tr><td>عدّاد النت + فاضل كام + متوقع يخلص امتى</td><td class="ok">غالبًا شغال</td>
+        <td>من <code>traffic-statistics</code> و<code>start_date</code>. لو مفيش حد مظبوط بيقولك</td></tr>
+    <tr><td>استهلاك لكل جهاز</td><td class="bad">غالبًا مش موجود</td>
+        <td>معظم نسخ HiLink مش بترجّع أرقام لكل جهاز. اللوحة بتجرّب ولو مفيش بتقول «مفيش» — ومبتحطش أرقام من عندها</td></tr>
+    <tr><td>مين بيستهلك النت (تطبيقات)</td><td class="bad">مستحيل من الراوتر</td>
+        <td>الراوتر بيشوف بايتات بس. ده محتاج تطبيق على الجهاز نفسه</td></tr>
+  </table>
+</div>
+
+<div class="warnbox">
+  <b>لازم تعرف:</b> اللوحة بتشتغل طول ما Termux مفتوح. لو قفلت التطبيق أو الموبايل قفل،
+  الصفحة بتقف والمواعيد مش هتتنفّذ. خلي Termux في الخلفية ومن غير تحسين بطارية لو عايزها تفضل شغالة.
+</div>
+
+<div class="card">
+  <h2>مشاكل شائعة</h2>
+  <table>
+    <tr><td style="width:34%"><b>«باسورد غلط»</b></td><td>الباسورد اللي بتدخل بيه على 192.168.8.1، مش باسورد الواي فاي. لو منسيه: دوسة طويلة على Reset في الراوتر.</td></tr>
+    <tr><td><b>«الجلسة اتقفلت»</b></td><td>حد فتح صفحة الراوتر في تاب تاني. اللوحة بتدخل تاني لوحدها؛ لو فضلت، دوس «تحديث».</td></tr>
+    <tr><td><b>«مش قادر أوصل للراوتر»</b></td><td>الموبايل مش على واي فاي الراوتر، أو عنوانه مش 192.168.8.1. جرّب <code>python wifi.py --router http://192.168.1.1</code>.</td></tr>
+    <tr><td><b>«مفيش حد للباقة»</b></td><td>مفيش حد بيانات مظبوط في الراوتر. ظبطه من صفحة الراوتر (Settings ← Data limit) وهيظهر هنا.</td></tr>
+  </table>
+</div>
+
+<div class="foot">
+  الملف بيشتغل على أي بايثون 3 (Termux أو ويندوز أو لينكس) · بيحفظ باسورد الراوتر في ملف محمي بس لو علّمت «احفظ»
+  <br>اتعمل ٢ يناير ٢٠٢٧
+</div>
+
+<script>
+function copyCmd(id, btn){
+  var text = document.getElementById(id).textContent;
+  var done = function(){ btn.textContent = "اتنسخ ✓"; setTimeout(function(){ btn.textContent = btn.dataset.label || "انسخ"; }, 1600); };
+  btn.dataset.label = btn.dataset.label || btn.textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(text, done); });
+  } else { fallback(text, done); }
+}
+function fallback(text, done){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch(e){ alert("انسخ الأمر من البوكس يدويًا"); }
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
