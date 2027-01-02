@@ -46,8 +46,12 @@ h2.secs span{font-family:Cairo,sans-serif;font-size:12px;color:var(--muted);font
 /* الصفحة العائمة */
 #ov{position:fixed;inset:0;z-index:300;display:none}
 #ov.on{display:block}
-#ov .bd{position:absolute;inset:0;background:rgba(10,14,11,.62);backdrop-filter:blur(3px)}
-#ov .sheet{position:absolute;inset:0;margin:auto;max-width:760px;max-height:92vh;top:4vh;bottom:4vh;background:var(--card);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+#ov .bd{position:absolute;inset:0;background:rgba(10,14,11,.62);backdrop-filter:blur(3px);opacity:0;transition:opacity .2s ease}
+#ov.in .bd{opacity:1}
+#ov .sheet{position:absolute;inset:0;margin:auto;max-width:760px;max-height:92vh;top:4vh;bottom:4vh;background:var(--card);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;
+  opacity:0;transform:scale(.94) translateY(10px);transition:transform .18s cubic-bezier(.4,0,1,1),opacity .15s ease-out}
+#ov.in .sheet{opacity:1;transform:none;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .18s ease-out}
+@media(prefers-reduced-motion:reduce){#ov .sheet,#ov.in .sheet,#ov .bd{transition:none!important;transform:none!important;opacity:1}}
 #ov .x{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;border:2px solid rgba(255,255,255,.85);font-size:17px;font-weight:800;display:grid;place-items:center;cursor:pointer;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 #ov .body{overflow:auto;-webkit-overflow-scrolling:touch;padding:0 0 8px}
 #ov .body img.big{width:100%;height:200px;object-fit:cover;display:block}
@@ -185,21 +189,34 @@ body.lock{overflow:hidden}
     cnt.textContent=(i+1)+' / '+SECS.length;
     nx.textContent=(i===SECS.length-1)?'تم':'التالي';
   }
-  function open(i){ if(!ov.classList.contains('on')){ try{ history.pushState({ov:1},''); }catch(e){} }
-    ov.classList.add('on'); document.body.classList.add('lock'); render(i); }
-  function close(){ if(!ov.classList.contains('on')) return; ov.classList.remove('on'); document.body.classList.remove('lock');
-    ovb.innerHTML=''; cur=-1; cnt.textContent='';
+  var sheet=ov.querySelector('.sheet');
+  function setOrigin(el){
+    try{
+      if(!el||!sheet) return;
+      var r=el.getBoundingClientRect(), q=sheet.getBoundingClientRect();
+      var ox=Math.round(r.left+r.width/2-q.left), oy=Math.round(r.top+r.height/2-q.top);
+      sheet.style.transformOrigin=ox+'px '+oy+'px';
+    }catch(e){}
+  }
+  function open(i,el){ if(!ov.classList.contains('on')){ try{ history.pushState({ov:1},''); }catch(e){} }
+    setOrigin(el);
+    ov.classList.add('on'); document.body.classList.add('lock'); render(i);
+    void sheet.offsetWidth; ov.classList.add('in'); }
+  function close(){ if(!ov.classList.contains('on')) return; ov.classList.remove('in');
+    document.body.classList.remove('lock');
+    setTimeout(function(){ if(ov.classList.contains('in')) return; ov.classList.remove('on'); ovb.innerHTML=''; },190);
+    cur=-1; cnt.textContent='';
     if(history.state&&history.state.ov){ try{history.back();}catch(e){} } }
   document.getElementById('ovn').addEventListener('click',function(){
     if(cur<0){ close(); return; }
     if(cur>=SECS.length-1){ close(); return; }
     render(cur+1);
   });
-  window.addEventListener('popstate',function(){ if(ov.classList.contains('on')){ ov.classList.remove('on'); document.body.classList.remove('lock'); ovb.innerHTML=''; } });
+  window.addEventListener('popstate',function(){ if(ov.classList.contains('on')){ ov.classList.remove('in'); ov.classList.remove('on'); document.body.classList.remove('lock'); ovb.innerHTML=''; } });
   ov.addEventListener('click',function(e){ if(e.target.hasAttribute('data-close')) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   document.querySelectorAll('.card').forEach(function(c){
-    c.addEventListener('click',function(){ open(+c.getAttribute('data-i')); });
+    c.addEventListener('click',function(){ open(+c.getAttribute('data-i'),c); });
   });
   // معرض
   var IMGS=[{"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Lion_in_masai_mara.jpg/1920px-Lion_in_masai_mara.jpg", "a": "أسد ذكر في محمية ماساي مارا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/PZ_lion_pride.jpg/1920px-PZ_lion_pride.jpg", "a": "زمرة أسود"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Okonjima_Lioness.jpg/1920px-Okonjima_Lioness.jpg", "a": "لبؤة في ناميبيا"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/3M9A0210_result.jpg/1920px-3M9A0210_result.jpg", "a": "أسد يستريح"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/515A2522.jpg/1920px-515A2522.jpg", "a": "أسد في البرية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg/1920px-A_majestic_pair_of_Asiatic_lions_resting_on_a_large_rock_in_the_sun%2C_surrounded_by_natural_forest..jpg", "a": "زوج من الأسود الآسيوية"}, {"u": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg/1920px-African_lion_cub_lying_in_grass_-_DPLA_-_1eb0baae789b3e77190da20df0d0d057.jpg", "a": "شبل أسد"}], i=0, track=document.getElementById('track'), dots=[].slice.call(document.querySelectorAll('.dot'));
@@ -213,10 +230,11 @@ body.lock{overflow:hidden}
     var vs=e.target.closest('.vsl');
     if(vs){
       if(!ov.classList.contains('on')){ try{ history.pushState({ov:1},''); }catch(e){} }
-      ov.classList.add('on'); document.body.classList.add('lock');
+      setOrigin(vs); ov.classList.add('on'); document.body.classList.add('lock');
       ovb.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+VID+'?rel=0&autoplay=1" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen title="وثائقي عن الأسد"></iframe>'
         +'<h2 id="ovt">وثائقي عن الأسد</h2><p>فيلم وثائقي عن الأسد. لو مش شغال، <a href="https://www.youtube.com/watch?v='+VID2+'" target="_blank" rel="noopener">النسخة الإنجليزية على يوتيوب</a>.</p>';
       ovb.scrollTop=0; cur=-1; cnt.textContent=''; nx.textContent='تم';
+      void sheet.offsetWidth; ov.classList.add('in');
       return; }
   });
 })();
