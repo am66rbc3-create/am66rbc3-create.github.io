@@ -114,6 +114,24 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
 .chart{position:relative;height:300px;width:100%}
 .chart.tall{height:360px}
 .foot{margin-top:26px;text-align:center;font-size:11px;color:var(--dim);font-family:"IBM Plex Mono",monospace}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .dot{box-shadow:none}
+}
+@media(max-width:760px){
+  .hud-bar .in{gap:8px;padding:8px 12px}
+  .hud-bar .brand b{font-size:13.5px}
+  .hud-bar .brand span{font-size:8.5px;letter-spacing:.16em}
+  .chip{font-size:9.5px;padding:5px 9px}
+  .chip:nth-of-type(2){order:9;width:100%;justify-content:center}
+  .btn{padding:6px 10px;font-size:11px}
+  .wrap{padding:12px 12px 44px}
+  .stat .v{font-size:clamp(20px,7vw,26px)}
+  .stat{padding:12px}
+  .chart{height:260px}.chart.tall{height:300px}
+  .enr .big b{font-size:26px}
+  .foot{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -134,7 +152,7 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
   <a class="brand" href="https://am66rbc3-create.github.io/"><b>موسوعة العوالم</b><span>WORLD ATLAS // CONTROL</span></a>
   <span class="sp"></span>
   <span class="chip"><span class="dot"></span> متصل</span>
-  <span class="chip">آخر تحديث <b id="stamp">…</b></span>
+  <span class="chip">آخر تحديث <b id="stamp">…</b> · <b id="ago">—</b></span>
   <button class="btn" id="refresh">تحديث</button>
   <a class="btn" href="https://am66rbc3-create.github.io/">الموقع</a>
   <button class="btn" id="logout">خروج</button>
@@ -305,7 +323,7 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
     chart("cCover").setOption(Object.assign({},ANIM,{
       tooltip:Object.assign({},TT,{trigger:"axis",axisPointer:{type:"shadow"},formatter:function(ps){ return "<b>"+ps[0].name+"</b><br>تغطية الوصف: "+pct(ps[0].value); }}),
       grid:{left:10,right:40,top:14,bottom:40,containLabel:true},
-      xAxis:Object.assign({type:"value",max:100,axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return pct(v);}}},AXIS),
+      xAxis:Object.assign({type:"value",min:40,max:100,axisLabel:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:10,formatter:function(v){return pct(v);}}},AXIS),
       yAxis:Object.assign({type:"category",data:ws.map(function(w){return w.ar;}),axisLabel:{color:C.muted,fontFamily:"IBM Plex Sans Arabic",fontSize:10.5}},AXIS),
       dataZoom:[{type:"inside",yAxisIndex:0},{type:"slider",yAxisIndex:0,width:12,right:2,top:14,bottom:40,borderColor:"#1e293b",fillerColor:"rgba(0,180,216,.12)",handleStyle:{color:C.cyan},textStyle:{color:C.dim,fontFamily:"IBM Plex Mono",fontSize:9}}],
       series:[{type:"bar",barMaxWidth:12,
@@ -402,12 +420,21 @@ h2.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(
       requestAnimationFrame(resizeAll);
     });
   }
+  var lastFetch=null;
+  function tickAgo(){
+    var el=$("ago"); if(!el) return;
+    if(!lastFetch){ el.textContent="—"; return; }
+    var s=Math.max(0,Math.round((Date.now()-lastFetch)/1000));
+    el.textContent = s<60 ? ("من "+fmt(s)+" ثانية") : ("من "+fmt(Math.floor(s/60))+" دقيقة");
+  }
+  setInterval(tickAgo,1000);
+
   var busy=false;
   function load(quiet){
     if(busy) return; busy=true;
     fetch("../state.json?v="+Date.now(),{cache:"no-store"})
       .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
-      .then(function(d){ render(d); })
+      .then(function(d){ lastFetch=Date.now(); tickAgo(); render(d); })
       .catch(function(e){ if(window.console) console.warn("state.json",e); })
       .then(function(){ busy=false; });
   }
