@@ -87,6 +87,19 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
 .enrich{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
 .enrich h3{margin:0 0 2px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .enrich h3 em{font-style:normal;font-size:11px;font-weight:800;color:#1D7A6B;background:#F1EFE4;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.enr-grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:10px}
+@media(min-width:820px){.enr-grid{grid-template-columns:1fr 1fr}}
+.enr-block{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#FBFAF4}
+.enr-block h4{margin:0 0 2px;font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:7px}
+.enr-block h4 em{font-style:normal;font-size:10.5px;font-weight:800;color:#6B7268}
+.enr-block .big{font-family:"Amiri",serif;font-size:27px;line-height:1.25;margin:6px 0 4px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.enr-block .big b{font-family:"Amiri",serif;font-size:27px}
+.enr-block .big span{font-family:"Cairo",sans-serif;font-size:12.5px;color:var(--muted);font-weight:800}
+.enr-block .big i{font-style:normal;font-family:"Cairo",sans-serif;font-size:14px;font-weight:900}
+.enr-block .bar{height:9px}
+.enr-video{border-color:#E2C98A;background:#FDF9EE}
+.enr-video .big b,.enr-video .big i{color:#8A6A12}
+.enr-video .bar i{background:linear-gradient(90deg,#D8AE5C,#8A6A12)}
 .enrich .num{margin:10px 0 8px;font-family:"Amiri",serif;font-size:30px;line-height:1.2;color:#123A2E}
 .enrich .num b,.enrich .num span,.enrich .num i{display:inline-block;unicode-bidi:isolate}
 .enrich .num span{font-family:"Cairo",sans-serif;font-size:14px;color:var(--muted);font-weight:800;margin:0 6px}
@@ -134,8 +147,18 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
 
   <section class="enrich">
     <h3>تقدّم الإغناء <em id="enrCrit">صور + أقسام + فيديو زي صفحة الأسد</em></h3>
-    <div class="num"><b id="enrDone">…</b><span>من</span><b id="enrTotal">…</b><i id="enrPct"></i></div>
-    <div class="bigbar"><i id="enrBar" style="width:1%"></i></div>
+    <div class="enr-grid">
+      <div class="enr-block">
+        <h4>مكتمل <em>٤ صور + ٣ أقسام على الأقل</em></h4>
+        <div class="big"><b id="enrDone">…</b><span>من</span><b id="enrTotal">…</b><i id="enrPct"></i></div>
+        <div class="bar bigbar"><i id="enrBar" style="width:1%"></i></div>
+      </div>
+      <div class="enr-block enr-video">
+        <h4>عناصر عندها فيديو <em>فيها vid</em></h4>
+        <div class="big"><b id="vidDone">…</b><span>من</span><b id="vidTotal">…</b><i id="vidPct"></i></div>
+        <div class="bar bigbar"><i id="vidBar" style="width:1%"></i></div>
+      </div>
+    </div>
     <div class="meta" id="enrMeta"></div>
   </section>
 
@@ -397,12 +420,16 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
     $("enrTotal").textContent = fmt(e.total);
     $("enrPct").textContent = pct(e.pct);
     $("enrBar").style.width = Math.max(0.4, Math.min(100, e.pct)) + "%";
+    $("vidDone").textContent = fmt(e.with_video||0);
+    $("vidTotal").textContent = fmt(e.total);
+    $("vidPct").textContent = pct(e.video_pct||0);
+    $("vidBar").style.width = Math.max(0.4, Math.min(100, e.video_pct||0)) + "%";
     if(e.criteria_ar) $("enrCrit").textContent = e.criteria_ar;
     var asOf = "";
     if(e.as_of){ var q=String(e.as_of).split("T"); var d=q[0].split("-"); asOf = fmt(d[2])+"/"+fmt(d[1])+" "+q[1].slice(0,5); }
     $("enrMeta").innerHTML =
       '<span>عندهم ملف إغناء: <b>'+fmt(e.enriched_any||0)+'</b></span>'+
-      '<span>فيهم فيديو: <b>'+fmt(e.with_video||0)+'</b></span>'+
+      '<span>عوالم فيها فيديو: <b>'+fmt(Object.keys(e.video_by_world||{}).length)+'</b></span>'+
       '<span>فاضل: <b>'+fmt(e.total-e.done)+'</b></span>'+
       (asOf? '<span>آخر قياس: <b>'+asOf+'</b></span>' : '');
   }
@@ -414,7 +441,7 @@ p.lede{color:var(--muted);font-size:13px;margin:0 0 14px;font-weight:700}
       tooltip: Object.assign({}, TOOLTIP, {trigger:"axis", axisPointer:{type:"shadow"}, formatter:function(ps){
         var r = rows[ps[0].dataIndex] || {};
         var share = r.total ? (100*r.done/r.total) : 0;
-        return "<b>"+(r.ar||"")+"</b><br>خلص: "+fmt(r.done||0)+" من "+fmt(r.total||0)+"<br>النسبة: "+pct(share);
+        return "<b>"+(r.ar||"")+"</b><br>مكتمل: "+fmt(r.done||0)+" من "+fmt(r.total||0)+"<br>فيديو: "+fmt(r.vid||0)+"<br>النسبة: "+pct(share);
       }}),
       legend:{data:["باقي العالم","خلص"], textStyle:{fontFamily:"Cairo",fontSize:11.5,color:"#4A544C"}, top:0},
       grid:{left:10,right:60,top:34,bottom:40,containLabel:true},
