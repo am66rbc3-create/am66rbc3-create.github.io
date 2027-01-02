@@ -457,3 +457,23 @@ async function boot() {
 }
 window.addEventListener('hashchange', render);
 boot();
+
+/* world-cover: inject hero image from /data/worlds.json (ASCII only) */
+(function(){var n=0;var iv=setInterval(function(){n++;if(n>60){clearInterval(iv);return;}
+var hero=document.querySelector('.hero');if(!hero)return;
+if(hero.querySelector('img')){clearInterval(iv);return;}
+var m=location.pathname.match(/\/w\/([^\/]+)\//);if(!m){clearInterval(iv);return;}
+clearInterval(iv);
+fetch('/data/worlds.json').then(function(r){return r.json();}).then(function(L){
+var w=null;for(var i=0;i<L.length;i++){if(L[i].id===m[1]){w=L[i];break;}}
+if(!w||!w.cover)return;
+var h1=hero.querySelector('h1');if(!h1)return;
+var box=document.createElement('div');
+box.style.cssText='position:relative;border-radius:16px;overflow:hidden;margin:0 0 14px';
+var im=document.createElement('img');im.src=w.cover;im.alt='';im.loading='eager';
+im.style.cssText='width:100%;height:clamp(180px,32vh,320px);object-fit:cover;display:block';
+var ov=document.createElement('div');
+ov.style.cssText='position:absolute;left:0;right:0;bottom:0;padding:14px 14px 12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78))';
+h1.style.cssText='margin:0;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)';
+ov.appendChild(h1);box.appendChild(im);box.appendChild(ov);hero.insertBefore(box,hero.firstChild);
+}).catch(function(){});},120);})();
